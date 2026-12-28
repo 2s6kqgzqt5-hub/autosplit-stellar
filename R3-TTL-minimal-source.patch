@@ -1,0 +1,17 @@
+--- a/contracts/payvault/src/lib.rs
++++ b/contracts/payvault/src/lib.rs
+@@ -51,8 +51,12 @@
+  if before.collateral!=after.collateral || before.liabilities!=after.liabilities || bs!=as_ || b<0 || a<0 ||
+  (deposit && a<=b) || (!deposit && a>=b) {return Err(Error::UnexpectedPosition)}; Ok(())
+ }
+-fn extend_instance(e:&Env){let max=e.storage().max_ttl();e.storage().instance().extend_ttl(max/2,max);}
+-fn extend_rule(e:&Env){let max=e.storage().max_ttl();if e.storage().persistent().has(&Key::Rule){e.storage().persistent().extend_ttl(&Key::Rule,max/2,max);}}
++// Testnet-only rolling rent horizon: 120,960 ledgers (~7 days at 5s/ledger).
++// SDK TTL extension never shortens an already longer lifetime; clamp to the network limit.
++const TTL_TARGET_LEDGERS:u32=120_960;
++fn ttl_window(e:&Env)->u32 {e.storage().max_ttl().min(TTL_TARGET_LEDGERS)}
++fn extend_instance(e:&Env){let target=ttl_window(e);e.storage().instance().extend_ttl(target/2,target);}
++fn extend_rule(e:&Env){let target=ttl_window(e);if e.storage().persistent().has(&Key::Rule){e.storage().persistent().extend_ttl(&Key::Rule,target/2,target);}}
+ 
+ #[contracttype]
+ enum Key { Owner, Asset, Pool, Rule }

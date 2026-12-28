@@ -1,0 +1,51 @@
+{
+  "scope": "Independent public read-only R3 constructor/owner rule receipt and current identity/rule; no economic payment/withdraw or live admission",
+  "observedUTC": "2026-12-28T20:49:57.025Z",
+  "proof": {
+    "vault": "CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW",
+    "owner": "GD6IJA46TBZIC6HR3JHTBTWCK4EEMGJMKKLEO7AMUXUDSQW3NNOTUP6O",
+    "constructorHash": "399d0f4f05dde0db3712b50b68887754e26a52b57087f7ef209abeb39a0704e2",
+    "constructorLedger": 6493458,
+    "ruleHash": "f096b2553678926cb9003c7b950fd37144e2dcc6c44f9087b20ec054d878b23b",
+    "ruleLedger": 6493460
+  },
+  "receiptRule": {
+    "savings": {
+      "tag": "Blend"
+    },
+    "savings_bps": 2000,
+    "cashout": "GCFWXDBOFCMCN2ZSQ33XKHGYAI5TRTJ6CZHJQBMWXK5AONMI4JNJLM2I",
+    "cashout_bps": 1000
+  },
+  "state": {
+    "identity": {
+      "vault": "CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW",
+      "owner": "GD6IJA46TBZIC6HR3JHTBTWCK4EEMGJMKKLEO7AMUXUDSQW3NNOTUP6O",
+      "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+      "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+      "ledger": 6493468,
+      "minLedger": 6493467
+    },
+    "rule": {
+      "savings": {
+        "tag": "Blend"
+      },
+      "savings_bps": 2000,
+      "cashout": "GCFWXDBOFCMCN2ZSQ33XKHGYAI5TRTJ6CZHJQBMWXK5AONMI4JNJLM2I",
+      "cashout_bps": 1000
+    },
+    "bTokens": "0",
+    "underlying": "0",
+    "rate": "1086801198868",
+    "rateTimestamp": "1798490996",
+    "ledgerCloseTime": "1798491001",
+    "rateAgeSeconds": "5",
+    "idle": "0",
+    "ledgerRange": [
+      6493467,
+      6493468
+    ]
+  },
+  "ruleMatchesReceipt": true,
+  "chainWrites": false
+}

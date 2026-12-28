@@ -43,13 +43,13 @@ if(document.body.dataset.requestMode==='payer'){revealLive();payerStep.open=true
 else if(document.body.dataset.requestMode==='invalid'){live.hidden=true;}
 else if(location.hash==='#live'||location.hash==='#review-station'){revealLive();}
 else live.hidden=true;
-start.addEventListener('click',e=>{e.preventDefault();revealLive(true);history.replaceState(null,'','#live');});
+start.addEventListener('click',e=>{if(document.querySelector<HTMLInputElement>('input[name=savingsDestination]:checked')?.value==='direct')return;e.preventDefault();revealLive(true);history.replaceState(null,'','#live');});
 document.getElementById('demoPay')!.addEventListener('click',()=>{});
 document.getElementById('useWorker')!.addEventListener('click',()=>{workerStep.open=true;payerStep.open=false;workerStep.scrollIntoView({block:'start'});});
 document.getElementById('usePayer')!.addEventListener('click',()=>{payerStep.open=true;workerStep.open=false;payerStep.scrollIntoView({block:'start'});});
 for(const radio of document.querySelectorAll<HTMLInputElement>('input[name=savingsDestination]'))radio.addEventListener('change',()=>{
- const isBlend=radio.checked&&radio.value==='blend';if(!radio.checked)return;
- document.getElementById('savingsChoiceStatus')!.hidden=!isBlend;
+ const isBlend=radio.checked&&radio.value==='blend';if(!radio.checked)return;const direct=radio.value==='direct';
+ const status=document.getElementById('savingsChoiceStatus')!;status.hidden=!(isBlend||direct);status.textContent=direct?'Your own vault supplies the savings share during payment. Testnet only.':'Payment goes to your wallet first. Supply to Blend separately.';const a=start as HTMLAnchorElement;a.href=direct?'./vault.html#setup':'#live';a.textContent=direct?'Set up my Blend vault →':'Set up my split →';
  blendStep.open=isBlend;
  if(isBlend){const amount=document.getElementById('save')!.textContent??'';if(/^\d+(\.\d+)?$/.test(amount))(document.getElementById('blendAmount') as HTMLInputElement).value=amount;}
 });

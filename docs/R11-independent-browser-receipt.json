@@ -1,0 +1,39 @@
+{
+  "scope": "Independent actual bundled browser, synthetic wallet cryptographic fixture and intercepted RPC; no actual user wallet or chain writes.",
+  "candidate_manifest_sha256": "c876ab9e80c381d037e0131f18c4daeeaecf0a956888010052d64153c617b07b",
+  "positive": {
+    "mobile initial no wallet no RPC nor pending": true,
+    "mobile worker derived wallet": true,
+    "mobile constructor signer and exact code": true,
+    "mobile constructor own address adopted": true,
+    "mobile rule only after exact receipt": true,
+    "mobile link binds own vault/worker": true,
+    "mobile payer review real exact split": true,
+    "mobile payer sent one synthetic": true,
+    "mobile owner withdrawal exact": true,
+    "mobile four exact fixture sends": true,
+    "desktop initial no wallet no RPC nor pending": true,
+    "desktop worker derived wallet": true,
+    "desktop constructor signer and exact code": true,
+    "desktop constructor own address adopted": true,
+    "desktop rule only after exact receipt": true,
+    "desktop link binds own vault/worker": true,
+    "desktop payer review real exact split": true,
+    "desktop payer sent one synthetic": true,
+    "desktop owner withdrawal exact": true,
+    "desktop four exact fixture sends": true,
+    "no external requests/errors": true
+  },
+  "negative": {
+    "cold mobile primary action visible above fold": true,
+    "raw XDR hidden cold": true,
+    "historical forbidden CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW": true,
+    "historical forbidden CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7": true,
+    "no outbound traffic no browser errors": true
+  },
+  "positive_result_sha256": "9bd3ef50dbbcac297a7847798676641b2622dd1cefdbef822ebf5485471a8e4f",
+  "negative_result_sha256": "ae783f86039ed763d471d899e0419650fafccf103c54e98e4005f91c64d94889",
+  "intercepted_records": 1872,
+  "browser_errors": [],
+  "external_blocked": []
+}

@@ -1,0 +1,962 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "actors": {
+    "owner": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP",
+    "payer": "GBN3NXTBSYLI6NQVM5EAB25KGIP2ET7VH3TKC5TASY3GWN2LN477W3EW",
+    "cashout": "GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF"
+  },
+  "orphanDenied": "CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW",
+  "wasm": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+  "priorFees": "75093159",
+  "globalCap": "120000000",
+  "remaining": "44906841",
+  "faucet": {
+    "status": "SUCCESS",
+    "http": 200,
+    "hash": "69ad1328ab4360e503c7dbc36801e59da84134a39e09183614546c4ca11bbc1f",
+    "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+    "sequence": "3289944953899",
+    "fee": "80000",
+    "issuerSignatureVerified": true,
+    "grant": [
+      [
+        "USDC",
+        "1000.0000000"
+      ],
+      [
+        "BLND",
+        "5000.0000000"
+      ],
+      [
+        "wETH",
+        "0.5000000"
+      ],
+      [
+        "wBTC",
+        "0.0500000"
+      ]
+    ],
+    "preSubmitIssuerSequence": "3289944953898",
+    "actualFee": "800",
+    "payerTestUSDC": "1000.0000000",
+    "ledger": 6493535
+  },
+  "stages": [
+    {
+      "stage": "trust_owner",
+      "hash": "ae9a8a87cdfcff6f477ad43c39e4f942045e3018d958d6fce5163206fdb2f51f",
+      "status": "SUCCESS",
+      "fee": "100",
+      "ledger": 6493557,
+      "economic": null,
+      "predictedVault": null,
+      "send": {
+        "hash": "ae9a8a87cdfcff6f477ad43c39e4f942045e3018d958d6fce5163206fdb2f51f",
+        "successful": true
+      },
+      "feeCharged": "100",
+      "envelopeHash": "ae9a8a87cdfcff6f477ad43c39e4f942045e3018d958d6fce5163206fdb2f51f",
+      "proof": {
+        "readbackVerified": true,
+        "account": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP",
+        "trustline": {
+          "balance": "0.0000000",
+          "limit": "10.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6493557,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+        }
+      }
+    },
+    {
+      "stage": "trust_payer",
+      "status": "PREEXISTING",
+      "trustline": {
+        "balance": "1000.0000000",
+        "limit": "922337203685.4775807",
+        "buying_liabilities": "0.0000000",
+        "selling_liabilities": "0.0000000",
+        "last_modified_ledger": 6493535,
+        "is_authorized": true,
+        "is_authorized_to_maintain_liabilities": true,
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+      }
+    },
+    {
+      "stage": "trust_cashout",
+      "hash": "ae660716b07c8a5690c4dd2a9e10a1aff67f69cb1c86cea42ab94b828cbff840",
+      "status": "SUCCESS",
+      "fee": "100",
+      "ledger": 6493558,
+      "economic": null,
+      "predictedVault": null,
+      "send": {
+        "hash": "ae660716b07c8a5690c4dd2a9e10a1aff67f69cb1c86cea42ab94b828cbff840",
+        "successful": true
+      },
+      "feeCharged": "100",
+      "envelopeHash": "ae660716b07c8a5690c4dd2a9e10a1aff67f69cb1c86cea42ab94b828cbff840",
+      "proof": {
+        "readbackVerified": true,
+        "account": "GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF",
+        "trustline": {
+          "balance": "0.0000000",
+          "limit": "10.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6493558,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+        }
+      }
+    },
+    {
+      "stage": "upload",
+      "status": "PREEXISTING",
+      "wasm": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132"
+    },
+    {
+      "stage": "deploy",
+      "hash": "9120f83dbbd362fef366f2270b3e93b5ec7ca75cbcc5d874244597012df6fb06",
+      "status": "SUCCESS",
+      "fee": "65676",
+      "ledger": 6493559,
+      "economic": null,
+      "predictedVault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "send": {
+        "hash": "9120f83dbbd362fef366f2270b3e93b5ec7ca75cbcc5d874244597012df6fb06",
+        "status": "PENDING"
+      },
+      "feeCharged": "53528",
+      "envelopeHash": "9120f83dbbd362fef366f2270b3e93b5ec7ca75cbcc5d874244597012df6fb06",
+      "proof": {
+        "readbackVerified": true,
+        "vault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+        "identity": {
+          "ledger": 6493559,
+          "id": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+          "owner": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP"
+        },
+        "wasm": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+        "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+        "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF"
+      }
+    },
+    {
+      "stage": "rule",
+      "hash": "4afe3c8bf109b84f1c0e291f57a0937b9ff1133623c84382ed430204684430f2",
+      "status": "SUCCESS",
+      "fee": "54577",
+      "ledger": 6493561,
+      "economic": null,
+      "predictedVault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "send": {
+        "hash": "4afe3c8bf109b84f1c0e291f57a0937b9ff1133623c84382ed430204684430f2",
+        "status": "PENDING"
+      },
+      "feeCharged": "43815",
+      "envelopeHash": "4afe3c8bf109b84f1c0e291f57a0937b9ff1133623c84382ed430204684430f2",
+      "proof": {
+        "readbackVerified": true,
+        "rule": {
+          "cashout": "GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF",
+          "cashout_bps": 1000,
+          "savings": [
+            "Blend"
+          ],
+          "savings_bps": 2000
+        },
+        "ledger": 6493561,
+        "vault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+      }
+    },
+    {
+      "stage": "pay",
+      "hash": "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc",
+      "status": "SUCCESS",
+      "fee": "984608",
+      "ledger": 6493563,
+      "economic": {
+        "expected": "9201289",
+        "change": "9201289",
+        "rate": "1086804190277"
+      },
+      "predictedVault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "before": {
+        "owner": "0",
+        "payer": "10000000000",
+        "cashout": "0",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804158788",
+            "b_supply": "3326193464025",
+            "backstop_credit": "1198367549",
+            "d_rate": "1109469635036",
+            "d_supply": "2734078318486",
+            "ir_mod": "28088303",
+            "last_time": "1798491466"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493561,
+          6493561,
+          6493561,
+          6493561,
+          6493561,
+          6493561,
+          6493561
+        ]
+      },
+      "send": {
+        "hash": "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc",
+        "status": "PENDING"
+      },
+      "feeCharged": "854759",
+      "envelopeHash": "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc",
+      "after": {
+        "owner": "35000000",
+        "payer": "9950000000",
+        "cashout": "5000000",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {
+            "3": "9201289"
+          }
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804221770",
+            "b_supply": "3326202665314",
+            "backstop_credit": "1198390826",
+            "d_rate": "1109469720171",
+            "d_supply": "2734132398378",
+            "ir_mod": "28088330",
+            "last_time": "1798491476"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563
+        ]
+      },
+      "proof": {
+        "readbackVerified": true,
+        "vault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+        "before": {
+          "owner": "0",
+          "payer": "10000000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804158788",
+              "b_supply": "3326193464025",
+              "backstop_credit": "1198367549",
+              "d_rate": "1109469635036",
+              "d_supply": "2734078318486",
+              "ir_mod": "28088303",
+              "last_time": "1798491466"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493561,
+            6493561,
+            6493561,
+            6493561,
+            6493561,
+            6493561,
+            6493561
+          ]
+        },
+        "after": {
+          "owner": "35000000",
+          "payer": "9950000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201289"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804221770",
+              "b_supply": "3326202665314",
+              "backstop_credit": "1198390826",
+              "d_rate": "1109469720171",
+              "d_supply": "2734132398378",
+              "ir_mod": "28088330",
+              "last_time": "1798491476"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563
+          ]
+        },
+        "execution": {
+          "before": {
+            "supply": {},
+            "liabilities": {},
+            "collateral": {}
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201289"
+            }
+          },
+          "rate": "1086804221770",
+          "expected": "9201289",
+          "change": "9201289"
+        }
+      }
+    },
+    {
+      "stage": "withdraw_partial",
+      "hash": "4d79f4ce69f8a30b30b4d3b949d8d8ee5f0d594f4ca3e4362bf06260ee43408b",
+      "status": "SUCCESS",
+      "fee": "17746",
+      "ledger": 6493565,
+      "economic": {
+        "expected": "2300323",
+        "change": "2300323",
+        "rate": "1086804253263"
+      },
+      "predictedVault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "before": {
+        "owner": "35000000",
+        "payer": "9950000000",
+        "cashout": "5000000",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {
+            "3": "9201289"
+          }
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804221770",
+            "b_supply": "3326202665314",
+            "backstop_credit": "1198390826",
+            "d_rate": "1109469720171",
+            "d_supply": "2734132398378",
+            "ir_mod": "28088330",
+            "last_time": "1798491476"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563,
+          6493563
+        ]
+      },
+      "send": {
+        "hash": "4d79f4ce69f8a30b30b4d3b949d8d8ee5f0d594f4ca3e4362bf06260ee43408b",
+        "status": "PENDING"
+      },
+      "feeCharged": "12778",
+      "envelopeHash": "4d79f4ce69f8a30b30b4d3b949d8d8ee5f0d594f4ca3e4362bf06260ee43408b",
+      "after": {
+        "owner": "37500000",
+        "payer": "9950000000",
+        "cashout": "5000000",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {
+            "3": "6900966"
+          }
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804284755",
+            "b_supply": "3326200364991",
+            "backstop_credit": "1198414104",
+            "d_rate": "1109469805310",
+            "d_supply": "2734132398378",
+            "ir_mod": "28088357",
+            "last_time": "1798491486"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493565,
+          6493565,
+          6493565,
+          6493565,
+          6493565,
+          6493565,
+          6493565
+        ]
+      },
+      "proof": {
+        "readbackVerified": true,
+        "vault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+        "before": {
+          "owner": "35000000",
+          "payer": "9950000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201289"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804221770",
+              "b_supply": "3326202665314",
+              "backstop_credit": "1198390826",
+              "d_rate": "1109469720171",
+              "d_supply": "2734132398378",
+              "ir_mod": "28088330",
+              "last_time": "1798491476"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563,
+            6493563
+          ]
+        },
+        "after": {
+          "owner": "37500000",
+          "payer": "9950000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "6900966"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804284755",
+              "b_supply": "3326200364991",
+              "backstop_credit": "1198414104",
+              "d_rate": "1109469805310",
+              "d_supply": "2734132398378",
+              "ir_mod": "28088357",
+              "last_time": "1798491486"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493565,
+            6493565,
+            6493565,
+            6493565,
+            6493565,
+            6493565,
+            6493565
+          ]
+        },
+        "execution": {
+          "before": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201289"
+            }
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "6900966"
+            }
+          },
+          "rate": "1086804284755",
+          "expected": "2300323",
+          "change": "2300323"
+        }
+      }
+    },
+    {
+      "stage": "withdraw_remaining",
+      "hash": "67fd8cea7ee785b2bc3e669f99f39f01f19b39a75f214229a317c62590a6e5bf",
+      "status": "SUCCESS",
+      "fee": "17733",
+      "ledger": 6493568,
+      "economic": {
+        "expected": "6900966",
+        "change": "6900966",
+        "rate": "1086804316248"
+      },
+      "predictedVault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "before": {
+        "owner": "37500000",
+        "payer": "9950000000",
+        "cashout": "5000000",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {
+            "3": "6900966"
+          }
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804316248",
+            "b_supply": "3326200364991",
+            "backstop_credit": "1198425743",
+            "d_rate": "1109469847880",
+            "d_supply": "2734132398378",
+            "ir_mod": "28088370",
+            "last_time": "1798491491"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493566,
+          6493566,
+          6493566,
+          6493566,
+          6493566,
+          6493566,
+          6493566
+        ]
+      },
+      "send": {
+        "hash": "67fd8cea7ee785b2bc3e669f99f39f01f19b39a75f214229a317c62590a6e5bf",
+        "status": "PENDING"
+      },
+      "feeCharged": "12765",
+      "envelopeHash": "67fd8cea7ee785b2bc3e669f99f39f01f19b39a75f214229a317c62590a6e5bf",
+      "after": {
+        "owner": "44999999",
+        "payer": "9950000000",
+        "cashout": "5000000",
+        "idle": "0",
+        "position": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "ownerPosition": {
+          "collateral": {},
+          "liabilities": {},
+          "supply": {}
+        },
+        "reserve": {
+          "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "config": {
+            "c_factor": 9500000,
+            "decimals": 7,
+            "enabled": true,
+            "index": 3,
+            "l_factor": 9500000,
+            "max_util": 9500000,
+            "r_base": 5000,
+            "r_one": 300000,
+            "r_three": 10000000,
+            "r_two": 1000000,
+            "reactivity": 20,
+            "supply_cap": "170141183460469231731687303715884105727",
+            "util": 7000000
+          },
+          "data": {
+            "b_rate": "1086804379232",
+            "b_supply": "3326193464025",
+            "backstop_credit": "1198449021",
+            "d_rate": "1109469933018",
+            "d_supply": "2734132398378",
+            "ir_mod": "28088398",
+            "last_time": "1798491501"
+          },
+          "scalar": "10000000"
+        },
+        "ledgers": [
+          6493568,
+          6493568,
+          6493568,
+          6493568,
+          6493568,
+          6493568,
+          6493568
+        ]
+      },
+      "proof": {
+        "readbackVerified": true,
+        "vault": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+        "before": {
+          "owner": "37500000",
+          "payer": "9950000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "6900966"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804316248",
+              "b_supply": "3326200364991",
+              "backstop_credit": "1198425743",
+              "d_rate": "1109469847880",
+              "d_supply": "2734132398378",
+              "ir_mod": "28088370",
+              "last_time": "1798491491"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493566,
+            6493566,
+            6493566,
+            6493566,
+            6493566,
+            6493566,
+            6493566
+          ]
+        },
+        "after": {
+          "owner": "44999999",
+          "payer": "9950000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086804379232",
+              "b_supply": "3326193464025",
+              "backstop_credit": "1198449021",
+              "d_rate": "1109469933018",
+              "d_supply": "2734132398378",
+              "ir_mod": "28088398",
+              "last_time": "1798491501"
+            },
+            "scalar": "10000000"
+          },
+          "ledgers": [
+            6493568,
+            6493568,
+            6493568,
+            6493568,
+            6493568,
+            6493568,
+            6493568
+          ]
+        },
+        "execution": {
+          "before": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "6900966"
+            }
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "rate": "1086804379232",
+          "expected": "6900966",
+          "change": "6900966"
+        }
+      }
+    }
+  ],
+  "deploySalt": "a18f1de09bc22360bd8771b27723490d6982a6f97265e6ca6b60730f270554da",
+  "windowsDurability": "Atomic NTFS same-directory journal replacement, data file fsync and additional exclusive fsync intent marker before any send; no directory fsync on Windows",
+  "globalActualFee": "76071004",
+  "status": "FULL_LIFECYCLE_VERIFIED"
+}

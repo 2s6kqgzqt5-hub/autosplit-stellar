@@ -1,0 +1,32 @@
+{
+  "scope": "Independent read-only exact public TESTNET upload receipt and code readback; no deployment or payment",
+  "observedUTC": "2026-12-28T20:47:53.439Z",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "network": "Test SDF Network ; September 2015",
+  "uploadHash": "2d25d3320e56423bf29a6bec163d2c587ad482471a452543277771b7f84bd5c7",
+  "uploadLedger": 6493434,
+  "status": "SUCCESS",
+  "envelopeHash": "2d25d3320e56423bf29a6bec163d2c587ad482471a452543277771b7f84bd5c7",
+  "source": "GD6IJA46TBZIC6HR3JHTBTWCK4EEMGJMKKLEO7AMUXUDSQW3NNOTUP6O",
+  "signatureCount": 1,
+  "operation": "hostFunctionTypeUploadContractWasm",
+  "wasmBytes": 52916,
+  "wasmSHA256": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+  "opening": {
+    "ledger": 6493443,
+    "bytes": 52916,
+    "sha256": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+    "liveUntilLedger": 6614393
+  },
+  "poolLedger": 6493443,
+  "closing": {
+    "ledger": 6493443,
+    "bytes": 52916,
+    "sha256": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+    "liveUntilLedger": 6614393
+  },
+  "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+  "poolHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+  "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+  "transactionSubmission": false
+}

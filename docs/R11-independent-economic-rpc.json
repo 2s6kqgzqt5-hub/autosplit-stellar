@@ -1,0 +1,371 @@
+{
+  "scope": "Public read-only getNetwork/getTransaction/getLedgerEntries/getAccount; no signing or broadcasting",
+  "receipts": [
+    {
+      "hash": "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc",
+      "computed": "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc",
+      "status": "SUCCESS",
+      "ledger": 6493563,
+      "source": "GBN3NXTBSYLI6NQVM5EAB25KGIP2ET7VH3TKC5TASY3GWN2LN477W3EW",
+      "signatures": 1,
+      "sourceSignatureValid": true,
+      "contract": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "method": "pay_checked",
+      "args": [
+        "GBN3NXTBSYLI6NQVM5EAB25KGIP2ET7VH3TKC5TASY3GWN2LN477W3EW",
+        "50000000",
+        {
+          "cashout": "GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF",
+          "cashout_bps": 1000,
+          "savings": [
+            "Blend"
+          ],
+          "savings_bps": 2000
+        }
+      ],
+      "metaType": "v4",
+      "metaKeys": [
+        "type",
+        "v4"
+      ],
+      "metaVariantKeys": [
+        "ext",
+        "txChangesBefore",
+        "operations",
+        "txChangesAfter",
+        "sorobanMeta",
+        "events",
+        "diagnosticEvents"
+      ],
+      "operations": [
+        {
+          "keys": [
+            "ext",
+            "changes",
+            "events"
+          ],
+          "changes": [
+            {
+              "kind": "ledgerEntryCreated",
+              "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+              "key": [
+                "Positions",
+                "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+              ],
+              "value": {
+                "collateral": {},
+                "liabilities": {},
+                "supply": {
+                  "3": "9201289"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hash": "4d79f4ce69f8a30b30b4d3b949d8d8ee5f0d594f4ca3e4362bf06260ee43408b",
+      "computed": "4d79f4ce69f8a30b30b4d3b949d8d8ee5f0d594f4ca3e4362bf06260ee43408b",
+      "status": "SUCCESS",
+      "ledger": 6493565,
+      "source": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP",
+      "signatures": 1,
+      "sourceSignatureValid": true,
+      "contract": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "method": "withdraw",
+      "args": [
+        "2500000"
+      ],
+      "metaType": "v4",
+      "metaKeys": [
+        "type",
+        "v4"
+      ],
+      "metaVariantKeys": [
+        "ext",
+        "txChangesBefore",
+        "operations",
+        "txChangesAfter",
+        "sorobanMeta",
+        "events",
+        "diagnosticEvents"
+      ],
+      "operations": [
+        {
+          "keys": [
+            "ext",
+            "changes",
+            "events"
+          ],
+          "changes": [
+            {
+              "kind": "ledgerEntryState",
+              "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+              "key": [
+                "Positions",
+                "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+              ],
+              "value": {
+                "collateral": {},
+                "liabilities": {},
+                "supply": {
+                  "3": "9201289"
+                }
+              }
+            },
+            {
+              "kind": "ledgerEntryUpdated",
+              "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+              "key": [
+                "Positions",
+                "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+              ],
+              "value": {
+                "collateral": {},
+                "liabilities": {},
+                "supply": {
+                  "3": "6900966"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hash": "67fd8cea7ee785b2bc3e669f99f39f01f19b39a75f214229a317c62590a6e5bf",
+      "computed": "67fd8cea7ee785b2bc3e669f99f39f01f19b39a75f214229a317c62590a6e5bf",
+      "status": "SUCCESS",
+      "ledger": 6493568,
+      "source": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP",
+      "signatures": 1,
+      "sourceSignatureValid": true,
+      "contract": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+      "method": "withdraw",
+      "args": [
+        "7499999"
+      ],
+      "metaType": "v4",
+      "metaKeys": [
+        "type",
+        "v4"
+      ],
+      "metaVariantKeys": [
+        "ext",
+        "txChangesBefore",
+        "operations",
+        "txChangesAfter",
+        "sorobanMeta",
+        "events",
+        "diagnosticEvents"
+      ],
+      "operations": [
+        {
+          "keys": [
+            "ext",
+            "changes",
+            "events"
+          ],
+          "changes": [
+            {
+              "kind": "ledgerEntryState",
+              "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+              "key": [
+                "Positions",
+                "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+              ],
+              "value": {
+                "collateral": {},
+                "liabilities": {},
+                "supply": {
+                  "3": "6900966"
+                }
+              }
+            },
+            {
+              "kind": "ledgerEntryUpdated",
+              "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+              "key": [
+                "Positions",
+                "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+              ],
+              "value": {
+                "collateral": {},
+                "liabilities": {},
+                "supply": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "current": {
+    "ledger": 6493601,
+    "instances": [
+      {
+        "id": "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7",
+        "executable": "contractExecutableWasm",
+        "wasm": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+        "storage": [
+          {
+            "key": [
+              "Asset"
+            ],
+            "value": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU"
+          },
+          {
+            "key": [
+              "Owner"
+            ],
+            "value": "GALOROIQB6P6KZDQW6PTPLBZBMTHSX53PMRPPZBT2AYC2COMERTZDUEP"
+          },
+          {
+            "key": [
+              "Pool"
+            ],
+            "value": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF"
+          }
+        ]
+      },
+      {
+        "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+        "executable": "contractExecutableWasm",
+        "wasm": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+        "storage": [
+          {
+            "key": "Admin",
+            "value": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          {
+            "key": "BLNDTkn",
+            "value": "CB22KRA3YZVCNCQI64JQ5WE7UY2VAV7WFLK6A2JN3HEX56T2EDAFO7QF"
+          },
+          {
+            "key": "Backstop",
+            "value": "CBDVWXT433PRVTUNM56C3JREF3HIZHRBA64NB2C3B2UNCKIS65ZYCLZA"
+          },
+          {
+            "key": "Config",
+            "value": {
+              "bstop_rate": 1000000,
+              "max_positions": 8,
+              "min_collateral": "0",
+              "oracle": "CAZOKR2Y5E2OSWSIBRVZMJ47RUTQPIGVWSAQ2UISGAVC46XKPGDG5PKI",
+              "status": 0
+            }
+          },
+          {
+            "key": "Name",
+            "value": "TestnetV2"
+          }
+        ]
+      },
+      {
+        "id": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+        "executable": "contractExecutableStellarAsset",
+        "wasm": null,
+        "storage": [
+          {
+            "key": "METADATA",
+            "value": {
+              "decimal": 7,
+              "name": "USDC:GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+              "symbol": "USDC"
+            }
+          },
+          {
+            "key": [
+              "Admin"
+            ],
+            "value": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          {
+            "key": [
+              "AssetInfo"
+            ],
+            "value": [
+              "AlphaNum4",
+              {
+                "asset_code": "USDC",
+                "issuer": {
+                  "0": 38,
+                  "1": 5,
+                  "2": 204,
+                  "3": 211,
+                  "4": 178,
+                  "5": 29,
+                  "6": 63,
+                  "7": 6,
+                  "8": 131,
+                  "9": 8,
+                  "10": 178,
+                  "11": 205,
+                  "12": 195,
+                  "13": 142,
+                  "14": 135,
+                  "15": 2,
+                  "16": 237,
+                  "17": 9,
+                  "18": 203,
+                  "19": 112,
+                  "20": 51,
+                  "21": 244,
+                  "22": 98,
+                  "23": 74,
+                  "24": 122,
+                  "25": 197,
+                  "26": 167,
+                  "27": 178,
+                  "28": 78,
+                  "29": 123,
+                  "30": 204,
+                  "31": 94
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "positionAndIdle": {
+      "ledger": 6493601,
+      "requested": [
+        "AAAABgAAAAGIGo8M3rDcCq2N4KGUr0SSkVe9+IeSIiEhONFXijvhzgAAABAAAAABAAAAAgAAAA8AAAAJUG9zaXRpb25zAAAAAAAAEgAAAAFMsElZcQ8aWMCSLNe2boCiM+TwFKtN3JJxvCjSAK9+kAAAAAE=",
+        "AAAABgAAAAEgItVuCrpkUW9uYmBNKWIyvoZP/fuE1YYT50I8rOArKAAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAUywSVlxDxpYwJIs17ZugKIz5PAUq03cknG8KNIAr36QAAAAAQ=="
+      ],
+      "actual": [
+        {
+          "id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+          "key": [
+            "Positions",
+            "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+          ],
+          "value": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          }
+        },
+        {
+          "id": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+          "key": [
+            "Balance",
+            "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+          ],
+          "value": {
+            "amount": "0",
+            "authorized": true,
+            "clawback": false
+          }
+        }
+      ]
+    }
+  },
+  "network": {
+    "friendbotUrl": "https://friendbot.stellar.org/",
+    "passphrase": "Test SDF Network ; September 2015",
+    "protocolVersion": 30
+  }
+}

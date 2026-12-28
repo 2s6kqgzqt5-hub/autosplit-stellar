@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "correct R5 route retained",
+    "manual separate route remains",
+    "corrected classic first use exposed",
+    "direct choice has own setup route",
+    "mobile homepage CTA within fold",
+    "direct worker connect primary and within fold",
+    "no auto wallet or simulation or action",
+    "no fake reserve and no overflow",
+    "existing worker can open exact own vault",
+    "blank vault blocked before RPC",
+    "payer sees binding and connect before payment",
+    "amount tampering blocked pre RPC",
+    "contract tampering blocked pre RPC",
+    "historical proof cannot route payer CAP76",
+    "historical proof cannot route payer CBGLA",
+    "invalid link fails work=mainnet",
+    "invalid link fails QCAIBAEARIHQ",
+    "invalid link fails IHQ&amount=0",
+    "zero external/network and errors"
+  ],
+  "passed": 19,
+  "external": 0,
+  "errors": []
+}

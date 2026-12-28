@@ -1,0 +1,26 @@
+{
+  "scope": "Independent public live TTL read, no maintain or other transaction",
+  "observedUTC": "2026-12-28T20:50:03.544Z",
+  "health": {
+    "vault": "CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW",
+    "owner": "GD6IJA46TBZIC6HR3JHTBTWCK4EEMGJMKKLEO7AMUXUDSQW3NNOTUP6O",
+    "rule": {
+      "savings": {
+        "tag": "Blend"
+      },
+      "savings_bps": 2000,
+      "cashout": "GCFWXDBOFCMCN2ZSQ33XKHGYAI5TRTJ6CZHJQBMWXK5AONMI4JNJLM2I",
+      "cashout_bps": 1000
+    },
+    "ledger": 6493469,
+    "minLedger": 6493468,
+    "closeTime": 1798491006,
+    "instanceLiveUntil": 6614417,
+    "codeLiveUntil": 6614393,
+    "ruleLiveUntil": 6614419,
+    "minRemaining": 120924,
+    "estimatedDays": 6.997916666666667,
+    "maintenanceDue": false
+  },
+  "chainWrites": false
+}
