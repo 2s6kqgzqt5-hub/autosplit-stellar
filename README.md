@@ -10,9 +10,9 @@ One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two 
 - [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
 - [Exact independent readback](docs/r4-two-payments-proof.json) (public disposable test accounts only).
 
-The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The hosted UI was separately tested in a fresh no-extension browser: 28/28 checks passed, including desktop/mobile, six malicious-link rejections and no-wallet guards; no external or non-GET requests or JS errors. [Hosted acceptance receipt](docs/r4-hosted-browser-receipt.json). This is not real browser-wallet signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
 
-**Public base demo:** [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/) · [public source](https://github.com/2s6kqgzqt5-hub/autosplit-stellar). This reusable payer-link candidate is pending controlled promotion and hosted readback.
+**Public base demo:** [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/) · [public source](https://github.com/2s6kqgzqt5-hub/autosplit-stellar). The reusable payer-link release is hosted and verified.
 
 **Why it exists:** workers can set a protected split rule on Stellar testnet, then share a reusable request. The payer reads and simulates the current saved on-chain rule, explicitly reviews/signs/submits once, and the existing atomic contract routes the payment directly to the destinations. The worker does not re-enter percentages for each payment through AutoSplit. Ordinary payments to a classic wallet are not intercepted.
 

@@ -10,17 +10,17 @@ One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two 
 - [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
 - [Exact independent readback](docs/r4-two-payments-proof.json) (public disposable test accounts only).
 
-The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The hosted UI was separately tested in a fresh no-extension browser: 28/28 checks passed, including desktop/mobile, six malicious-link rejections and no-wallet guards; no external or non-GET requests or JS errors. [Hosted acceptance receipt](docs/r4-hosted-browser-receipt.json). This is not real browser-wallet signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
 
 ## Reusable payer link — current candidate
 
-See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, exact Blend testnet asset/trustline prerequisites, explicit worker saved-rule check, optional amount link, and payer read/simulate/review/sign/send process. The current hosted deployment remains the preceding public design at candidate preparation; no new deployment or submission is claimed. Only payments via AutoSplit apply the saved rule; ordinary wallet transfers are not intercepted. Link creation, simulator, actual two-payment harness and historical receipts are separate proof scopes.
+See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, exact Blend testnet asset/trustline prerequisites, explicit worker saved-rule check, optional amount link, and payer read/simulate/review/sign/send process. The reusable payer-link release is hosted and verified; no contest submission is claimed. Only payments via AutoSplit apply the saved rule; ordinary wallet transfers are not intercepted. Link creation, simulator, actual two-payment harness and historical receipts are separate proof scopes.
 
 
-**Stellar testnet only.** The approved public testnet demo is hosted at [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/), and the [source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) is public. At the time this design candidate was prepared, the hosted site served R3; the new design remains pending promotion and public readback. No mainnet or audit claim.
+**Stellar testnet only.** The approved public testnet demo is hosted at [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/), and the [source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) is public. The hosted site now serves the reusable payer-link release; all nine served assets matched its staged build. No mainnet or audit claim.
 
 1. Open the public demo or clone/download the source. No private-repository invitation is needed to view the public project.
-2. To run this exact candidate locally, from the repository root run `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`.
+2. To run this exact release locally, from the repository root run `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`.
 3. Open **http://localhost:4173/**. Edit amount and percentages, then select **Run demo payment** to simulate 500 → 350 spendable / 100 savings / 50 cash-out. This no-wallet simulator never moves tokens. The separate live testnet workspace is below it and its reviewed contract is prefilled.
 4. Open **http://localhost:4173/passkey-demo.html** for the separate local self-funded testnet passkey demo. Only use isolated test funds; follow the explicit steps. The hosted passkey path is deliberately disabled pending a verified origin and sponsor.
 
@@ -32,7 +32,7 @@ See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, e
 
 ## Evidence and limits
 
-- Design candidate: 27 SDK tests, strict typecheck/build, 19 new presentation checks, 18 first-use checks and 22 browser regressions passed. See [design acceptance](docs/DESIGN-ACCEPTANCE.md). The [R3 acceptance](docs/R3-ACCEPTANCE.md) separately records its 9 race/identity browser cases.
+- Historical design candidate: 27 SDK tests, strict typecheck/build, 19 new presentation checks, 18 first-use checks and 22 browser regressions passed. See [design acceptance](docs/DESIGN-ACCEPTANCE.md). The [R3 acceptance](docs/R3-ACCEPTANCE.md) separately records its 9 race/identity browser cases.
 - Earlier actual testnet proofs: [500 test-USDC split](docs/LIVE-TESTNET.md), [separate Blend deposit/withdrawal](docs/LIVE-BLEND.md), [separate localhost passkey flow](docs/LIVE-PASSKEY.md). R3's [read-only receipt check](docs/r3-historical-readonly.json) matched the existing payment hash, not a new transaction.
 - Clean browser detected no Varial/Freighter extension. Real hosted extension-wallet authorization, recipient acceptance, and an integrated split-to-Blend journey remain unverified. No public-host sponsor configuration, real off-ramp, mainnet use or contest submission.
 
