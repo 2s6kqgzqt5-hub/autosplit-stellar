@@ -1,4 +1,4 @@
-# R5 consumer review candidate — private, pending promotion
+# R5 published consumer release - verified
 
 Base public main fda2c6b425c616fca277e2ed6ad03217d3cbc377. The design reduces initial screen complexity and makes the separate Blend supply route discoverable.
 
@@ -9,7 +9,7 @@ Live controls reveal after primary action. Worker rule, reusable link, payer and
 TLS evidence is the separately validated synthetic invoice proof page from the TLS lane at web/dist/tls-evidence/; static proof artifacts and reproducible tamper rejection, not a live verifier, real employer receipt, or integration.
 
 New actual local browser results:
-- 32/32 payer/request and consumer first-interaction checks including real Blend selector/working supply+withdraw controls, no-wallet fail-closed and mobile CTA within fold; zero external/non-GET requests or JS errors. docs/r5-consumer-browser-receipt.json.
+- 33/33 payer/request and consumer first-interaction checks including real Blend selector/working supply+withdraw controls, no-wallet fail-closed and mobile CTA within fold; zero external/non-GET requests or JS errors. docs/r5-consumer-browser-receipt.json.
 - 22/22 inherited checks including pending receipt/cross-lane custody, exact simulator conservation and guards; layout expectation updated to progressive disclosure, no external/JS error. docs/r5-regression-receipt.json.
 - 18/18 documented Python localhost actual first-use, no extension and passkey localhost/wrong-host route, no real RPC. The carried harness historical baseline manifest label is not a count of this candidate. docs/r5-firstuse-receipt.json.
 - 33/33 SDK tests, TypeScript and Vite build; bundle size warning unchanged.
