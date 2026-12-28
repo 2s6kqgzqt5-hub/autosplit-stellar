@@ -1,0 +1,23 @@
+Public GitHub Actions run 52391851143, head 1d480856b0a0c186ea54390345b37a6643b54257, job 162058150170, completed success.
+Selected actual public log lines (not the entire log):
+2026-12-28T21:46:07.9537046Z     Finished `release` profile [optimized] target(s) in 2m 25s
+2026-12-28T21:46:08.0763955Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T21:46:29.8437503Z     Finished `release` profile [optimized] target(s) in 21.73s
+2026-12-28T21:46:30.9312426Z HORIZON DESTINATION REPORT VERIFIED (local demonstration notary)
+2026-12-28T21:46:30.9326165Z reported_successful=true operation=invoke_host_function transfer=true
+2026-12-28T21:46:30.9340207Z destination=GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF
+2026-12-28T21:46:30.9354310Z asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56
+2026-12-28T21:46:30.9716683Z HORIZON DESTINATION REPORT VERIFIED (local demonstration notary)
+2026-12-28T21:46:30.9717232Z origin=https://horizon-testnet.stellar.org
+2026-12-28T21:46:30.9717809Z transaction_hash=789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc
+2026-12-28T21:46:30.9718343Z reported_successful=true operation=invoke_host_function transfer=true
+2026-12-28T21:46:30.9718860Z destination=GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF
+2026-12-28T21:46:30.9719590Z asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56
+2026-12-28T21:46:30.9720290Z amount withheld; not a proof of hidden amount
+2026-12-28T21:46:30.9720875Z other response values withheld; public ledger remains visible
+2026-12-28T21:46:30.9721601Z connection_time=2026-12-28 21:46:30 UTC; not independent consensus or amount proof
+2026-12-28T21:46:30.9722061Z tamper_negative_exit=101 reason=hash-opening-mismatch
+2026-12-28T21:46:30.9754865Z 249e3247e38b0b9fa66f2b35bf79cc1b6313ea6e694bfbc1c73de46f3a9d253a  /tmp/tmp.ETBvAMXAFS/valid.presentation.tlsn
+2026-12-28T21:46:30.9755729Z 1fa8c7f8f1154db2e872f60d1fe4d9e2b5b7d709949c725e5bf60f03beba14ec  /tmp/tmp.ETBvAMXAFS/tampered.presentation.tlsn
+
+Independent recovered proof: 10,010 bytes each, exact SHA-256 both verified; one byte changed at zero-based offset 8705 (ASCII F to G), final character of selected public destination. Only two G-address literals occur (selected destination and canonical asset issuer), no C-address literal; amount value absent from disclosed presentation. No separate local crypto rerun; actual runner performed verification and cryptographic negative.
