@@ -1,0 +1,114 @@
+diff --git a/crates/examples/attestation/present.rs b/crates/examples/attestation/present.rs
+index 96c643e..2b2d242 100644
+--- a/crates/examples/attestation/present.rs
++++ b/crates/examples/attestation/present.rs
+@@ -83,9 +83,16 @@ async fn create_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+             if reveal_all {
+                 builder.reveal_recv(response)?;
+             } else {
+-                builder.reveal_recv(json.get("id").unwrap())?;
+-                builder.reveal_recv(json.get("information.name").unwrap())?;
+-                builder.reveal_recv(json.get("meta.version").unwrap())?;
++                let tlsn_formats::json::JsonValue::Object(obj) = &json.root else {
++                    panic!("synthetic invoice must be a JSON object")
++                };
++                builder.reveal_recv(obj.without_pairs())?;
++                for pair in &obj.elems {
++                    builder.reveal_recv(pair.without_value())?;
++                    if pair.key == "status" || pair.key == "destination_class" {
++                        builder.reveal_recv(&pair.value)?;
++                    }
++                }
+             }
+         }
+         _ => {
+diff --git a/crates/examples/attestation/verify.rs b/crates/examples/attestation/verify.rs
+index 149945c..c86bcad 100644
+--- a/crates/examples/attestation/verify.rs
++++ b/crates/examples/attestation/verify.rs
+@@ -62,6 +62,8 @@ async fn verify_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+         hex::encode(key_data)
+     );
+ 
++    // Test-only explicit allowlist; the fixture signer is publicly known and not safe for production.
++    assert_eq!(hex::encode(key_data), "031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f", "unexpected test notary key");
+     // Verify the presentation.
+     let PresentationOutput {
+         server_name,
+@@ -81,6 +83,22 @@ async fn verify_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+     let received_bytes = partial_transcript
+         .received_unsafe(partial_transcript.len_received())
+         .unwrap();
++    // Check the expected origin, route, status, and exact authenticated invoice schema.
++    assert_eq!(server_name.to_string(), "test-server.io");
++    let req_raw = String::from_utf8_lossy(&sent_bytes);
++    assert!(req_raw.starts_with("GET /formats/json HTTP/1.1\r\n"));
++    assert!(req_raw.contains("host: test-server.io\r\n"));
++    let recv_raw = String::from_utf8_lossy(&received_bytes);
++    let (headers, body) = recv_raw.split_once("\r\n\r\n").unwrap();
++    assert!(headers.starts_with("HTTP/1.1 200 OK\r\n"));
++    assert!(headers.contains("content-type: application/json"));
++    let rest = body.strip_prefix("{\"amount_units\":").unwrap();
++    let (amount, rest) = rest.split_once(",\"destination_class\":\"savings\",\"private_customer\":").unwrap();
++    let secret = rest.strip_suffix(",\"status\":\"paid\"}").unwrap();
++    assert!(!amount.is_empty() && amount.as_bytes().iter().all(|&b| b == 0));
++    let secret_inner = secret.strip_prefix('"').and_then(|s| s.strip_suffix('"')).unwrap();
++    assert!(!secret_inner.is_empty() && secret_inner.as_bytes().iter().all(|&b| b == 0));
++    println!("SYNTHETIC INVOICE PASS: paid, destination class=savings; amount and customer withheld. No Stellar payment claim.");
+     let sent = String::from_utf8_lossy(&sent_bytes).replace('\0', "X");
+     let recv = String::from_utf8_lossy(&received_bytes).replace('\0', "X");
+ 
+diff --git a/crates/server-fixture/server/src/data/1kb.json b/crates/server-fixture/server/src/data/1kb.json
+index 26d235c..d81cd20 100644
+--- a/crates/server-fixture/server/src/data/1kb.json
++++ b/crates/server-fixture/server/src/data/1kb.json
+@@ -1,47 +1 @@
+-{
+-  "id": 1234567890,
+-  "information": {
+-    "name": "John Doe",
+-    "address": {
+-      "street": "123 Elm Street",
+-      "city": "Anytown",
+-      "state": "XY",
+-      "postalCode": "12345"
+-    },
+-    "favoriteColors": ["blue", "red", "green", "yellow"],
+-    "description": "John is a software engineer. He enjoys hiking, playing video games, and reading books. His favorite book is 'Moby Dick'.",
+-    "education": {
+-      "degree": "Bachelor's in Computer Science",
+-      "school": "Anytown University"
+-    },
+-    "family": {
+-      "siblings": [
+-        {
+-          "name": "Jane Doe",
+-          "relation": "Sister",
+-          "age": 24
+-        },
+-        {
+-          "name": "Jack Doe",
+-          "relation": "Brother",
+-          "age": 20
+-        }
+-      ],
+-      "parents": {
+-        "father": {
+-          "name": "James Doe",
+-          "age": 55
+-        },
+-        "mother": {
+-          "name": "Jenny Doe",
+-          "age": 53
+-        }
+-      }
+-    }
+-  },
+-  "meta": {
+-    "createdAt": "2022-01-15T14:52:55Z",
+-    "lastUpdatedAt": "2023-01-12T16:42:10Z",
+-    "version": 1.2
+-  }
+-}
+\ No newline at end of file
++{"amount_units":731829,"destination_class":"savings","private_customer":"SYNTHETIC_CUSTOMER_SECRET","status":"paid"}

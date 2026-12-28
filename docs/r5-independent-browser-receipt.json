@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "desktop headline and full CTA above fold": {
+      "pass": true,
+      "detail": {
+        "top": 650.03125,
+        "bottom": 700.03125,
+        "width": 578
+      }
+    },
+    "desktop no horizontal overflow": {
+      "pass": true
+    },
+    "desktop precise simulated initial 350/100/50": {
+      "pass": true
+    },
+    "desktop clear preview label": {
+      "pass": true
+    },
+    "desktop Wallet default and Blend separate": {
+      "pass": true
+    },
+    "desktop Blend explicitly separate payment-to-wallet first": {
+      "pass": true
+    },
+    "desktop Blend choice opens separate details": {
+      "pass": true,
+      "detail": ""
+    },
+    "desktop wallet choice hides Blend note": {
+      "pass": true
+    },
+    "desktop setup CTA reaches explicit wallet": {
+      "pass": true
+    },
+    "desktop setup no wallet, sign and send disabled": {
+      "pass": true
+    },
+    "desktop payer hides preview and worker rule": {
+      "pass": true
+    },
+    "desktop payer locks public worker and amount": {
+      "pass": true
+    },
+    "desktop payer no-wallet status unverified": {
+      "pass": true
+    },
+    "desktop payer cannot sign/send without wallet": {
+      "pass": true,
+      "detail": "Connect the paying testnet wallet before reading and simulating a payment. No transaction sent."
+    },
+    "desktop invalid duplicate request refuses payment": {
+      "pass": true
+    },
+    "desktop TLS evidence honest bounded status": {
+      "pass": true
+    },
+    "mobile headline and full CTA above fold": {
+      "pass": true,
+      "detail": {
+        "top": 655.96875,
+        "bottom": 703.96875,
+        "width": 322
+      }
+    },
+    "mobile no horizontal overflow": {
+      "pass": true
+    },
+    "mobile precise simulated initial 350/100/50": {
+      "pass": true
+    },
+    "mobile clear preview label": {
+      "pass": true
+    },
+    "mobile Wallet default and Blend separate": {
+      "pass": true
+    },
+    "mobile Blend explicitly separate payment-to-wallet first": {
+      "pass": true
+    },
+    "mobile Blend choice opens separate details": {
+      "pass": true,
+      "detail": ""
+    },
+    "mobile wallet choice hides Blend note": {
+      "pass": true
+    },
+    "mobile setup CTA reaches explicit wallet": {
+      "pass": true
+    },
+    "mobile setup no wallet, sign and send disabled": {
+      "pass": true
+    },
+    "mobile payer hides preview and worker rule": {
+      "pass": true
+    },
+    "mobile payer locks public worker and amount": {
+      "pass": true
+    },
+    "mobile payer no-wallet status unverified": {
+      "pass": true
+    },
+    "mobile payer cannot sign/send without wallet": {
+      "pass": true,
+      "detail": "Connect the paying testnet wallet before reading and simulating a payment. No transaction sent."
+    },
+    "mobile invalid duplicate request refuses payment": {
+      "pass": true
+    },
+    "mobile TLS evidence honest bounded status": {
+      "pass": true
+    },
+    "no JS errors": {
+      "pass": true,
+      "detail": []
+    },
+    "zero network mutation or external access": {
+      "pass": true,
+      "detail": {
+        "nonGET": [],
+        "external": []
+      }
+    }
+  },
+  "errors": [],
+  "external": [],
+  "nonGET": [],
+  "views": {
+    "desktop": {
+      "title": "AutoSplit — Route your payday",
+      "cta": {
+        "top": 650.03125,
+        "bottom": 700.03125,
+        "width": 578
+      },
+      "firstViewport": [
+        "AutoSplit",
+        "YOUR PAYDAY",
+        "Your payday, split.",
+        "Set once. Share a payment link.",
+        "Payment amount\nBlend test USDC",
+        "Spendable",
+        "350.0000000",
+        "350",
+        "Savings",
+        "100.0000000",
+        "100",
+        "Cash-out",
+        "50.0000000",
+        "50",
+        "Save to",
+        "Wallet",
+        "Blend separate deposit",
+        "Illustrative allocation only. Rounding remainder goes to spending. No funds moved.",
+        "Set up my split\n→",
+        "Try a demo payment",
+        "View proof ↗",
+        "Project details",
+        "TLS evidence"
+      ],
+      "tls": "autosplit.\n← Back to AutoSplit\nRECORDED VERIFIED TEST FIXTURE · 28 DEC 2026\nReveal the claim.\nKeep the details out.\n\nA real local TLSNotary experiment authenticated a fictional invoice response and revealed selected fields without including two mock private values in its presentation.\n\nNot a live verifier or Stellar receipt. This static page reports a recorded synthetic TLS transcript verification, not a payment, wallet balance, actual identity, or private on-chain settlement. No wallet required.\nDISCLOSED SOURCE CLAIM · RECORDED\nSynthetic invoice\nInvoice status (fictional)\npaid\nDestination class (fictional)\nsavings\nAmount\nWithheld\nCustomer\nWithheld\n\nVerified by a CLI at 2026-12-28 19:09:30 UTC against a pinned, test-only local notary key. Hidden lengths remain visible; claims about hidden contents are not proved.\n\nRECORDED CRYPTOGRAPHIC NEGATIVE CONTROL\nOne altered claim. Rejected.\n1\n\nChanged the disclosed fictional invoice status from paid to fail in the presentation bytes.\n\n2\n\nThe C"
+    },
+    "mobile": {
+      "title": "AutoSplit — Route your payday",
+      "cta": {
+        "top": 655.96875,
+        "bottom": 703.96875,
+        "width": 322
+      },
+      "firstViewport": [
+        "AutoSplit",
+        "YOUR PAYDAY",
+        "Your payday, split.",
+        "Set once. Share a payment link.",
+        "Payment amount\nBlend test USDC",
+        "Spendable",
+        "350.0000000",
+        "350",
+        "Savings",
+        "100.0000000",
+        "100",
+        "Cash-out",
+        "50.0000000",
+        "50",
+        "Save to",
+        "Wallet",
+        "Blend separate deposit",
+        "Illustrative allocation only. Rounding remainder goes to spending. No funds moved.",
+        "Set up my split\n→",
+        "Try a demo payment",
+        "View proof ↗",
+        "Project details",
+        "TLS evidence"
+      ],
+      "tls": "autosplit.\n← Back to AutoSplit\nRECORDED VERIFIED TEST FIXTURE · 28 DEC 2026\nReveal the claim.\nKeep the details out.\n\nA real local TLSNotary experiment authenticated a fictional invoice response and revealed selected fields without including two mock private values in its presentation.\n\nNot a live verifier or Stellar receipt. This static page reports a recorded synthetic TLS transcript verification, not a payment, wallet balance, actual identity, or private on-chain settlement. No wallet required.\nDISCLOSED SOURCE CLAIM · RECORDED\nSynthetic invoice\nInvoice status (fictional)\npaid\nDestination class (fictional)\nsavings\nAmount\nWithheld\nCustomer\nWithheld\n\nVerified by a CLI at 2026-12-28 19:09:30 UTC against a pinned, test-only local notary key. Hidden lengths remain visible; claims about hidden contents are not proved.\n\nRECORDED CRYPTOGRAPHIC NEGATIVE CONTROL\nOne altered claim. Rejected.\n1\n\nChanged the disclosed fictional invoice status from paid to fail in the presentation bytes.\n\n2\n\nThe C"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "observed_utc": "2026-12-28T19:23:23.652Z",
+  "exact_server": "python -m http.server 4189 --bind 127.0.0.1 --directory web/dist",
+  "baseline_release_manifest_entries": 27,
+  "candidate_build": true,
+  "checks": {
+    "documented localhost exact route returns 200": true,
+    "initial calculator 350/100/50": true,
+    "main demo works no wallet": true,
+    "no second demo payout": true,
+    "no external traffic in first-use demo": true,
+    "no sign/submission before review": true,
+    "no-extension fallback does not prepare transaction": true,
+    "empty payer asks for correct field before RPC": true,
+    "empty worker asks for correct field before RPC": true,
+    "linked passkey route works": true,
+    "passkey starts at explicit funding button only": true,
+    "no passkey traffic prior to action": true,
+    "numeric address passkey correctly refuses": true,
+    "pending hash restores in fresh tab": true,
+    "cross-tab reconciliation no false unresolved state": true,
+    "mobile no horizontal overflow": true,
+    "zero JS page exceptions": true,
+    "no unexpected external request before explicit input validation research": true
+  },
+  "attempted_external": [],
+  "page_errors": [],
+  "non_get": [],
+  "findings": {
+    "first_visible_simulated_receipt_ms": {
+      "from_documented_url_navigation": 899,
+      "load_to_ready": 843,
+      "click_to_visible": 57,
+      "clock": "observed on this Dell, isolated headless browser; Python server already running; excludes install/invitation and is not real transaction receipt"
+    },
+    "no_wallet": "Wallet extension not detected. Open Varial/Freighter.",
+    "earliest_actual_live_path_blocker": "No real testnet wallet extension in clean browser; connect explicitly fails with Wallet extension not detected. Open Varial/Freighter.. Existing private invitation access and recipient first use unverified.",
+    "empty_payment": "Enter a valid payer testnet address. No transaction sent.",
+    "empty_payment_attempt_count": 0,
+    "empty_clear_rule": "Enter a valid worker testnet address. No transaction sent.",
+    "empty_clear_rule_attempt_count": 0,
+    "wrong_host_message": "Open http://localhost:4173/passkey-demo.html on a local server. Public hosts are intentionally disabled for this unsponsored test route.",
+    "cross_tab_after_resolution": {
+      "text": "Pending journal changed in this browser. This tab has not verified the result for aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. Check that exact receipt independently.",
+      "check_button_enabled": false,
+      "storage_cleared": true
+    },
+    "network_safety": "All non-local requests aborted by test harness before network; no real RPC, wallet, submission, testnet funds or passkey created."
+  }
+}

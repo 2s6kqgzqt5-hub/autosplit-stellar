@@ -1,0 +1,31 @@
+Verifying presentation with k256 key: 031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f
+
+**Ask yourself, do you trust this key?**
+
+SYNTHETIC INVOICE PASS: paid, destination class=savings; amount and customer withheld. No Stellar payment claim.
+-------------------------------------------------------------------
+Successfully verified that the data below came from a session with test-server.io at 2026-12-28 19:09:30 UTC.
+Note that the data which the Prover chose not to disclose are shown as X.
+
+Data sent:
+
+GET /formats/json HTTP/1.1
+host: test-server.io
+accept: */*
+accept-encoding: identity
+connection: close
+user-agent: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+
+
+Data received:
+
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 116
+connection: close
+date: Mon, 28 Dec 2026 19:09:30 GMT
+
+{"amount_units":XXXXXX,"destination_class":"savings","private_customer":"XXXXXXXXXXXXXXXXXXXXXXXXX","status":"paid"}
+
+-------------------------------------------------------------------

@@ -1,0 +1,8 @@
+Verifying presentation with k256 key: 031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f
+
+**Ask yourself, do you trust this key?**
+
+
+thread 'main' (152) panicked at crates/examples/attestation/verify.rs:74:47:
+called `Result::unwrap()` on an `Err` value: PresentationError { kind: Transcript, source: Some(TranscriptProofError { kind: Hash, source: Some("hash opening does not match any commitment") }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -5,101 +5,65 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
   <title>AutoSplit — Route your payday</title>
-  <script type="module" crossorigin src="./assets/main-CtxNCcti.js"></script>
+  <script type="module" crossorigin src="./assets/main-BeAW1Ti0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/blend-Bsqu2D42.js">
   <link rel="stylesheet" crossorigin href="./assets/blend-DMRs2ZHp.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-DyrJYVTy.css">
 </head>
-<body class="studio">
+<body class="consumer">
 <main>
-  <nav class="masthead" aria-label="Main navigation">
-    <a class="wordmark" href="#top" aria-label="AutoSplit home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#212720"/><path d="M10 22h9m0 0 10-10h5M19 22h15m-15 0 10 10h5" fill="none" stroke="#d8f85a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>auto<span class="wordmark-split">split</span><small>PAYMENT ROUTING</small></span></a>
-    <div class="nav-links"><a class="nav-current" href="#simulator">Simulator</a><a href="#live">Live workspace</a><a href="https://stellar.expert/explorer/testnet/tx/cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c" target="_blank" rel="noopener noreferrer">Proof ↗</a></div>
-    <span class="network"><i></i> STELLAR TESTNET</span>
-  </nav>
-  <header id="top" class="hero">
-    <div><span class="tag">STELLAR TESTNET • PUBLIC DEMO</span><h1>Set your split once.<br> <em>Get paid on your terms.</em></h1></div>
-    <div class="hero-aside"><p>Save a worker rule, share a payment link and let a payer send through AutoSplit to route each payment. Ordinary wallet transfers are not intercepted.</p><a href="#simulator" class="textlink">Try the simulator <span>↘</span></a></div>
-  </header>
-  <section id="workerJourney" class="journey" aria-label="Reusable payment flow">
- <div><b>1</b><span><strong>Save your split</strong><small>Set one rule with your worker wallet.</small></span></div>
- <div><b>2</b><span><strong>Share a pay link</strong><small>Share only your public address and optional amount.</small></span></div>
- <div><b>3</b><span><strong>Receive the split</strong><small>Payer reviews and sends through AutoSplit.</small></span></div>
- <a href="#live" class="journey-action">Set up &amp; share <span>→</span></a>
-</section>
+<nav class="consumer-nav" aria-label="Main navigation">
+ <a class="consumer-mark" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#244be8"/><path d="M8 18h8m0 0 7-8h5M16 18h12m-12 0 7 8h5" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>AutoSplit</b></a>
+ <span class="consumer-network"><i></i> Testnet</span>
+</nav>
+<div id="top" class="consumer-intro"><p class="mini-label">YOUR PAYDAY</p><h1>Your payday, split.</h1><p>Set once. Share a payment link.</p></div>
+<section id="workerJourney" hidden aria-label="Reusable payment flow"></section>
 <section id="payerRequestHeader" class="pay-request" hidden>
- <div id="payerHeader" hidden><span class="tag">STELLAR TESTNET · PAYMENT REQUEST</span><h1>Pay the worker.<br><em>Use their saved split.</em></h1><p>This request identifies a public address, not an identity endorsement. Check the exact address independently. AutoSplit never signs or sends without your explicit actions.</p><div class="request-amount"><div class="request-worker"><small>REQUESTED WORKER</small><strong id="requestedWorker"></strong></div><div class="request-value"><label for="amount">Payment amount (Blend test USDC)</label><div id="payerAmountSlot"></div></div></div><p id="payerRuleStatus" role="status">Not checked. Connect to read the current saved rule.</p></div>
+ <div id="payerHeader" hidden><p class="mini-label">PAYMENT REQUEST · TESTNET</p><h1>Pay the worker.</h1><div class="request-worker"><small>Worker address</small><strong id="requestedWorker"></strong></div><label for="amount">Payment amount (Blend test USDC)</label><div id="payerAmountSlot"></div><p id="payerRuleStatus" role="status">Connect your wallet to read the saved split. Verify the address first.</p></div>
  <p id="requestError" class="error" role="alert" hidden></p><a href="./">Open worker setup instead</a>
 </section>
-<section id="simulator" class="routing" aria-labelledby="sim-title">
-    <div class="control">
-      <div class="eyebrow"><span>01 / PLAN</span><span class="mode-badge"><i></i> SIMULATOR</span></div>
-      <h2 id="sim-title">Build your split</h2><p class="lede">A test payment with your rules.</p>
-      <label class="field-label" for="amount">Payment amount <span>BLEND TEST USDC</span></label>
-      <div class="money-input"><span aria-hidden="true">$</span><input id="amount" value="500" inputmode="decimal" aria-label="Payment amount (Blend test USDC)"><span aria-hidden="true">USDC</span></div>
-      <div class="row controls-ratios">
-        <div><label class="field-label" for="savingsPct"><i class="dot savings-dot"></i> Savings</label><div class="percentage"><input id="savingsPct" type="number" value="20" min="0" max="100" step=".01"><span>%</span></div></div>
-        <div><label class="field-label" for="cashoutPct"><i class="dot cash-dot"></i> Cash-out</label><div class="percentage"><input id="cashoutPct" type="number" value="10" min="0" max="100" step=".01"><span>%</span></div></div>
-      </div>
-      <p class="helper">The remainder stays spendable.</p>
-      <button id="demoPay" class="primary-action">Run demo payment <span aria-hidden="true">→</span></button>
-      <div class="help-row"><span>Simulated. No network or wallet.</span><button id="demoReset" class="link-button secondary">Reset demo ↻</button></div>
-    </div>
-    <div class="flow">
-      <div class="eyebrow"><span>02 / ROUTE</span><span>ALLOCATION PREVIEW</span></div>
-      <div class="flow-heading"><h2>Where it goes</h2><span class="flow-label">TEST UNITS</span></div>
-      <div class="route-rail">
-        <div class="source"><span class="source-motif" aria-hidden="true">↗</span><span>PAYDAY<small>One payment</small></span><b>01</b></div>
-        <div class="connector" aria-hidden="true">
-          <svg viewBox="0 0 92 246" preserveAspectRatio="none"><path class="line-spend" d="M0 123H16Q25 123 25 113V44Q25 34 35 34H92"/><path class="line-save" d="M0 123H92"/><path class="line-cash" d="M0 123H16Q25 123 25 133V202Q25 212 35 212H92"/><circle cx="25" cy="123" r="5" fill="#e9e9df"/></svg>
-        </div>
-        <div class="destinations">
-          <article class="destination spend-dest"><span class="dest-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 11h16M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>SPENDABLE</small><strong id="spend">350.0000000</strong></div><span class="dest-number">A</span></article>
-          <article class="destination save-dest"><span class="dest-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v10H5zM8 10V6a4 4 0 0 1 8 0v4m-4 4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>SAVINGS</small><strong id="save">100.0000000</strong></div><span class="dest-number">B</span></article>
-          <article class="destination cash-dest"><span class="dest-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>CASH-OUT ADDRESS</small><strong id="cash">50.0000000</strong></div><span class="dest-number">C</span></article>
-        </div>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="spendBar"></i><i id="saveBar"></i><i id="cashBar"></i></div>
-      <p id="previewStatus" role="status">Illustrative allocation only. No funds moved.</p>
-    </div>
-    <div class="ledger" aria-labelledby="receipt-title">
-      <div class="ledger-title"><span class="ledger-icon" aria-hidden="true">≋</span><div><span class="eyebrow">03 / RESULT</span><h3 id="receipt-title">Demo ledger</h3></div></div>
-      <div class="ledger-amount"><small>WORKER RECEIVED</small><strong id="demoWorker">0.0000000</strong></div>
-      <div class="ledger-amount"><small>SAVINGS RECEIVED</small><strong id="demoSavings">0.0000000</strong></div>
-      <div class="ledger-amount"><small>CASH-OUT RECEIVED</small><strong id="demoCashout">0.0000000</strong></div>
-      <p id="demoStatus" role="status">Demo payer starts with 500 test units.</p>
-    </div>
-  </section>
-  <section class="proof-band" aria-label="Verify testnet payment">
-    <span class="proof-mark" aria-hidden="true">✓</span><div><strong>Tested on Stellar, not just in a calculator.</strong><small>See the recorded 500 Blend test USDC payment on-chain. The simulator above never moves tokens.</small></div><a href="https://stellar.expert/explorer/testnet/tx/cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c" target="_blank" rel="noopener noreferrer">View testnet receipt ↗</a>
-  </section>
+<section id="simulator" class="routing consumer-split" aria-label="Your payment allocation">
+ <div class="consumer-amount"><label for="amount">Payment amount <span>Blend test USDC</span></label><div class="money-input"><span aria-hidden="true">$</span><input id="amount" value="500" inputmode="decimal" aria-label="Payment amount (Blend test USDC)"><span aria-hidden="true">USDC</span></div></div>
+ <div class="bar consumer-bar" aria-hidden="true"><i id="spendBar"></i><i id="saveBar"></i><i id="cashBar"></i></div>
+ <div class="consumer-routes">
+  <div class="consumer-route"><span class="route-symbol spend-symbol" aria-hidden="true">↗</span><div><label>Spendable</label><small>Remainder</small></div><strong id="spend">350.0000000</strong></div>
+  <div class="consumer-route"><span class="route-symbol saving-symbol" aria-hidden="true">+</span><div><label for="savingsPct">Savings</label><div class="mini-percent"><input id="savingsPct" type="number" value="20" min="0" max="100" step=".01"><span>%</span></div></div><strong id="save">100.0000000</strong></div>
+  <div class="consumer-route"><span class="route-symbol cash-symbol" aria-hidden="true">→</span><div><label for="cashoutPct">Cash-out</label><div class="mini-percent"><input id="cashoutPct" type="number" value="10" min="0" max="100" step=".01"><span>%</span></div></div><strong id="cash">50.0000000</strong></div>
+ </div>
+ <fieldset class="savings-choice"><legend>Save to</legend><label><input type="radio" name="savingsDestination" value="wallet" checked><span>Wallet</span></label><label><input type="radio" name="savingsDestination" value="blend"><span>Blend <small>separate deposit</small></span></label></fieldset>
+ <p id="savingsChoiceStatus" class="choice-status" hidden>Payment goes to your wallet first. Supply to Blend separately.</p>
+ <p id="previewStatus" role="status">Illustrative allocation only. No funds moved.</p>
+ <a id="startSetup" class="consumer-action" href="#live">Set up my split <span aria-hidden="true">→</span></a>
+ <div class="consumer-secondary"><button id="demoPay" class="link-button">Try a demo payment</button><a href="https://stellar.expert/explorer/testnet/tx/0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd" target="_blank" rel="noopener noreferrer">View proof ↗</a></div>
+ <div class="ledger consumer-ledger" aria-label="Demo result"><div class="ledger-amount"><small>Spendable received</small><strong id="demoWorker">0.0000000</strong></div><div class="ledger-amount"><small>Savings received</small><strong id="demoSavings">0.0000000</strong></div><div class="ledger-amount"><small>Cash-out received</small><strong id="demoCashout">0.0000000</strong></div></div>
+ <p id="demoStatus" role="status">Demo payer starts with 500 test units.</p><button id="demoReset" class="link-button secondary">Reset demo</button>
+</section>
   <section id="live" class="live-section" aria-labelledby="live-title">
-    <div class="section-head"><div><span class="tag">LIVE TESTNET WORKSPACE</span><h2 id="live-title"><span id="liveTitleText">Set and share your rule.</span></h2></div><p>Use testnet tokens only. Review, sign, submit and verify each action separately.</p></div>
+    <div class="section-head"><div><span class="mini-label">TESTNET</span><h2 id="live-title"><span id="liveTitleText">Connect &amp; set your split.</span></h2></div></div>
     <div class="workspace">
       <div class="setup">
-        <section class="step"><div class="step-heading"><span>01</span><div><h3 id="walletStepTitle">Connect your testnet wallet</h3><p>Connect Varial or Freighter on Stellar testnet.</p></div></div>
+        <section class="step" id="walletSetup"><div class="step-heading"><span>01</span><div><h3 id="walletStepTitle">Connect your testnet wallet</h3></div></div>
           <button id="connectWallet">Connect Varial / Freighter</button><button id="useWorker" class="secondary" disabled>Use as worker</button><button id="usePayer" class="secondary" disabled>Use as payer</button><p id="walletStatus" role="status">No wallet connected. Switch your wallet to Stellar testnet first.</p><details class="wallet-prereqs"><summary>Testnet setup: wallet, XLM fees and Blend test USDC</summary><p><a href="https://varialwallet.com/" target="_blank" rel="noopener noreferrer">Install Varial</a> (formerly Freighter) · <a href="https://developers.stellar.org/docs/build/guides/freighter/sign-soroban-xdrs" target="_blank" rel="noopener noreferrer">Official signing guide</a> · <a href="https://lab.stellar.org/" target="_blank" rel="noopener noreferrer">Stellar Lab: fund a testnet account for XLM fees</a> · <a href="https://testnet.blend.capital/" target="_blank" rel="noopener noreferrer">Blend testnet faucet</a>.</p><p>This contract accepts the specific Blend testnet USDC asset, not standard Circle testnet USDC. Payer must have that asset and test XLM for fees; receiving classic accounts need its trustline. Set these up yourself; AutoSplit does not fund wallets or create trustlines automatically.</p><details><summary>Exact supported test asset contract</summary><code>CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU</code></details></details>
         </section>
-        <section class="step worker-only"><div class="step-heading"><span>02</span><div><h3>Set the worker's rule</h3><p>Uses the draft percentages from the simulator above. Save them on-chain once through review, sign and submit. No real off-ramp is provided.</p></div></div>
-          <label>Worker testnet account<input id="worker" autocomplete="off" spellcheck="false" placeholder="G…"></label><label>Worker savings address<input id="savingAddress" autocomplete="off" spellcheck="false" placeholder="G…"></label><label>Cash-out destination address<input id="cashoutAddress" autocomplete="off" spellcheck="false" placeholder="G…"></label><p>Savings stays with its specified destination. Set that destination to your worker account if you intend to supply it separately to Blend.</p><button id="prepareRule">Review rule transaction</button><button id="clearRule" class="secondary">Review clearing rule</button> <a class="review-shortcut" href="#review-station">Open review ↓</a><p class='inline-status' id='ruleInline' hidden></p><div class="share-box">
- <h4>Share your reusable payment request</h4><p>After the worker's rule is signed, submitted and its receipt checked, explicitly read the current on-chain rule here. A link can be drafted first, but a payer will refuse a missing rule.</p>
+        <details class="step worker-only flow-step" id="workerSetup"><summary>Set your rule</summary><p>Save the percentages above on-chain.</p>
+          <label>Worker testnet account<input id="worker" autocomplete="off" spellcheck="false" placeholder="G…"></label><label>Worker savings address<input id="savingAddress" autocomplete="off" spellcheck="false" placeholder="G…"></label><label>Cash-out destination address<input id="cashoutAddress" autocomplete="off" spellcheck="false" placeholder="G…"></label><p class="compact-hint">For Blend, use your worker wallet as savings address.</p><button id="prepareRule">Review rule</button><button id="clearRule" class="secondary minor-action">Clear rule</button> <a class="review-shortcut" href="#review-station">Review ↓</a><p class='inline-status' id='ruleInline' hidden></p><details class="share-box"><summary>Share payment link</summary>
+ <p>Check the saved rule before sharing.</p>
  <button id="verifySavedRule" class="secondary">Check saved on-chain rule</button><p id="savedRuleStatus" role="status">Draft rule values are not on-chain proof. Check the saved rule after a confirmed rule transaction.</p>
  <label><input id="includeRequestAmount" type="checkbox"> Include a requested amount (optional)</label><label id="requestAmountLabel" hidden>Requested Blend test USDC amount<input id="requestAmount" inputmode="decimal" placeholder="e.g. 500"></label>
  <button id="createRequest">Create payer link</button><p id="requestStatus" role="status">Links contain only your public worker address and optional amount.</p>
  <div id="requestLinkWrap" hidden><label>Share this payer link<input id="requestLink" readonly></label><button id="copyRequest" class="secondary" disabled>Copy payer link</button><p id="copyStatus" role="status"></p></div>
-</div>
-        </section>
-        <section class="step"><div class="step-heading"><span id="paymentStepIndex">03</span><div><h3 id="paymentStepTitle">Prepare the payment</h3><p id="paymentStepDescription">Uses the amount above and reads the worker’s active on-chain rule, not the unsaved preview.</p></div></div>
-          <div class="payer-fields"><div id="payerWorkerSlot"></div></div><label>Payer testnet account<input id="payer" autocomplete="off" spellcheck="false" placeholder="G…"></label><button id="preparePayment">Read active rule &amp; simulate payment</button> <a class="review-shortcut" href="#review-station">Open review ↓</a><p class="inline-status" id="payInline" hidden></p><p>If the active rule changes, the checked payment fails rather than sending under new terms.</p>
-        </section>
-        <section class="step worker-only"><div class="step-heading"><span>04</span><div><h3>Optional savings action</h3><p>After payday, worker may separately supply or request withdrawal from the reviewed Blend TestnetV2 pool. No automatic deposit or guaranteed yield.</p></div></div><label>Savings amount<input id="blendAmount" inputmode="decimal" value="100"></label><button id="prepareSupply">Review supply</button><button id="prepareWithdraw" class="secondary">Review withdrawal</button> <a class="review-shortcut" href="#review-station">Open review ↓</a><p class="inline-status" id="blendInline" hidden></p></section>
-        <section class="step deployment worker-only"><div class="step-heading"><span>↗</span><div><h3>Testnet deployment</h3><p>Verified deployment prefilled. The contract and reviewed WASM hash are required for actual simulation.</p></div></div><details id="deploymentDetails"><summary>Advanced contract evidence</summary><label>Contract ID<input id="contract" value="CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR" autocomplete="off" spellcheck="false"></label><label>Reviewed WASM SHA-256<input id="hash" readonly value="c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3" autocomplete="off" spellcheck="false"></label><p><a href="https://stellar.expert/explorer/testnet/tx/cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c" target="_blank" rel="noopener noreferrer">View the verified 500 Blend test USDC payment.</a></p></details><p><a href="./passkey-demo.html">Passkey demo requires localhost; unavailable on this public host.</a></p></section>
+</details></details><details class="step flow-step" id="paymentSetup"><summary><span id="paymentStepIndex" hidden>03</span><span id="paymentStepTitle">Make a payment</span></summary><div class="step-heading" hidden><span>03</span><div><h3>Prepare the payment</h3><p id="paymentStepDescription">Uses the amount above and reads the worker’s active on-chain rule, not the unsaved preview.</p></div></div>
+          <div class="payer-fields"><div id="payerWorkerSlot"></div></div><label>Payer testnet account<input id="payer" autocomplete="off" spellcheck="false" placeholder="G…"></label><button id="preparePayment">Review payment</button> <a class="review-shortcut" href="#review-station">Open review ↓</a><p class="inline-status" id="payInline" hidden></p>
+        </details><details class="step worker-only flow-step" id="blendSetup"><summary>Save with Blend</summary><p>After payment, supply from your worker wallet. Not automatic.</p><label>Savings amount<input id="blendAmount" inputmode="decimal" value="100"></label><button id="prepareSupply">Supply to Blend</button><button id="prepareWithdraw" class="secondary">Review withdrawal</button> <a class="review-shortcut" href="#review-station">Open review ↓</a><p class="inline-status" id="blendInline" hidden></p></details><section class="step deployment worker-only"><div class="step-heading"><span>↗</span><div><h3>Testnet deployment</h3><p>Verified deployment prefilled. The contract and reviewed WASM hash are required for actual simulation.</p></div></div><details id="deploymentDetails"><summary>Advanced contract evidence</summary><label>Contract ID<input id="contract" value="CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR" autocomplete="off" spellcheck="false"></label><label>Reviewed WASM SHA-256<input id="hash" readonly value="c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3" autocomplete="off" spellcheck="false"></label><p><a href="https://stellar.expert/explorer/testnet/tx/cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c" target="_blank" rel="noopener noreferrer">View the verified 500 Blend test USDC payment.</a></p></details></section>
       </div>
       <aside class="review">
-        <section id="review-station" class="review-panel"><div class="eyebrow"><i class="dot"></i> TRANSACTION REVIEW</div><h3>Review &amp; confirm</h3><p id="result" role="status">No transaction prepared or sent.</p><details><summary>Advanced transaction XDR</summary><label>Unsigned testnet transaction XDR<textarea id="xdr" readonly rows="4"></textarea></label></details><p id="reviewDetails">Prepare a transaction first. Read the exact terms before signing.</p><div class="review-actions"><div><span>1</span><button id="signReviewed" disabled>Review &amp; sign in wallet</button></div><div><span>2</span><button id="sendReviewed" disabled>Submit signed TESTNET transaction</button></div><div><span>3</span><button id="checkReceipt" class="secondary" disabled>Check recorded hash</button></div></div><p id="receipt" role="status">Nothing submitted. Submission is separate from signing. No automatic retries.</p><p id="receiptEvidence" role="status" hidden></p><p class="fineprint">Blend uses the worker's wallet and verified testnet pool. Review the maximum test XLM fee before signing.</p></section>
-        <section class="card passkey worker-only"><span class="tag">EXPERIMENTAL / TESTNET</span><h3>Passkey worker</h3><p id="pkStatus">Disabled until a verified HTTPS origin and fee sponsor are configured. No passkey created.</p><details id="pkConfig"><summary>Passkey options</summary><p>Unaudited SDK; test tokens only. A separate wallet passkey is tied to this origin. Sponsor must support this app; no automatic funding.</p><label><input id="pkConsent" type="checkbox"> I intend to create/connect a TESTNET smart account and explicitly use the configured sponsor.</label><button id="pkCreate" disabled>Create testnet smart account</button><button id="pkConnect" disabled>Connect existing passkey</button><button id="pkUse" disabled>Use worker account</button><div class="row"><button id="pkRule" disabled>Review rule</button><button id="pkClear" disabled>Review clear</button><button id="pkSupply" disabled>Review supply</button><button id="pkWithdraw" disabled>Review withdrawal</button></div><p id="pkReview">No action prepared.</p><button id="pkSubmit" disabled>Sign &amp; submit reviewed TESTNET action</button><button id="pkCheck" class="secondary" disabled>Check exact relayer receipt</button></details></section>
-      </aside>
+        <section id="review-station" class="review-panel"><h3>Review &amp; confirm</h3><p id="result" role="status">No transaction prepared or sent.</p><details><summary>Advanced transaction XDR</summary><label>Unsigned testnet transaction XDR<textarea id="xdr" readonly rows="4"></textarea></label></details><p id="reviewDetails">Prepare a transaction first. Read the exact terms before signing.</p><div class="review-actions"><div><span>1</span><button id="signReviewed" disabled>Review &amp; sign in wallet</button></div><div><span>2</span><button id="sendReviewed" disabled>Submit signed TESTNET transaction</button></div><div><span>3</span><button id="checkReceipt" class="secondary" disabled>Check recorded hash</button></div></div><p id="receipt" role="status">Nothing submitted. Submission is separate from signing. No automatic retries.</p><p id="receiptEvidence" role="status" hidden></p></section>
+        <details class="card passkey worker-only"><summary>Advanced passkey setup</summary><p><a href="./passkey-demo.html">Localhost passkey demo</a></p><p id="pkStatus">Disabled until a verified HTTPS origin and fee sponsor are configured. No passkey created.</p><details id="pkConfig"><summary>Passkey options</summary><p>Unaudited SDK; test tokens only. A separate wallet passkey is tied to this origin. Sponsor must support this app; no automatic funding.</p><label><input id="pkConsent" type="checkbox"> I intend to create/connect a TESTNET smart account and explicitly use the configured sponsor.</label><button id="pkCreate" disabled>Create testnet smart account</button><button id="pkConnect" disabled>Connect existing passkey</button><button id="pkUse" disabled>Use worker account</button><div class="row"><button id="pkRule" disabled>Review rule</button><button id="pkClear" disabled>Review clear</button><button id="pkSupply" disabled>Review supply</button><button id="pkWithdraw" disabled>Review withdrawal</button></div><p id="pkReview">No action prepared.</p><button id="pkSubmit" disabled>Sign &amp; submit reviewed TESTNET action</button><button id="pkCheck" class="secondary" disabled>Check exact relayer receipt</button></details></details></aside>
     </div>
   </section>
-  <footer><b>autosplit.</b><span>Testnet only · No real cash-out or guaranteed savings yield · Not audited.</span><a href="#top">Back to top ↑</a></footer>
+  <footer><span>Testnet only · No real cash-out · Unaudited</span><a href="https://github.com/2s6kqgzqt5-hub/autosplit-stellar" target="_blank" rel="noopener noreferrer">Project details</a><a href="./tls-evidence/">TLS evidence</a></footer>
 </main>
 </body></html>
+
+
+
