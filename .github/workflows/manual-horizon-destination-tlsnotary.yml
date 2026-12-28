@@ -1,0 +1,17 @@
+name: Manual Horizon MPC-TLS destination proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only-public-proof:
+    if: github.repository == '2s6kqgzqt5-hub/autosplit-stellar' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact public destination report and reject altered presentation
+        shell: bash
+        run: bash scripts/horizon-destination-tlsnotary/run.sh
