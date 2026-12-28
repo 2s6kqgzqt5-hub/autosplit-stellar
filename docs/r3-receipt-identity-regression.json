@@ -1,0 +1,91 @@
+{
+  "observed_utc": "2026-12-28T14:28:32.032Z",
+  "scope": "Synthetic unsigned testnet-envelope XDR and intercepted JSON-RPC responses; never a live transaction",
+  "baseline_negative_reproduced": true,
+  "candidate_passed": 9,
+  "scenarios": [
+    {
+      "scenario": "wrong-envelope",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "pendingRemains": true,
+        "terminalRefused": true,
+        "newPaymentBlocked": true
+      }
+    },
+    {
+      "scenario": "missing-envelope",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "pendingRemains": true,
+        "terminalRefused": true,
+        "newPaymentBlocked": true
+      }
+    },
+    {
+      "scenario": "malformed-envelope",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "pendingRemains": true,
+        "terminalRefused": true,
+        "newPaymentBlocked": true
+      }
+    },
+    {
+      "scenario": "clear-A",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "cleared": true
+      }
+    },
+    {
+      "scenario": "replace-B",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "newPendingSurvives": true,
+        "newPaymentBlocked": true
+      }
+    },
+    {
+      "scenario": "same-A",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "cleared": true
+      }
+    },
+    {
+      "scenario": "lock-B",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "newPendingSurvives": true,
+        "newPaymentBlocked": true
+      }
+    },
+    {
+      "scenario": "not-found",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "pendingStays": true
+      }
+    },
+    {
+      "scenario": "error-B",
+      "checks": {
+        "exactReceiptBound": true,
+        "noUnexpectedNetwork": true,
+        "newPendingSurvives": true,
+        "newPaymentBlocked": true,
+        "errorBound": true
+      }
+    }
+  ],
+  "limitation": "Envelope hash binds transaction identity to requested testnet hash, not independent cryptographic proof of RPC-reported execution status."
+}

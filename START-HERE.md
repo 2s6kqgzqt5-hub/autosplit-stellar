@@ -1,17 +1,22 @@
-# AutoSplit — start here
+# AutoSplit - start here
 
-**Working testnet demonstration, privately delivered.** No real money, no audited/mainnet claim.
+**Working local TESTNET build, with first-use and receipt-integrity improvements.** No real money, no mainnet/audit claim.
 
-1. Clone the repo or use GitHub's download feature after accepting the invitation.
+1. Accept the private repository invitation, then clone/download the repository.
 2. From the repository root run `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`.
-3. Open http://localhost:4173/ for the ordinary split and testnet wallet workflow. The verified contract is prefilled.
-4. Open http://localhost:4173/passkey-demo.html for the complete self-funded local passkey demo. Follow the four buttons; only free test XLM is used.
+3. Open **http://localhost:4173/**. Click **Run demo payment** for a no-wallet simulated 500 → 350/100/50 split. The live testnet workspace is below it and its reviewed contract is prefilled.
+4. Open **http://localhost:4173/passkey-demo.html** for the separate local self-funded testnet passkey demo. Only use isolated test funds; follow the four explicit steps.
 
-## Verified live proof
+## What changed
 
-- [500 test-USDC split 350/100/50 and invalid refusal](docs/LIVE-TESTNET.md).
-- [5 test-USDC Blend V2 deposit and withdrawal](docs/LIVE-BLEND.md).
-- [Actual app passkey creation, reconnect, and rule change](docs/LIVE-PASSKEY.md).
-- 12 compiled contract host tests, 24 SDK tests, strict typecheck, production build, 22 independent desktop/mobile browser checks, and actual passkey page end-to-end with a disposable virtual authenticator.
+- Missing payment/rule account fields now show actionable errors before RPC.
+- Receipt checks keep the clicked hash immutable; another tab's newer pending submission cannot be cleared by an older result.
+- Terminal receipts must decode a normal or fee-bump envelope whose TESTNET hash matches the requested hash. This binds transaction identity; it does not independently prove the RPC-reported execution status.
 
-Not performed: real-wallet browser extension popup acceptance, live hosted sponsor configuration, off-ramp, mainnet, public repo/site, license grant or contest submission. The local demo does not need a sponsor. Public launch and submission are separate release steps.
+## Evidence and limits
+
+- Current browser build: 27 SDK tests, strict typecheck/build, 18 first-use checks, 22 browser regressions and 9 race/identity cases all passed. See [R3 acceptance](docs/R3-ACCEPTANCE.md).
+- Older live proofs: [500 test-USDC split](docs/LIVE-TESTNET.md), [separate Blend deposit/withdrawal](docs/LIVE-BLEND.md), [separate localhost passkey flow](docs/LIVE-PASSKEY.md). R3 [read-only receipt check](docs/r3-historical-readonly.json) matched the existing split transaction hash, not a new payment.
+- Clean browser detected no Varial/Freighter extension; real extension authorization, recipient access/first use, and one integrated split-to-Blend journey are not independently verified. Hosted sponsor setup, off-ramp, mainnet, public release and contest submission remain separate. The local no-wallet demo needs no sponsor.
+
+The current `RELEASE-SHA256SUMS.txt` covers every intended release file except itself. Prior source/live/legacy release manifests are historical evidence, not the current release checksum list.

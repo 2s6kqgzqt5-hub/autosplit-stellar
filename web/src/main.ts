@@ -10,8 +10,14 @@ const val=(id:string)=>$<HTMLInputElement>(id).value.trim();
 const pc=(id:string)=>{const s=val(id);if(!/^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(s))throw Error('Use percentages with up to two decimal places.');const [w,f='']=s.split('.');return Number(w)*100+Number(f.padEnd(2,'0'));};
 const disable=(id:string,on:boolean)=>{$<HTMLButtonElement>(id).disabled=on;};
 const msg=(id:string,text:string,err=false)=>{$(id).textContent=text;$(id).className=err?'error':'';};
-let generation=0,prepared:Prepared|null=null,signed='',wallet:Wallet|null=null,connected='',lastHash='',busy=false,unresolved=false;
-function syncPending(){try{const p=readPending(localStorage);if(p){lastHash=p.hash;unresolved=true;disable('checkReceipt',false);msg('receipt','Unresolved submission: '+lastHash+'. Check receipt before preparing another payment.');}else{unresolved=Boolean(readPasskeyPending(localStorage));if(unresolved)msg('receipt','A passkey action is unresolved. Check its own receipt before a new payment.',true);}}catch(e){unresolved=true;msg('receipt','Cannot read submission journal: '+(e as Error).message,true);}}
+let generation=0,prepared:Prepared|null=null,signed='',wallet:Wallet|null=null,connected='',lastHash='',classicPendingSeen='',checkingReceiptHash='',busy=false,unresolved=false;
+function syncPending(): 'classic'|'passkey'|'clear'|'invalid'{
+ try{const p=readPending(localStorage);if(p){lastHash=p.hash;classicPendingSeen=p.hash;unresolved=true;disable('checkReceipt',Boolean(checkingReceiptHash));msg('receipt','Unresolved submission: '+lastHash+'. Check receipt before preparing another payment.');return 'classic';}
+ const passkey=readPasskeyPending(localStorage);unresolved=Boolean(passkey);if(classicPendingSeen){const previous=classicPendingSeen;classicPendingSeen='';lastHash='';disable('checkReceipt',true);msg('receipt','Pending journal changed in this browser. This tab has not verified the result for '+previous+'. Check that exact receipt independently.');}
+ if(unresolved){msg('receipt','A passkey action is unresolved. Check its own receipt before a new payment.',true);return 'passkey';}return 'clear';
+ }catch(e){unresolved=true;disable('checkReceipt',!lastHash||Boolean(checkingReceiptHash));msg('receipt','Cannot read submission journal: '+(e as Error).message,true);return 'invalid';}
+}
+function receiptEvidence(text:string,error=false){$('receiptEvidence').hidden=false;msg('receiptEvidence',text,error);}
 window.addEventListener('storage',syncPending);
 function invalidate(){generation++;prepared=null;signed='';disable('signReviewed',true);disable('sendReviewed',true);$<HTMLTextAreaElement>('xdr').value='';msg('reviewDetails','Review the current inputs again.');}
 function update(){
@@ -51,10 +57,21 @@ $('signReviewed').addEventListener('click',async()=>{if(busy||!prepared||!wallet
  catch(e){signed='';msg('receipt',(e as Error).message+' Nothing submitted.',true);disable('signReviewed',p!==prepared);}finally{setBusy(false);}
 });
 $('sendReviewed').addEventListener('click',async()=>{if(busy||!prepared||!wallet||!signed)return;const p=prepared,g=generation,x=signed;signed='';setBusy(true);disable('sendReviewed',true);
- try{if(!navigator.locks)throw Error('This browser cannot serialize submissions across tabs.');const w=wallet;const r=await navigator.locks.request('autosplit:testnet:submit',()=>sendReviewed(w,p,x,()=>g===generation&&p===prepared,new rpc.Server(RPC),hash=>{if(readPasskeyPending(localStorage))throw Error('Unresolved passkey action.');beginPending(localStorage,hash);lastHash=hash;unresolved=true;disable('checkReceipt',false);}));lastHash=r.hash;unresolved=true;disable('checkReceipt',false);msg('receipt','Submission response: '+r.status+' | '+r.hash+'. Not proof of success. Check the recorded hash; do not retry until resolved.');}
+ try{if(!navigator.locks)throw Error('This browser cannot serialize submissions across tabs.');const w=wallet;const r=await navigator.locks.request('autosplit:testnet:submit',()=>sendReviewed(w,p,x,()=>g===generation&&p===prepared,new rpc.Server(RPC),hash=>{if(readPasskeyPending(localStorage))throw Error('Unresolved passkey action.');beginPending(localStorage,hash);lastHash=hash;classicPendingSeen=hash;unresolved=true;disable('checkReceipt',false);}));lastHash=r.hash;unresolved=true;disable('checkReceipt',false);msg('receipt','Submission response: '+r.status+' | '+r.hash+'. Not proof of success. Check the recorded hash; do not retry until resolved.');}
  catch(e){msg('receipt',(e as Error).message+' Nothing was submitted by this action.',true);}finally{invalidate();setBusy(false);}
 });
-$('checkReceipt').addEventListener('click',async()=>{if(busy||!lastHash)return;setBusy(true);try{const r=await checkReceipt(lastHash);if(r.status==='SUCCESS'||r.status==='FAILED'){if(!resolvePending(localStorage,lastHash,r.status)){syncPending();}else{unresolved=false;}}msg('receipt','Testnet receipt: '+r.status+' | '+lastHash+(r.status==='SUCCESS'||r.status==='FAILED'?' | ledger '+r.ledger:''));}catch(e){msg('receipt','Receipt not verified: '+(e as Error).message+' | '+lastHash,true);}finally{setBusy(false);}});
+$('checkReceipt').addEventListener('click',async()=>{
+ if(busy||!lastHash)return;const checkedHash=lastHash;checkingReceiptHash=checkedHash;setBusy(true);disable('checkReceipt',true);
+ receiptEvidence('Checking exact hash '+checkedHash+'...');
+ try{const r=await checkReceipt(checkedHash);const terminal=r.status==='SUCCESS'||r.status==='FAILED';const evidence='Testnet receipt: '+r.status+' | '+checkedHash+(terminal?' | ledger '+r.ledger:'');
+ receiptEvidence(evidence);
+ if(terminal){if(!navigator.locks){receiptEvidence(evidence+' | Pending journal not changed: this browser cannot serialize cross-tab updates.',true);}else{
+  // Use the same lock as writers; a completed A may never resolve a different B.
+  try{await navigator.locks.request('autosplit:testnet:submit',()=>{if(resolvePending(localStorage,checkedHash,r.status)&&classicPendingSeen===checkedHash){classicPendingSeen='';if(lastHash===checkedHash)lastHash='';}});}catch(e){receiptEvidence(evidence+' | Pending journal not resolved: '+(e as Error).message,true);}
+ }}
+ }catch(e){receiptEvidence('Receipt not verified: '+(e as Error).message+' | '+checkedHash,true);}
+ finally{checkingReceiptHash='';setBusy(false);const state=syncPending();if(state==='clear'){lastHash='';classicPendingSeen='';disable('checkReceipt',true);msg('receipt','No unresolved submission in this browser journal. See the exact checked receipt below.');}}
+});
 renderDemo();update();syncPending();
 
 // Explicitly opt-in Smart Account Kit lane; distributed build is disabled.

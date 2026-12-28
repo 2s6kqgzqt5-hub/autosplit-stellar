@@ -45,9 +45,17 @@ function decodeRule(v: xdr.ScVal): Rule|null {
     checkedBps(r.savings_bps,r.cashout_bps);return r;
 }
 function hex(a:Uint8Array):string{return Array.from(a,n=>n.toString(16).padStart(2,'0')).join('');}
-export async function verifyDeployment(server: rpc.Server, contractId: string, expectedWasmHash: string) {
+function checkDeploymentInput(contractId: string, expectedWasmHash: string) {
     if(!/^C[A-Z2-7]{55}$/.test(contractId)||!(/^[a-f0-9]{64}$/i.test(expectedWasmHash)))throw Error('A verified deployed contract ID and WASM hash are required.');
     if(expectedWasmHash.toLowerCase()!==REVIEWED_WASM)throw Error('WASM is not the exact reviewed build.');
+    try{checkAddress(contractId);}catch{throw Error('Enter a valid deployed contract ID.');}
+}
+function validateAccount(id:string,label:string,classic=false){
+    try{checkAddress(id);}catch{throw Error('Enter a valid '+label+' testnet address.');}
+    if(classic&&!id.startsWith('G'))throw Error('Classic '+label+' account required for this unsigned-envelope path.');
+}
+export async function verifyDeployment(server: rpc.Server, contractId: string, expectedWasmHash: string) {
+    checkDeploymentInput(contractId,expectedWasmHash);
     if((await server.getNetwork()).passphrase!==TESTNET)throw Error('Refusing a non-testnet RPC.');
     const key=xdr.LedgerKey.contractData(new xdr.LedgerKeyContractData({
         contract:Address.fromString(contractId).toScAddress(),
@@ -69,9 +77,9 @@ function txFor(account: Awaited<ReturnType<rpc.Server['getAccount']>>, contract:
 }
 /** Prepare only. No credential access or transaction submission. The deployment hash must be reviewed independently. */
 export async function preparePayment(contractId:string,expectedWasmHash:string,payer:string,worker:string,amount:bigint){
+    checkDeploymentInput(contractId,expectedWasmHash);validateAccount(payer,'payer',true);validateAccount(worker,'worker');calculate(amount,0,0);
     const server=new rpc.Server(RPC);await verifyDeployment(server,contractId,expectedWasmHash);
-    const c=new Contract(contractId);checkAddress(payer);checkAddress(worker);
-    if(!payer.startsWith('G'))throw Error('Classic payer account required for this unsigned-envelope path.');
+    const c=new Contract(contractId);
     const account=await server.getAccount(payer);
     const get=txFor(account,c,'get_rule',[Address.fromString(worker).toScVal()]);
     const read=await server.simulateTransaction(get);
@@ -88,11 +96,11 @@ export async function preparePayment(contractId:string,expectedWasmHash:string,p
     return {allocation,rule,ledger:sim.latestLedger,xdr:prepared.toXDR()};
 }
 export async function prepareRule(contractId:string,expectedWasmHash:string,worker:string,rule:Rule|null){
-    const server=new rpc.Server(RPC);await verifyDeployment(server,contractId,expectedWasmHash);
-    checkAddress(worker);if(!worker.startsWith('G'))throw Error('Classic worker account required for the unsigned-envelope path.');
+    checkDeploymentInput(contractId,expectedWasmHash);validateAccount(worker,'worker',true);
     const c=new Contract(contractId);
     const args=[Address.fromString(worker).toScVal()];
     if(rule!==null){if(rule.savings===contractId||rule.cashout===contractId)throw Error('Cannot send funds into the split contract.');args.push(encodeRule(rule));}
+    const server=new rpc.Server(RPC);await verifyDeployment(server,contractId,expectedWasmHash);
     const tx=txFor(await server.getAccount(worker),c,rule?'set_rule':'clear_rule',args);
     const sim=await server.simulateTransaction(tx);
     if(!rpc.Api.isSimulationSuccess(sim))throw Error('Rule simulation rejected. No transaction was sent.');

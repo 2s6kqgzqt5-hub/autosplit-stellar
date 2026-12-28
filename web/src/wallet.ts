@@ -1,4 +1,4 @@
-import { Networks, Transaction, TransactionBuilder, rpc } from '@stellar/stellar-sdk';
+import { Networks, Transaction, FeeBumpTransaction, TransactionBuilder, rpc } from '@stellar/stellar-sdk';
 import { RPC } from './split.ts';
 export type Wallet = {
   getAddress:()=>Promise<{address:string,error?:unknown}>;
@@ -6,7 +6,7 @@ export type Wallet = {
   signTransaction:(xdr:string,opts:{address:string,networkPassphrase:string})=>Promise<{signedTxXdr:string,signerAddress:string,error?:unknown}>;
 };
 export type Prepared = { xdr:string; signer:string; review:string; expires:number; validate:()=>Promise<unknown> };
-export const hashHex=(t:Transaction)=>Array.from(t.hash(),n=>n.toString(16).padStart(2,'0')).join('');
+export const hashHex=(t:Transaction|FeeBumpTransaction)=>Array.from(t.hash(),n=>n.toString(16).padStart(2,'0')).join('');
 function parse(e:string):Transaction {
   const t=TransactionBuilder.fromXDR(e,Networks.TESTNET);
   if(!(t instanceof Transaction))throw Error('Fee-bump or unsupported envelope.');
@@ -47,5 +47,14 @@ export async function sendReviewed(w:Wallet,p:Prepared,signed:string,stillCurren
 export async function checkReceipt(hash:string,server=new rpc.Server(RPC)){
   if(!/^[a-f0-9]{64}$/.test(hash))throw Error('No exact transaction hash.');
   if((await server.getNetwork()).passphrase!==Networks.TESTNET)throw Error('Non-testnet RPC refused.');
-  const r=await server.getTransaction(hash);if(r.txHash!==hash)throw Error('Unexpected receipt identity.');return r;
+  const r=await server.getTransaction(hash);if(r.txHash!==hash)throw Error('Unexpected receipt identity.');
+  if(r.status==='SUCCESS'||r.status==='FAILED'){
+    // SDK 17.5 can echo the requested txHash; bind final results to the actual envelope.
+    let computed:string;
+    try{if(!r.envelopeXdr)throw Error('missing envelope');const tx=TransactionBuilder.fromXDR(r.envelopeXdr.toXDR('base64'),Networks.TESTNET);
+      if(!(tx instanceof Transaction)&&!(tx instanceof FeeBumpTransaction))throw Error('unsupported envelope');computed=hashHex(tx);
+    }catch{throw Error('Terminal receipt has a missing or malformed transaction envelope.');}
+    if(computed!==hash)throw Error('Terminal receipt envelope hash does not match requested testnet transaction.');
+  }
+  return r;
 }

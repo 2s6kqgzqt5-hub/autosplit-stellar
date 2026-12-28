@@ -1,0 +1,20 @@
+{
+  "scope": "Updated JavaScript/TypeScript application only",
+  "sdk_tests_passed": 27,
+  "sdk_tests_failed": 0,
+  "strict_typecheck": "passed",
+  "vite_production_build": "passed",
+  "contract_host_tests": {
+    "previous_release": 12,
+    "rerun_for_r3": false,
+    "contract_source_and_compiled_wasm": "unchanged"
+  },
+  "terminal_identity_tests": [
+    "normal TESTNET envelope SUCCESS and FAILED",
+    "fee-bump outer envelope identity",
+    "reject fee-bump outer/inner mismatch",
+    "echoed request with wrong envelope rejected",
+    "missing/malformed envelope rejected",
+    "non-testnet provider and PUBLIC-derived hash rejected"
+  ]
+}

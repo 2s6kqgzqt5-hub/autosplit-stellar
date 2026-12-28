@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-12-28T14:27:45.885Z",
+  "network": "Stellar testnet",
+  "original_payment_hash": "cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c",
+  "computed_testnet_envelope_hash": "cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c",
+  "reported_status": "SUCCESS",
+  "ledger": 6486362,
+  "hashes_match": true,
+  "method": "Read-only getNetwork and getTransaction of the previously recorded payment. No new transaction, no signature, no funding.",
+  "limitation": "RPC-reported status; envelope identity matched, not independent settlement proof."
+}

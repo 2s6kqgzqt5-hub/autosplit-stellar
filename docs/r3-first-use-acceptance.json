@@ -1,0 +1,36 @@
+{
+  "observed_utc": "2026-12-28T14:29:04.468Z",
+  "scope": "Fresh local browser; no wallet extension, no external network, no transactions",
+  "server": "python -m http.server 4173 --bind 127.0.0.1 --directory web/dist",
+  "checks": {
+    "documented localhost exact route returns 200": true,
+    "initial calculator 350/100/50": true,
+    "main demo works no wallet": true,
+    "no second demo payout": true,
+    "no external traffic in first-use demo": true,
+    "no sign/submission before review": true,
+    "no-extension fallback does not prepare transaction": true,
+    "empty payer asks for correct field before RPC": true,
+    "empty worker asks for correct field before RPC": true,
+    "linked passkey route works": true,
+    "passkey starts at explicit funding button only": true,
+    "no passkey traffic prior to action": true,
+    "numeric address passkey correctly refuses": true,
+    "pending hash restores in fresh tab": true,
+    "cross-tab reconciliation no false unresolved state": true,
+    "mobile no horizontal overflow": true,
+    "zero JS page exceptions": true,
+    "no unexpected external request before explicit input validation research": true
+  },
+  "passed": 18,
+  "external_requests": 0,
+  "page_errors": 0,
+  "first_simulated_receipt_timing_ms": {
+    "from_documented_url_navigation": 1342,
+    "load_to_ready": 1182,
+    "click_to_visible": 160
+  },
+  "timing_scope": "Local Python server already running; one isolated browser observation, not a benchmark or actual payment latency. Excludes download/installation/invitation.",
+  "earliest_live_path_blocker": "Wallet extension not detected. Open Varial/Freighter.",
+  "recipient_access": "Not independently verified"
+}
