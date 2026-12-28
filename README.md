@@ -13,6 +13,10 @@ The separate wallet and manual Blend deposit path remains unchanged from the cor
 
 [Recorded public Horizon proof](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/horizon-evidence/) links the exact historical direct-Blend payment above to an authenticated Horizon HTTPS response via genuine TLSNotary MPC-TLS. The verifier checked the transaction hash, successful=true, ledger 6493563 and operation_count=1; the other response values were withheld. An altered ledger digit was cryptographically rejected. [Successful public CI](https://github.com/2s6kqgzqt5-hub/autosplit-stellar/actions/runs/52387920936), [proof and reproduction files](web/public/horizon-evidence/). This is a local demonstration notary with a publicly known test key, not independently trusted production settlement verification, amount/destination proof, on-chain privacy or a live browser verifier. The old synthetic invoice proof remains a separate experiment.
 
+## Hosted passkey experiment
+
+[Open hosted passkey](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/passkey-wallet.html) with your own TESTNET fee payer; no sponsor or automatic funding. New origin-specific WebAuthn credential, separate review/sign/submit/check and sample saved-rule flow. Independently tested with 33 isolated browser cases including virtual WebAuthn and synthetic wallet/receipts; actual recipient signing and deployment on the hosted origin remain unverified. See [acceptance and limitations](docs/HOSTED-PASSKEY-ACCEPTANCE.md). The separate localhost live demonstration remains valid.
+
 ## Connected first-use path
 1. Connect Varial/Freighter on Stellar testnet. The connected worker wallet is the spendable destination; no second worker-address input is needed.
 2. Set savings and cash-out percentages and receiving addresses in the rules card. Defaults are your connected worker wallet; when destinations coincide, funds arrive together. Cash-out is test USDC to an address, not an off-ramp.
