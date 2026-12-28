@@ -1,0 +1,29 @@
+name: Manual reusable testnet MPC-TLS receipt proof
+on:
+  workflow_dispatch:
+    inputs:
+      transaction_hash:
+        description: Public testnet transaction hash (64 lowercase hex)
+        required: true
+        type: string
+      destination:
+        description: Explicit public Stellar G destination
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  read-only-public-proof:
+    if: github.repository == '2s6kqgzqt5-hub/autosplit-stellar' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate inputs, verify public receipt and reject altered proof
+        shell: bash
+        env:
+          HORIZON_TX_HASH: ${{ inputs.transaction_hash }}
+          HORIZON_DESTINATION: ${{ inputs.destination }}
+        run: bash scripts/horizon-reusable-destination/run.sh
