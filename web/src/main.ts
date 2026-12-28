@@ -1,16 +1,83 @@
-import {parseAmount,formatAmount,calculate,preparePayment,prepareRule,checkedBps,checkAddress,RPC,verifyDeployment} from './split';
+import {parseAmount,formatAmount,calculate,preparePayment,prepareRule,checkedBps,checkAddress,RPC,verifyDeployment,readSavedRule,REVIEWED_WASM,type Rule} from './split';
 import {rpc,StrKey,TransactionBuilder,Networks} from '@stellar/stellar-sdk';
 import {signReviewed,sendReviewed,checkReceipt,verifyWallet,type Prepared,type Wallet} from './wallet';
 import {prepareSavings,verifyPool,POOL} from './blend';
 import {readPasskeyPending,startPasskeyPending,bindPasskeyHash,resolvePasskeyPending} from './passkey-custody';
 import {beginPending,readPending,resolvePending} from './custody';
 import {newDemo,demoRule,demoPay} from './demo';
+import {makePaymentRequest,parsePaymentRequest,requestWorker,requireCurrentSavedRule,REQUEST_CONTRACT,type PaymentRequest} from './request';
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const val=(id:string)=>$<HTMLInputElement>(id).value.trim();
 const pc=(id:string)=>{const s=val(id);if(!/^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(s))throw Error('Use percentages with up to two decimal places.');const [w,f='']=s.split('.');return Number(w)*100+Number(f.padEnd(2,'0'));};
 const disable=(id:string,on:boolean)=>{$<HTMLButtonElement>(id).disabled=on;};
 const msg=(id:string,text:string,err=false)=>{$(id).textContent=text;$(id).className=err?'error':'';};
 let generation=0,prepared:Prepared|null=null,signed='',wallet:Wallet|null=null,connected='',lastHash='',classicPendingSeen='',checkingReceiptHash='',busy=false,unresolved=false;
+let requestMode:'manual'|'payer'|'invalid'='manual',incomingRequest:PaymentRequest|null=null;
+let verifiedSaved:{worker:string;rule:Rule;ledger:number}|null=null;
+function clearSavedVerification(){
+ verifiedSaved=null;
+ msg('savedRuleStatus','Draft rule values are not on-chain proof. Check the saved rule after a confirmed rule transaction.');
+ msg('requestStatus','No current rule verification. Create a draft link, or check the saved rule first.');
+ $('requestLinkWrap').hidden=true;($<HTMLInputElement>('requestLink')).value='';
+ disable('copyRequest',true);msg('copyStatus','');
+}
+function initRequestMode(){
+ const query=location.search;
+ if(!query)return;
+ try{incomingRequest=parsePaymentRequest(query);if(!incomingRequest)return;requestMode='payer';}
+ catch(e){requestMode='invalid';msg('requestError',(e as Error).message);$('requestError').hidden=false;}
+ document.body.dataset.requestMode=requestMode;
+ $('payerRequestHeader').hidden=false;
+ document.querySelector<HTMLElement>('#top')!.hidden=true;
+ $('simulator').hidden=true;
+ $('workerJourney').hidden=true;
+ $('payerHeader').hidden=requestMode!=='payer';
+ $('liveTitleText').textContent=requestMode==='payer'?'Review and pay':'Invalid payment request';
+ for(const e of document.querySelectorAll<HTMLElement>('.worker-only'))e.hidden=true;
+ if(requestMode==='invalid'){disable('preparePayment',true);return;}
+ const req=incomingRequest!;
+  $("walletStepTitle").textContent="Connect payer wallet"; $("paymentStepTitle").textContent="Read and simulate saved split"; $("paymentStepIndex").textContent="02"; $("paymentStepDescription").textContent="Read the current saved rule before signing; no percentages need to be re-entered.";
+ $<HTMLElement>('requestedWorker').textContent=req.worker;
+ const worker=$<HTMLInputElement>('worker');worker.value=req.worker;worker.readOnly=true;
+ $('payerWorkerSlot').append(worker.parentElement!);
+ const amount=$<HTMLInputElement>('amount');amount.value=req.amount??'';amount.readOnly=req.amount!==null;
+ $('payerAmountSlot').append($('amount').parentElement!);
+ $<HTMLInputElement>('contract').value=REQUEST_CONTRACT;$<HTMLInputElement>('contract').readOnly=true;
+ msg('payerRuleStatus','Not checked. Connect your wallet and read the current saved rule.');
+}
+for(const id of ['worker','savingAddress','cashoutAddress','savingsPct','cashoutPct','contract','hash'])$(id).addEventListener('input',clearSavedVerification);
+$('includeRequestAmount').addEventListener('change',()=>{$('requestAmountLabel').hidden=!$<HTMLInputElement>('includeRequestAmount').checked;$('requestLinkWrap').hidden=true;disable('copyRequest',true);msg('copyStatus','');});
+$('requestAmount').addEventListener('input',()=>{$('requestLinkWrap').hidden=true;disable('copyRequest',true);msg('copyStatus','');});
+$('verifySavedRule').addEventListener('click',async()=>{
+ if(busy||requestMode!=='manual')return;
+ clearSavedVerification();const gen=generation;setBusy(true);
+ try{
+  const worker=requestWorker(val('worker'));if(!wallet||connected!==worker)throw Error('Connect the worker testnet wallet and select Use as worker before checking its rule.');
+  if(val('contract')!==REQUEST_CONTRACT||val('hash')!==REVIEWED_WASM)throw Error('Reusable payer links require the reviewed public testnet deployment.');
+  msg('savedRuleStatus','Checking the saved on-chain rule…');
+  const r=await readSavedRule(REQUEST_CONTRACT,REVIEWED_WASM,worker,worker);
+  if(gen!==generation||worker!==val('worker')||connected!==worker)throw Error('Inputs changed; check again.');
+  if(!r.rule)throw Error('No saved rule found. Review, sign and submit a rule before using a reusable split link.');
+  verifiedSaved={worker,rule:r.rule,ledger:r.ledger};
+  msg('savedRuleStatus','Saved rule verified at ledger '+r.ledger+': savings '+r.rule.savings_bps/100+'% to '+r.rule.savings+'; cash-out '+r.rule.cashout_bps/100+'% to '+r.rule.cashout+'. Unsaved form edits do not change this.');
+ }catch(e){msg('savedRuleStatus',(e as Error).message,true);}finally{setBusy(false);}
+});
+$('createRequest').addEventListener('click',()=>{
+ if(requestMode!=='manual'||busy)return;
+ try{
+  const worker=requestWorker(val('worker'));
+  if(val('contract')!==REQUEST_CONTRACT||val('hash')!==REVIEWED_WASM)throw Error('Reusable requests use the reviewed public deployment only.');
+  const amount=$<HTMLInputElement>('includeRequestAmount').checked?val('requestAmount'):null;
+  const link=makePaymentRequest(location.href,worker,amount);
+  $<HTMLInputElement>('requestLink').value=link;$('requestLinkWrap').hidden=false;disable('copyRequest',false);msg('copyStatus','');
+  msg('requestStatus',verifiedSaved?.worker===worker?'Request created using the worker checked at ledger '+verifiedSaved.ledger+'. The payer must still verify the current rule.':'Draft request created. Saved worker rule has not been verified. Payer link refuses a missing on-chain rule.');
+ }catch(e){$('requestLinkWrap').hidden=true;disable('copyRequest',true);msg('copyStatus','');msg('requestStatus',(e as Error).message,true);}
+});
+$('copyRequest').addEventListener('click',async()=>{const link=val('requestLink');if(!link)return;try{await navigator.clipboard.writeText(link);msg('copyStatus','Copied the public worker request link.');}catch{$<HTMLInputElement>('requestLink').select();msg('copyStatus','Clipboard unavailable. Copy the selected link manually.');}});
+let inlineAction:string|null=null;for(const id of ['prepareRule','clearRule','preparePayment','prepareSupply','prepareWithdraw']){
+ $(id).addEventListener('click',()=>{inlineAction=id==='prepareRule'||id==='clearRule'?'ruleInline':id==='preparePayment'?'payInline':'blendInline';for(const x of ['ruleInline','payInline','blendInline'])$(x).hidden=x!==inlineAction;},true);
+}
+new MutationObserver(()=>{if(inlineAction){const el=$(inlineAction);el.textContent=$('result').textContent;el.classList.toggle('error',$('result').classList.contains('error'));el.hidden=false;}}).observe($('result'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
 function syncPending(): 'classic'|'passkey'|'clear'|'invalid'{
  try{const p=readPending(localStorage);if(p){lastHash=p.hash;classicPendingSeen=p.hash;unresolved=true;disable('checkReceipt',Boolean(checkingReceiptHash));msg('receipt','Unresolved submission: '+lastHash+'. Check receipt before preparing another payment.');return 'classic';}
  const passkey=readPasskeyPending(localStorage);unresolved=Boolean(passkey);if(classicPendingSeen){const previous=classicPendingSeen;classicPendingSeen='';lastHash='';disable('checkReceipt',true);msg('receipt','Pending journal changed in this browser. This tab has not verified the result for '+previous+'. Check that exact receipt independently.');}
@@ -19,38 +86,63 @@ function syncPending(): 'classic'|'passkey'|'clear'|'invalid'{
 }
 function receiptEvidence(text:string,error=false){$('receiptEvidence').hidden=false;msg('receiptEvidence',text,error);}
 window.addEventListener('storage',syncPending);
-function invalidate(){generation++;prepared=null;signed='';disable('signReviewed',true);disable('sendReviewed',true);$<HTMLTextAreaElement>('xdr').value='';msg('reviewDetails','Review the current inputs again.');}
+function invalidate(){generation++;prepared=null;signed='';disable('signReviewed',true);disable('sendReviewed',true);if(requestMode==='payer')msg('payerRuleStatus','Not checked. Read the saved on-chain rule before paying.');$<HTMLTextAreaElement>('xdr').value='';msg('reviewDetails','Review the current inputs again.');}
 function update(){
+ if(requestMode!=='manual')return;
  try{const amount=parseAmount(val('amount')),s=pc('savingsPct'),c=pc('cashoutPct'),a=calculate(amount,s,c);
  for(const [id,n] of [['spend',a.spendable],['save',a.savings],['cash',a.cashout]] as const)$(id).textContent=formatAmount(n);
  $('spendBar').style.width=(100-(s+c)/100)+'%';$('saveBar').style.width=s/100+'%';$('cashBar').style.width=c/100+'%';msg('previewStatus','Illustrative allocation only. Rounding remainder goes to spending. No funds moved.');
- }catch(e){msg('previewStatus',(e as Error).message,true);for(const i of ['spend','save','cash'])$(i).textContent='—';}
+ }catch(e){msg('previewStatus',(e as Error).message,true);for(const i of ['spend','save','cash'])$(i).textContent='—';for(const i of ['spendBar','saveBar','cashBar'])$(i).style.width='0%';}
 }
 let demo=newDemo();
 function renderDemo(){for(const [id,n] of [['demoWorker',demo.worker],['demoSavings',demo.savings],['demoCashout',demo.cashout]] as const)$(id).textContent=formatAmount(n);msg('demoStatus','Simulated payer remaining: '+formatAmount(demo.payer)+' | '+demo.count+' simulated payment(s). No network.');}
 $('demoPay').addEventListener('click',()=>{try{const next=demoRule(demo,pc('savingsPct'),pc('cashoutPct'));demo=demoPay(next,parseAmount(val('amount')));renderDemo();}catch(e){msg('demoStatus',(e as Error).message,true);}});
 $('demoReset').addEventListener('click',()=>{demo=newDemo();renderDemo();});
 for(const id of ['amount','savingsPct','cashoutPct','worker','savingAddress','cashoutAddress','payer','contract','hash','blendAmount'])$(id).addEventListener('input',()=>{invalidate();msg('result','Inputs changed; review again.');update();});
-const buttons=['prepareRule','clearRule','preparePayment','prepareSupply','prepareWithdraw'];
-function setBusy(v:boolean){busy=v;for(const id of buttons)disable(id,v);disable('connectWallet',v);}
-async function run(work:()=>Promise<{xdr:string;ledger:number;allocation?:{spendable:bigint;savings:bigint;cashout:bigint};rule?:{savings:string;cashout:string}|null}>,signer:string,review:string,validation?:()=>Promise<unknown>){
+const buttons=['prepareRule','clearRule','preparePayment','prepareSupply','prepareWithdraw','verifySavedRule','createRequest'];
+function setBusy(v:boolean){busy=v;for(const id of buttons)disable(id,v);disable('connectWallet',v);if(!v&&requestMode==='invalid')disable('preparePayment',true);}
+async function run(work:()=>Promise<{xdr:string;ledger:number;allocation?:{spendable:bigint;savings:bigint;cashout:bigint};rule?:Rule|null}>,signer:string,review:string,validation?:()=>Promise<unknown>,reviewTarget?:string){
  if(busy)return;syncPending();if(unresolved){msg('result','Previous submission unresolved. Check its exact hash before preparing another payment.',true);return;}invalidate();const gen=generation;const contract=val('contract'),hash=val('hash');setBusy(true);msg('result','Checking deployment and simulating on testnet…');
  try{const r=await work();if(gen!==generation)throw Error('Inputs changed while preparing. Review again.');
  const terms=r.allocation?' Actual simulation: spending '+formatAmount(r.allocation.spendable)+', savings '+formatAmount(r.allocation.savings)+', cash-out '+formatAmount(r.allocation.cashout)+'. Savings destination: '+(r.rule?.savings??val('worker'))+'; cash-out destination: '+(r.rule?.cashout??val('worker'))+'.':'';
  const maxFee=BigInt(TransactionBuilder.fromXDR(r.xdr,Networks.TESTNET).fee);const complete=review+terms+' | Maximum fee: '+formatAmount(maxFee)+' test XLM.';prepared={xdr:r.xdr,signer,review:complete,expires:Date.now()+45_000,validate:validation??(()=>verifyDeployment(new rpc.Server(RPC),contract,hash))};
- $<HTMLTextAreaElement>('xdr').value=r.xdr;msg('reviewDetails',complete+' | Reviewed contract '+(validation?POOL:contract)+' | Source '+signer);msg('result','Unsigned envelope prepared at ledger '+r.ledger+'. No transaction sent.'+terms);disable('signReviewed',!wallet||connected!==signer);
+ $<HTMLTextAreaElement>('xdr').value=r.xdr;msg('reviewDetails',complete+' | Reviewed contract '+(reviewTarget??(validation?POOL:contract))+' | Source '+signer);msg('result','Unsigned envelope prepared at ledger '+r.ledger+'. No transaction sent.'+terms);disable('signReviewed',!wallet||connected!==signer);if(requestMode==='payer'&&r.rule&&r.allocation)msg('payerRuleStatus','Saved rule read and simulated at ledger '+r.ledger+'. Spendable '+formatAmount(r.allocation.spendable)+' | savings '+formatAmount(r.allocation.savings)+' to '+r.rule.savings+' | cash-out '+formatAmount(r.allocation.cashout)+' to '+r.rule.cashout+'. Recheck exact terms before signing.');
  }catch(e){msg('result',(e as Error).message+' No transaction sent.',true);}finally{setBusy(false);}
 }
-$('preparePayment').addEventListener('click',()=>void run(()=>preparePayment(val('contract'),val('hash'),val('payer'),val('worker'),parseAmount(val('amount'))),val('payer'),'PAY '+val('amount')+' test USDC to '+val('worker')+'.'));
-$('prepareRule').addEventListener('click',()=>void run(()=>{const s=pc('savingsPct'),c=pc('cashoutPct');checkedBps(s,c);return prepareRule(val('contract'),val('hash'),val('worker'),{savings:checkAddress(val('savingAddress')),cashout:checkAddress(val('cashoutAddress')),savings_bps:s,cashout_bps:c});},val('worker'),'SET RULE: savings '+val('savingsPct')+'% to '+val('savingAddress')+'; cash-out '+val('cashoutPct')+'% to '+val('cashoutAddress')+'.'));
-$('clearRule').addEventListener('click',()=>void run(()=>prepareRule(val('contract'),val('hash'),val('worker'),null),val('worker'),'CLEAR RULE: future payments all to worker.'));
+function addressField(id:string,label:string,classic=false){
+ try{const a=checkAddress(val(id));if(classic&&!a.startsWith('G'))throw Error();return a;}catch{throw Error('Enter a valid '+label+' testnet address.');}
+}
+$('preparePayment').addEventListener('click',()=>{
+ const contract=val('contract'),hash=val('hash'),payer=val('payer'),worker=val('worker'),amountText=val('amount');
+ let checkedRule:Rule|null=null;
+ const validation=requestMode==='payer'?async()=>{
+  if(!checkedRule)throw Error('Saved rule is not verified; prepare payment again.');
+  await requireCurrentSavedRule(checkedRule,()=>readSavedRule(contract,hash,payer,worker));
+ }:undefined;
+ void run(async()=>{
+  if(requestMode==='invalid')throw Error('Invalid payment request. Open the app without a request to continue.');
+  if(requestMode==='payer'){
+   if(!incomingRequest||worker!==incomingRequest.worker||contract!==REQUEST_CONTRACT||hash!==REVIEWED_WASM)throw Error('Payment request identity or reviewed deployment changed.');
+   if(incomingRequest.amount!==null&&parseAmount(amountText)!==parseAmount(incomingRequest.amount))throw Error('Requested payment amount changed.');
+   if(!wallet||connected!==payer)throw Error('Connect the paying testnet wallet before reading and simulating a payment.');
+  }
+  const r=await preparePayment(contract,hash,payer,worker,parseAmount(amountText),requestMode==='payer');
+  checkedRule=r.rule;
+  return r;
+ },payer,'PAY '+amountText+' Blend test USDC to '+worker+'.',validation,contract);
+});
+$('prepareRule').addEventListener('click',()=>{
+ clearSavedVerification();
+ void run(()=>{if(requestMode!=='manual')throw Error('Worker rule changes are unavailable in a payer request.');addressField('worker','worker',true);const savings=addressField('savingAddress','savings destination'),cashout=addressField('cashoutAddress','cash-out destination');const s=pc('savingsPct'),c=pc('cashoutPct');checkedBps(s,c);return prepareRule(val('contract'),val('hash'),val('worker'),{savings,cashout,savings_bps:s,cashout_bps:c});},val('worker'),'SET RULE: savings '+val('savingsPct')+'% to '+val('savingAddress')+'; cash-out '+val('cashoutPct')+'% to '+val('cashoutAddress')+'.');
+});
+$('clearRule').addEventListener('click',()=>{clearSavedVerification();void run(()=>{if(requestMode!=='manual')throw Error('Worker rule changes are unavailable in a payer request.');return prepareRule(val('contract'),val('hash'),val('worker'),null);},val('worker'),'CLEAR RULE: future payments all to worker.');});
 for(const [id,action] of [['prepareSupply','supply'],['prepareWithdraw','withdraw']] as const)$(id).addEventListener('click',()=>void run(()=>{if(!connected||connected!==val('worker')||val('savingAddress')!==val('worker'))throw Error('Connect the worker account and set the savings destination to that account.');return prepareSavings(val('worker'),parseAmount(val('blendAmount')),action);},val('worker'),(action==='supply'?'SUPPLY ':'REQUEST WITHDRAWAL OF ')+val('blendAmount')+' test USDC in Blend TestnetV2. Separate worker-authorized action.',()=>verifyPool(new rpc.Server(RPC))));
 $('connectWallet').addEventListener('click',async()=>{
- if(busy)return;setBusy(true);invalidate();
- try{const w=await import('@stellar/varial-sdk');const detected=await Promise.race([w.isConnected(),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Wallet extension not detected. Install or open Varial/Freighter, then retry.')),3000))]);if(!detected.isConnected||detected.error)throw Error('Wallet extension not detected. Open Varial/Freighter.');const n=await Promise.race([w.getNetworkDetails(),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Wallet network not available.')),3000))]);if(n.error||n.networkPassphrase!=='Test SDF Network ; September 2015')throw Error('Set Varial/Freighter to Stellar testnet, then reconnect.');const r=await w.requestAccess();if(r.error||!StrKey.isValidEd25519PublicKey(r.address))throw Error('Wallet access not granted.');await verifyWallet(w,r.address);wallet=w;connected=r.address;msg('walletStatus','Connected TESTNET account: '+connected);disable('useWorker',false);disable('usePayer',false);}
+ if(busy)return;setBusy(true);invalidate();clearSavedVerification();
+ try{const w=await import('@stellar/varial-sdk');const detected=await Promise.race([w.isConnected(),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Wallet extension not detected. Install or open Varial/Freighter, then retry.')),3000))]);if(!detected.isConnected||detected.error)throw Error('Wallet extension not detected. Open Varial/Freighter.');const n=await Promise.race([w.getNetworkDetails(),new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Wallet network not available.')),3000))]);if(n.error||n.networkPassphrase!=='Test SDF Network ; September 2015')throw Error('Set Varial/Freighter to Stellar testnet, then reconnect.');const r=await w.requestAccess();if(r.error||!StrKey.isValidEd25519PublicKey(r.address))throw Error('Wallet access not granted.');await verifyWallet(w,r.address);wallet=w;connected=r.address;msg('walletStatus','Connected TESTNET account: '+connected);disable('useWorker',requestMode!=='manual');disable('usePayer',false);if(requestMode==='payer')$<HTMLInputElement>('payer').value=connected;}
  catch(e){wallet=null;connected='';msg('walletStatus',(e as Error).message,true);disable('useWorker',true);disable('usePayer',true);}finally{setBusy(false);}
 });
-$('useWorker').addEventListener('click',()=>{if(!connected||busy)return;($<HTMLInputElement>('worker')).value=connected;($<HTMLInputElement>('savingAddress')).value=connected;invalidate();});
+$('useWorker').addEventListener('click',()=>{if(!connected||busy||requestMode!=='manual')return;clearSavedVerification();($<HTMLInputElement>('worker')).value=connected;($<HTMLInputElement>('savingAddress')).value=connected;invalidate();});
 $('usePayer').addEventListener('click',()=>{if(!connected||busy)return;($<HTMLInputElement>('payer')).value=connected;invalidate();});
 $('signReviewed').addEventListener('click',async()=>{if(busy||!prepared||!wallet)return;const p=prepared,g=generation;setBusy(true);disable('signReviewed',true);
  try{signed=await signReviewed(wallet,p,()=>g===generation&&p===prepared);msg('receipt','Signed in wallet. Review again and click submit if you intend to send. Nothing submitted.');disable('sendReviewed',false);}
@@ -72,7 +164,7 @@ $('checkReceipt').addEventListener('click',async()=>{
  }catch(e){receiptEvidence('Receipt not verified: '+(e as Error).message+' | '+checkedHash,true);}
  finally{checkingReceiptHash='';setBusy(false);const state=syncPending();if(state==='clear'){lastHash='';classicPendingSeen='';disable('checkReceipt',true);msg('receipt','No unresolved submission in this browser journal. See the exact checked receipt below.');}}
 });
-renderDemo();update();syncPending();
+initRequestMode();renderDemo();update();syncPending();
 
 // Explicitly opt-in Smart Account Kit lane; distributed build is disabled.
 type Kit=import('smart-account-kit').SmartAccountKit;

@@ -1,0 +1,16 @@
+{
+  "observed": "2026-12-28T18:35:28.339Z",
+  "scope": "Read-only saved rule for prior public disposable testnet worker; never sign, submit or use wallet",
+  "contract": "CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR",
+  "worker": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+  "result": {
+    "rule": {
+      "savings": "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB",
+      "cashout": "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF",
+      "savings_bps": 2000,
+      "cashout_bps": 1000
+    },
+    "ledger": 6491854
+  },
+  "matchesHistoricalDestinations": true
+}

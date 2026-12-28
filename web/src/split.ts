@@ -76,7 +76,7 @@ function txFor(account: Awaited<ReturnType<rpc.Server['getAccount']>>, contract:
     return new TransactionBuilder(account,{fee:'100',networkPassphrase:TESTNET}).addOperation(contract.call(method,...args)).setTimeout(90).build();
 }
 /** Prepare only. No credential access or transaction submission. The deployment hash must be reviewed independently. */
-export async function preparePayment(contractId:string,expectedWasmHash:string,payer:string,worker:string,amount:bigint){
+export async function preparePayment(contractId:string,expectedWasmHash:string,payer:string,worker:string,amount:bigint,requireSavedRule=false){
     checkDeploymentInput(contractId,expectedWasmHash);validateAccount(payer,'payer',true);validateAccount(worker,'worker');calculate(amount,0,0);
     const server=new rpc.Server(RPC);await verifyDeployment(server,contractId,expectedWasmHash);
     const c=new Contract(contractId);
@@ -84,7 +84,7 @@ export async function preparePayment(contractId:string,expectedWasmHash:string,p
     const get=txFor(account,c,'get_rule',[Address.fromString(worker).toScVal()]);
     const read=await server.simulateTransaction(get);
     if(!rpc.Api.isSimulationSuccess(read)||!read.result)throw Error('Unable to read active rule.');
-    const rule=decodeRule(read.result.retval);
+    const rule=decodeRule(read.result.retval); if(requireSavedRule&&rule===null)throw Error("No saved worker rule found. Ask the worker to save their rule; payment stopped.");
     const allocation=calculate(amount,rule?.savings_bps??0,rule?.cashout_bps??0);
     const pay=txFor(await server.getAccount(payer),c,'pay_checked',[Address.fromString(payer).toScVal(),Address.fromString(worker).toScVal(),nativeToScVal(amount,{type:'i128'}),encodeRule(rule)]);
     const sim=await server.simulateTransaction(pay);
@@ -94,6 +94,17 @@ export async function preparePayment(contractId:string,expectedWasmHash:string,p
     await verifyDeployment(server,contractId,expectedWasmHash);
     const prepared=rpc.assembleTransaction(pay,sim).build();
     return {allocation,rule,ledger:sim.latestLedger,xdr:prepared.toXDR()};
+}
+/** Explicit read-only check. Does not submit, sign, or obtain credentials. */
+export async function readSavedRule(contractId:string,expectedWasmHash:string,source:string,worker:string){
+    checkDeploymentInput(contractId,expectedWasmHash);validateAccount(source,'source',true);validateAccount(worker,'worker');
+    const server=new rpc.Server(RPC);await verifyDeployment(server,contractId,expectedWasmHash);
+    const c=new Contract(contractId);const get=txFor(await server.getAccount(source),c,'get_rule',[Address.fromString(worker).toScVal()]);
+    const read=await server.simulateTransaction(get);
+    if(!rpc.Api.isSimulationSuccess(read)||!read.result)throw Error('Unable to read active rule.');
+    const rule=decodeRule(read.result.retval);
+    await verifyDeployment(server,contractId,expectedWasmHash);
+    return {rule,ledger:read.latestLedger};
 }
 export async function prepareRule(contractId:string,expectedWasmHash:string,worker:string,rule:Rule|null){
     checkDeploymentInput(contractId,expectedWasmHash);validateAccount(worker,'worker',true);

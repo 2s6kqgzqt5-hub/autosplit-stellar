@@ -1,5 +1,10 @@
 # AutoSplit testnet collaboration delivery
 
+## Reusable payer link candidate
+
+Prepared against the preceding public design revision. The freelancer can save one on-chain rule and share a validated worker public address with optional requested amount. The payer page reads and simulates the saved rule, requires explicit wallet sign/send and rejects absent or stale rules. No passive interception, new transaction, atomic Blend route or zkTLS is claimed. [Exact product acceptance, evidence and prerequisites](docs/PAY-LINK-ACCEPTANCE.md). Pending controlled promotion and hosted readback.
+
+
 The approved public repository is [AutoSplit Stellar](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) and its public testnet demo is [hosted over HTTPS](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/). At preparation of this design revision the live site served R3; candidate promotion and final public readback are separate. No contest submission, mainnet use, or new license grant.
 
 - This design revision adds a purpose-built payment-routing diagram, simulator result ledger, mobile-first input and clearer testnet action review. It preserves R3 financial and safety logic. [Design acceptance](docs/DESIGN-ACCEPTANCE.md) records 27 SDK tests, strict TypeScript/Vite build, 19 new presentation/browser checks, 18 first-use checks and 22 browser regressions. The 12 previously passed contract host tests and 9 R3 race/identity browser cases are historical evidence; contract and compiled WASM unchanged.

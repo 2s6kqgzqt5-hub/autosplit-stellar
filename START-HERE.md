@@ -1,5 +1,10 @@
 # AutoSplit — start here
 
+## Reusable payer link — current candidate
+
+See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, exact Blend testnet asset/trustline prerequisites, explicit worker saved-rule check, optional amount link, and payer read/simulate/review/sign/send process. The current hosted deployment remains the preceding public design at candidate preparation; no new deployment or submission is claimed. Only payments via AutoSplit apply the saved rule; ordinary wallet transfers are not intercepted. Link creation, simulator and previous historical actual receipts are separate proof scopes.
+
+
 **Stellar testnet only.** The approved public testnet demo is hosted at [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/), and the [source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) is public. At the time this design candidate was prepared, the hosted site served R3; the new design remains pending promotion and public readback. No mainnet or audit claim.
 
 1. Open the public demo or clone/download the source. No private-repository invitation is needed to view the public project.

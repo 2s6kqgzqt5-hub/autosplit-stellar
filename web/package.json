@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "dev": "vite",
     "build": "vite build --base ./",
-    "test": "node --experimental-strip-types --test split.test.mjs wallet.test.mjs blend.test.mjs custody.test.mjs passkey.test.mjs"
+    "test": "node --experimental-strip-types --test split.test.mjs wallet.test.mjs blend.test.mjs custody.test.mjs passkey.test.mjs request.test.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.4.0",
