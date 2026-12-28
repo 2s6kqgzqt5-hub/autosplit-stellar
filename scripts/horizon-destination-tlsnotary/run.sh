@@ -21,7 +21,7 @@ timeout 30 target/release/examples/attestation_verify > "$WORK/verify.log" 2>&1
 grep -Fx 'HORIZON DESTINATION REPORT VERIFIED (local demonstration notary)' "$WORK/verify.log"
 grep -Fx 'reported_successful=true operation=invoke_host_function transfer=true' "$WORK/verify.log"
 grep -Fx 'destination=GDQ5UYPKRS5CM2GIFNVIBYJ7I24ZXLY7YT4EXVHYQ7WKA3NQJHNREOCF' "$WORK/verify.log"
-grep -Fx 'asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4QBO2COLOAZ7IYSKPLC2PMSOPPGF5V56' "$WORK/verify.log"
+grep -Fx 'asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56' "$WORK/verify.log"
 cp example-json.presentation.tlsn "$WORK/valid.presentation.tlsn"
 python3 - "$WORK/valid.presentation.tlsn" "$WORK/tampered.presentation.tlsn" <<'PY'
 import sys
