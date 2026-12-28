@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "correct R5 route retained",
+    "exactly two primary choices Wallet and Blend",
+    "wallet remains default primary route",
+    "corrected classic first use exposed",
+    "manual Blend remains advanced and collapsed",
+    "direct choice has own setup route",
+    "mobile homepage CTA within fold",
+    "direct worker connect primary and within fold",
+    "worker rule is not yet saved",
+    "no auto wallet or simulation or action",
+    "no fake reserve and no overflow",
+    "existing worker can open exact own vault",
+    "blank vault blocked before RPC",
+    "payer sees binding and connect before payment",
+    "amount tampering blocked pre RPC",
+    "contract tampering blocked pre RPC",
+    "historical proof cannot route payer CAP76",
+    "historical proof cannot route payer CBGLA",
+    "invalid link fails work=mainnet",
+    "invalid link fails QCAIBAEARIHQ",
+    "invalid link fails IHQ&amount=0",
+    "desktop still two choices",
+    "hosted passkey and Horizon links unchanged",
+    "zero external/network and errors"
+  ],
+  "passed": 24,
+  "external": 0,
+  "errors": []
+}
