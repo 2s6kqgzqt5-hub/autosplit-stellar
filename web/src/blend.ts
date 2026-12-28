@@ -1,5 +1,5 @@
-import {Address,Contract,Networks,StrKey,TransactionBuilder,contract,rpc,scValToNative,xdr,SorobanDataBuilder} from '@stellar/stellar-sdk';
-import {MAX_AMOUNT,RPC,TEST_TOKEN} from './split.ts';
+import {Address,Asset,Contract,Networks,StrKey,TransactionBuilder,contract,rpc,scValToNative,xdr,SorobanDataBuilder} from '@stellar/stellar-sdk';
+import {MAX_AMOUNT,RPC,TEST_TOKEN,formatAmount} from './split.ts';
 import frozen from './blend-spec.json' with { type: 'json' };
 export const POOL='CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF';
 export const POOL_HASH='a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e';
@@ -32,14 +32,31 @@ export function blendWithdrawalMargin<T extends rpc.Api.SimulateTransactionSucce
  const transactionData=new SorobanDataBuilder(before).setResources(r.instructions,r.diskReadBytes,r.writeBytes+extra).setResourceFee(BigInt(before.resourceFee)+reserve);
  return {...sim,transactionData,minResourceFee:(BigInt(sim.minResourceFee)+reserve).toString()};
 }
+export const BLEND_USDC_ISSUER='GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56';
+/** Read-only prerequisite check against the exact testnet asset. No wallet changes, funding, or trustline creation. */
+export async function inspectBlendFunding(worker:string,amount:bigint,action:SavingsAction,server=new rpc.Server(RPC)){
+ if(!StrKey.isValidEd25519PublicKey(worker)||amount<=0n||amount>MAX_AMOUNT)throw Error('Enter a valid worker and positive savings amount.');
+ const asset=new Asset('USDC',BLEND_USDC_ISSUER);if(asset.contractId(Networks.TESTNET)!==TEST_TOKEN)throw Error('Reviewed Blend asset identity differs.');
+ const sc=Address.fromString(worker).toScAddress();if(sc.type!=='scAddressTypeAccount')throw Error('Classic worker required.');const id=sc.accountId;const ak=xdr.LedgerKey.account(new xdr.LedgerKeyAccount({accountId:id})),tk=xdr.LedgerKey.trustline(new xdr.LedgerKeyTrustLine({accountId:id,asset:asset.toTrustLineXdrObject()}));
+ const entries=(await server.getLedgerEntries(ak,tk)).entries;const a=entries.find(e=>e.key.toXDR('base64')===ak.toXDR('base64'))?.val,line=entries.find(e=>e.key.toXDR('base64')===tk.toXDR('base64'))?.val;
+ if(!a||a.type!=='account')throw Error('Worker testnet wallet is not funded. Add free test XLM using Stellar Lab, then reconnect.');
+ if(!line||line.type!=='trustline')throw Error('This wallet has no trustline for the exact Blend test USDC. Use the Blend testnet faucet, not Circle test USDC, then check your wallet.');
+ if((line.trustLine.flags&1)!==1)throw Error('The exact Blend test USDC trustline is not authorized. Check it in your testnet wallet.');
+ const bal=BigInt(line.trustLine.balance.toString()),xlm=BigInt(a.account.balance.toString());
+ if(xlm<=0n)throw Error('Add test XLM for fees and account reserves before using Blend.');
+ if(action==='supply'&&bal<amount)throw Error('Your wallet has '+formatAmount(bal)+' exact Blend test USDC; supply needs '+formatAmount(amount)+'. Receive a routed payment or use the free Blend testnet faucet.');
+ return {balance:bal,xlm};
+}
+function refusal(sim:unknown,label:string){const r=sim as {error?:unknown;restorePreamble?:unknown};if(r.restorePreamble)throw Error(label+' requires archived ledger restoration; AutoSplit will not restore automatically.');const code=typeof r.error==='string'?r.error.replace(/[\r\n]+/g,' ').slice(0,200):'No detailed RPC reason returned';throw Error(label+' refused by testnet simulation ('+code+'). No transaction sent. Check exact Blend USDC trustline, available balance, XLM fees and pool liquidity; for withdrawal, check your supplied position.');}
 export async function prepareSavings(worker:string,amount:bigint,action:SavingsAction,server=new rpc.Server(RPC)){
- const args=blendArgs(worker,amount,action);await verifyPool(server);
+ const args=blendArgs(worker,amount,action);await verifyPool(server);const readiness=await inspectBlendFunding(worker,amount,action,server);
  const c=new Contract(POOL),account=await server.getAccount(worker);
  const get=new TransactionBuilder(account,{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(c.call('get_reserve_list')).setTimeout(30).build();
- const r=await server.simulateTransaction(get);if(!rpc.Api.isSimulationSuccess(r)||!r.result||!(scValToNative(r.result.retval) as string[]).includes(TEST_TOKEN))throw Error('Verified test USDC reserve unavailable.');
+ const r=await server.simulateTransaction(get);if(!rpc.Api.isSimulationSuccess(r)||!r.result||'restorePreamble' in r&&r.restorePreamble)refusal(r,'Blend reserve check');if(!((scValToNative((r as rpc.Api.SimulateTransactionSuccessResponse).result!.retval) as string[]).includes(TEST_TOKEN)))throw Error('Verified test USDC reserve unavailable.');
  const tx=new TransactionBuilder(await server.getAccount(worker),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(c.call('submit',...args)).setTimeout(90).build();
- const sim=await server.simulateTransaction(tx);if(!rpc.Api.isSimulationSuccess(sim)||!sim.result)throw Error('Blend simulation refused. No savings transaction was submitted.');
+ const sim=await server.simulateTransaction(tx);if(!rpc.Api.isSimulationSuccess(sim)||!sim.result||'restorePreamble' in sim&&sim.restorePreamble)throw refusal(sim,'Blend '+action);
  await verifyPool(server);
  const reviewed=action==='withdraw'?blendWithdrawalMargin(sim):sim;
- return {xdr:rpc.assembleTransaction(tx,reviewed).build().toXDR(),ledger:sim.latestLedger};
+ return {xdr:rpc.assembleTransaction(tx,reviewed).build().toXDR(),ledger:sim.latestLedger,readiness};
 }
+

@@ -2,6 +2,14 @@
 
 Original AutoSplit code: [MIT license](LICENSE). [Third-party terms and notices](THIRD-PARTY-NOTICES.md).
 
+## Connected first-use path
+1. Connect Varial/Freighter on Stellar testnet. The connected worker wallet is the spendable destination; no second worker-address input is needed.
+2. Set savings and cash-out percentages and receiving addresses in the rules card. Defaults are your connected worker wallet; when destinations coincide, funds arrive together. Cash-out is test USDC to an address, not an off-ramp.
+3. Review the human-readable split. The next step is shown and scrolled into view: sign in wallet, separately send, then check the exact confirmation. Saving a rule is not a payment.
+4. On confirmed rule transaction, the app independently reads the saved rule, compares it to the executed terms and enables the share link. Existing rules can be checked after connecting. Draft links cannot be created.
+5. Open the link to preview what clients see. They connect their own testnet wallet, review the actual split and explicitly sign/send/check confirmation. Ordinary direct wallet transfers are not intercepted.
+6. Optional Blend supply is separate after receiving funds into your wallet. The UI checks the exact Blend test USDC trustline, balance and XLM before supply. It reports actual simulation refusal details; no guaranteed withdrawal/liquidity, funding, automatic deposit or trustline changes.
+Raw XDR, passkey and TLS fixture details are optional technical material, not required for the first-use journey. Earlier live testnet receipts are historical, not new or real browser-extension acceptance.
 ## Consumer testnet release
 
 The consumer UI presents the payment amount, three allocations, savings choice and a single next action. A clean desktop/mobile review passed 34/34 checks. See [R5 acceptance and exact limitations](docs/R5-CONSUMER-ACCEPTANCE.md). Wallet payment and separate Blend supply are distinct; direct automatic Blend routing is not live. The standalone [TLS evidence](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/tls-evidence/) records synthetic proof verification, not an integrated verifier.
@@ -57,4 +65,5 @@ cargo build --locked -p split --target wasm32v1-none --release
 The included exact reviewed WASM is `contracts/split/tests/fixtures/split.wasm` SHA256 c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3. Deploy that exact compiled file, not an unreviewed rebuild. See docs/deployment.md for the separate manual testnet steps and remaining gate.
 
 Host tests include actual compiled WASM invocation, exact division and rollback. The contract's original save/withdraw stubs refuse calls by design; the browser calls the actual pinned Blend pool directly (worker-owned position, no intermediation). Smart Account Kit 0.11.1 is verified live using the actual localhost demo; see [proof](docs/LIVE-PASSKEY.md). The main hosted sponsor-based flow is a separately configured route. Original project code is MIT-licensed; see [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
+
 

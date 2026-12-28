@@ -58,7 +58,7 @@ function displayDemoNotice(){demoNotice.hidden=!demoNotice.classList.contains('e
 new MutationObserver(displayDemoNotice).observe(demoNotice,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});displayDemoNotice();
 function showReviewWhenNeeded(){
  const state=(document.getElementById('result')!.textContent??'')+' '+(receiptStatus.textContent??'');
- const active=/unsigned envelope prepared|checking deployment|unresolved|signed in wallet|submission response|receipt not verified|testnet receipt|no transaction sent\.$/i.test(state)&&state.indexOf('No transaction prepared or sent.')<0;
+ const active=/review ready|unsigned envelope prepared|checking your request|checking deployment|unresolved|signed in wallet|submission response|receipt not verified|testnet receipt|no transaction sent\.$/i.test(state)&&state.indexOf('No transaction prepared or sent.')<0;
  const pending=/unresolved|pending journal|submission response/i.test(receiptStatus.textContent??'');
  const err=document.getElementById('result')!.classList.contains('error');
  reviewStation.hidden=!(active||pending||err||!document.getElementById('receiptEvidence')!.hidden);
@@ -71,7 +71,5 @@ showReviewWhenNeeded();
 
 
 new MutationObserver(()=>{
- if(document.body.dataset.requestMode==='payer'&&(walletStatus.textContent??'').startsWith('Connected TESTNET account:')){
-  payerStep.open=true;payerStep.scrollIntoView({block:'start'});
- }
+ if((walletStatus.textContent??'').startsWith('Connected TESTNET account:')){if(document.body.dataset.requestMode==='payer'){payerStep.hidden=false;payerStep.open=true;payerStep.scrollIntoView({block:'start'});}else{workerStep.open=true;workerStep.scrollIntoView({block:'start'});}}
 }).observe(walletStatus,{childList:true,subtree:true});
