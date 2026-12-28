@@ -76,3 +76,8 @@ npm run build
 The R4 contract source snapshot includes exact WASM and tests, with locked Rust/Soroban dependencies and reproducibility commands in [R4 source README](experiments/r4-inbound/README.md). Independent local tests: R4 32/32 plus native SAC trustline test, and actual 12-receipt public testnet verification. Do not treat testnet contracts as audited production software.
 
 [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Historical technical README](docs/README-R16-HISTORICAL.md)
+
+### Reusable recipient proof and local watcher
+
+- [Recorded proof for the actual R4 keeper sweep](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/inbound-receipt-proof/) and [parameterized verifier source](scripts/horizon-reusable-destination/README.md). Public CI verified an authenticated selected recipient and rejected a one-byte alteration; it does not prove hidden amounts or real provider delivery.
+- [Local dry-run watcher](experiments/r4-inbound/keeper-watch/README.md) repeatedly observes and simulates against testnet. It does not submit a transaction or operate a hosted keeper.

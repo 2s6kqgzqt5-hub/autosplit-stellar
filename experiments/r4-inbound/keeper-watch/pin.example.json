@@ -1,0 +1,13 @@
+{
+  "vault":"REPLACE_WITH_OWN_EXACT_R4_C_ADDRESS",
+  "wasm":"7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+  "owner":"REPLACE_WITH_OWN_WORKER_G_ADDRESS",
+  "deposit":"REPLACE_WITH_OWN_DEDICATED_DEPOSIT_G_ADDRESS",
+  "keeper":"REPLACE_WITH_INDEPENDENT_KEEPER_PUBLIC_G_ADDRESS",
+  "baseline":"5000000",
+  "minDraw":"10000000",
+  "maxDraw":"50000000",
+  "totalCap":"100000000",
+  "expires":0,
+  "rule":{"savings":{"tag":"Blend"},"cashout":"REPLACE_WITH_SAVED_CASHOUT_ADDRESS","savings_bps":2000,"cashout_bps":1000}
+}
