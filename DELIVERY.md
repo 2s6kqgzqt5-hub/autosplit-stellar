@@ -1,8 +1,18 @@
 # AutoSplit testnet collaboration delivery
 
+## Verified reusable payment proof (28 December 2026)
+
+One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two actual independent payer transactions then used that same rule: 500 test USDC split into 350 / 100 / 50, and 250 into 175 / 50 / 25. Both transaction envelopes, ledger receipts and transfer identities were rechecked through Horizon and Soroban RPC. The worker did not sign either payment or update the rule. Read-only adverse simulations rejected a stale rule and insufficient payer balance; no additional transaction was sent.
+
+- [First payment, ledger 6492012](https://stellar.expert/explorer/testnet/tx/0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd)
+- [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
+- [Exact independent readback](docs/r4-two-payments-proof.json) (public disposable test accounts only).
+
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+
 ## Reusable payer link candidate
 
-Prepared against the preceding public design revision. The freelancer can save one on-chain rule and share a validated worker public address with optional requested amount. The payer page reads and simulates the saved rule, requires explicit wallet sign/send and rejects absent or stale rules. No passive interception, new transaction, atomic Blend route or zkTLS is claimed. [Exact product acceptance, evidence and prerequisites](docs/PAY-LINK-ACCEPTANCE.md). Pending controlled promotion and hosted readback.
+Prepared against the preceding public design revision. The freelancer can save one on-chain rule and share a validated worker public address with optional requested amount. The payer page reads and simulates the saved rule, requires explicit wallet sign/send and rejects absent or stale rules. No passive interception, atomic Blend route or zkTLS is claimed. [Exact product acceptance, evidence and prerequisites](docs/PAY-LINK-ACCEPTANCE.md). Pending controlled promotion and hosted readback.
 
 
 The approved public repository is [AutoSplit Stellar](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) and its public testnet demo is [hosted over HTTPS](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/). At preparation of this design revision the live site served R3; candidate promotion and final public readback are separate. No contest submission, mainnet use, or new license grant.

@@ -1,8 +1,18 @@
 # AutoSplit — start here
 
+## Verified reusable payment proof (28 December 2026)
+
+One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two actual independent payer transactions then used that same rule: 500 test USDC split into 350 / 100 / 50, and 250 into 175 / 50 / 25. Both transaction envelopes, ledger receipts and transfer identities were rechecked through Horizon and Soroban RPC. The worker did not sign either payment or update the rule. Read-only adverse simulations rejected a stale rule and insufficient payer balance; no additional transaction was sent.
+
+- [First payment, ledger 6492012](https://stellar.expert/explorer/testnet/tx/0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd)
+- [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
+- [Exact independent readback](docs/r4-two-payments-proof.json) (public disposable test accounts only).
+
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+
 ## Reusable payer link — current candidate
 
-See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, exact Blend testnet asset/trustline prerequisites, explicit worker saved-rule check, optional amount link, and payer read/simulate/review/sign/send process. The current hosted deployment remains the preceding public design at candidate preparation; no new deployment or submission is claimed. Only payments via AutoSplit apply the saved rule; ordinary wallet transfers are not intercepted. Link creation, simulator and previous historical actual receipts are separate proof scopes.
+See [payer-link acceptance](docs/PAY-LINK-ACCEPTANCE.md) for the product path, exact Blend testnet asset/trustline prerequisites, explicit worker saved-rule check, optional amount link, and payer read/simulate/review/sign/send process. The current hosted deployment remains the preceding public design at candidate preparation; no new deployment or submission is claimed. Only payments via AutoSplit apply the saved rule; ordinary wallet transfers are not intercepted. Link creation, simulator, actual two-payment harness and historical receipts are separate proof scopes.
 
 
 **Stellar testnet only.** The approved public testnet demo is hosted at [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/), and the [source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) is public. At the time this design candidate was prepared, the hosted site served R3; the new design remains pending promotion and public readback. No mainnet or audit claim.

@@ -1,0 +1,129 @@
+{
+  "schema": "autosplit-r4-read-only-final-proof-v1",
+  "status": "PASS_TWO_PAYMENTS_WITH_READ_ONLY_ADVERSE_CONTROLS",
+  "network": "Test SDF Network ; September 2015",
+  "contract": "CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR",
+  "accounts": {
+    "payer": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+    "worker": "GAAMLSA6VLPIJNCCNRA2CF4RQMHN4FWT2T5F23PFFQH3PT2Y4GF4VOAR",
+    "savings": "GC52JMRCAZFOAJP4RS73HRJQKQCZYFY5KST4JHDRYYV4P4ZCK4PDBX2L",
+    "cashout": "GCCDHIMFI7T6Q5PYRI2755LVIVBEGAR42HPTQLPO52R2GDOS2LMTG7MZ"
+  },
+  "proofs": [
+    {
+      "hash": "0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd",
+      "amount": "500",
+      "ledger": 6492012,
+      "delta": {
+        "payer": "-5000000000",
+        "worker": "3500000000",
+        "savings": "1000000000",
+        "cashout": "500000000"
+      },
+      "onePayerSignature": true,
+      "workerSignature": false,
+      "horizonOperationTransfers": [
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GAAMLSA6VLPIJNCCNRA2CF4RQMHN4FWT2T5F23PFFQH3PT2Y4GF4VOAR",
+          "amount": "350.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GC52JMRCAZFOAJP4RS73HRJQKQCZYFY5KST4JHDRYYV4P4ZCK4PDBX2L",
+          "amount": "100.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GCCDHIMFI7T6Q5PYRI2755LVIVBEGAR42HPTQLPO52R2GDOS2LMTG7MZ",
+          "amount": "50.0000000"
+        }
+      ],
+      "sourceAccountSequence": "27882923390664705"
+    },
+    {
+      "hash": "b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48",
+      "amount": "250",
+      "ledger": 6492014,
+      "delta": {
+        "payer": "-2500000000",
+        "worker": "1750000000",
+        "savings": "500000000",
+        "cashout": "250000000"
+      },
+      "onePayerSignature": true,
+      "workerSignature": false,
+      "horizonOperationTransfers": [
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GAAMLSA6VLPIJNCCNRA2CF4RQMHN4FWT2T5F23PFFQH3PT2Y4GF4VOAR",
+          "amount": "175.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GC52JMRCAZFOAJP4RS73HRJQKQCZYFY5KST4JHDRYYV4P4ZCK4PDBX2L",
+          "amount": "50.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GC54P3WTUPWRM2JX2MIUPIFLKQU7A5QP63UTTXCHSZZC2P2WSUBPHI3A",
+          "to": "GCCDHIMFI7T6Q5PYRI2755LVIVBEGAR42HPTQLPO52R2GDOS2LMTG7MZ",
+          "amount": "25.0000000"
+        }
+      ],
+      "sourceAccountSequence": "27882923390664706"
+    }
+  ],
+  "checks": {
+    "contractVerifiedLedger": 6492026,
+    "finalBalances": {
+      "payer": "250.0000000",
+      "worker": "525.0000000",
+      "savings": "150.0000000",
+      "cashout": "75.0000000"
+    },
+    "rule": {
+      "rule": {
+        "savings": "GC52JMRCAZFOAJP4RS73HRJQKQCZYFY5KST4JHDRYYV4P4ZCK4PDBX2L",
+        "cashout": "GCCDHIMFI7T6Q5PYRI2755LVIVBEGAR42HPTQLPO52R2GDOS2LMTG7MZ",
+        "savings_bps": 2000,
+        "cashout_bps": 1000
+      },
+      "ledger": 6492026
+    },
+    "distinctConsecutivePayerSequencesAndConsumed": true,
+    "staleRuleSimulation": {
+      "refused": true,
+      "error": "HostError: Error(Contract, #6)"
+    },
+    "insufficientBalanceSimulation": {
+      "refused": true,
+      "error": "HostError: Error(Contract, #10)"
+    },
+    "noAdditionalBalanceChange": true,
+    "noAdditionalPayerSequence": true
+  }
+}

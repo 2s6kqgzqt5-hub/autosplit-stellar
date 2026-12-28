@@ -1,5 +1,15 @@
 # Reusable payer link — acceptance candidate
 
+## Verified reusable payment proof (28 December 2026)
+
+One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two actual independent payer transactions then used that same rule: 500 test USDC split into 350 / 100 / 50, and 250 into 175 / 50 / 25. Both transaction envelopes, ledger receipts and transfer identities were rechecked through Horizon and Soroban RPC. The worker did not sign either payment or update the rule. Read-only adverse simulations rejected a stale rule and insufficient payer balance; no additional transaction was sent.
+
+- [First payment, ledger 6492012](https://stellar.expert/explorer/testnet/tx/0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd)
+- [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
+- [Exact independent readback](r4-two-payments-proof.json) (public disposable test accounts only).
+
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+
 Base: public design revision 34fa442e56906037cae3e8e8e3a7efa27632e145. This is a new candidate, not a claim of hosted promotion or contest submission.
 
 ## Job
@@ -21,4 +31,4 @@ A freelancer saves a split rule on the verified Stellar testnet contract once, t
 - 33 SDK tests (27 retained, six new including strict query/amount/identity, actual read method with mocked verified deployment, missing-rule rejection before pay_checked and stale-rule guard through real signReviewed/sendReviewed entry points). TypeScript and Vite build pass.
 - 28 browser checks from built local assets: share link flow with/without amount, hidden simulator in payer mode, exact prefill, no-wallet refusal, malicious query, field-specific errors, cleared invalid chart and mobile; zero external/non-GET attempted, zero JS errors. [Browser receipt](payer-link-browser-receipt.json). Mock/fixture checks are not actual payments.
 - Actual read-only public Stellar testnet check of the earlier disposable worker in [live receipt](LIVE-TESTNET.md): ledger 6491854, saved 20% savings to `GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB`, 10% cash-out to `GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF`. [Public read receipt](payer-link-public-read.json). No signature, payment, wallet access or submission occurred. This verifies the new read path on historical public worker; do not copy disposable accounts into a wallet.
-- Original actual 500 →350/100/50 payment remains earlier independent proof. Hosted extension connection and an actual linked payer transaction through the new interface have not been independently executed. Direct atomic Blend routing and zkTLS remain separate research, not claimed features.
+- Original actual 500 →350/100/50 payment remains earlier independent proof. Hosted extension connection and signing through the new interface have not been independently executed; actual payments through the production headless preparation path are verified above. Direct atomic Blend routing and zkTLS remain separate research, not claimed features.

@@ -1,5 +1,15 @@
 # AutoSplit — set your split once, get paid on your terms
 
+## Verified reusable payment proof (28 December 2026)
+
+One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two actual independent payer transactions then used that same rule: 500 test USDC split into 350 / 100 / 50, and 250 into 175 / 50 / 25. Both transaction envelopes, ledger receipts and transfer identities were rechecked through Horizon and Soroban RPC. The worker did not sign either payment or update the rule. Read-only adverse simulations rejected a stale rule and insufficient payer balance; no additional transaction was sent.
+
+- [First payment, ledger 6492012](https://stellar.expert/explorer/testnet/tx/0665bc3843a88d8306b9052797b9e962b03b386fda515abdb32cb75f4b70dedd)
+- [Second payment, ledger 6492014](https://stellar.expert/explorer/testnet/tx/b55810413d5c1c24fe10b72688453af913bbb939da30fb6804775211059efd48)
+- [Exact independent readback](docs/r4-two-payments-proof.json) (public disposable test accounts only).
+
+The actual signed payments used the production saved-rule/prepare/request parsing path in an isolated headless harness, not a hosted browser-extension wallet. The UI was separately tested without real signing. Savings in this test were transferred to a classic savings account, not directly supplied to Blend. No zkTLS, mainnet, real funds, live off-ramp or contest submission is demonstrated.
+
 **Public base demo:** [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/) · [public source](https://github.com/2s6kqgzqt5-hub/autosplit-stellar). This reusable payer-link candidate is pending controlled promotion and hosted readback.
 
 **Why it exists:** workers can set a protected split rule on Stellar testnet, then share a reusable request. The payer reads and simulates the current saved on-chain rule, explicitly reviews/signs/submits once, and the existing atomic contract routes the payment directly to the destinations. The worker does not re-enter percentages for each payment through AutoSplit. Ordinary payments to a classic wallet are not intercepted.
@@ -8,7 +18,7 @@
 
 **Testnet preparation:** Varial wallet (formerly Freighter), XLM fees, **Blend testnet USDC** and the associated receiver trustlines are required. This exact contract accepts asset CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU, not Circle standard testnet USDC. [Official wallet](https://varialwallet.com/) · [Stellar Lab](https://lab.stellar.org/) · [Blend faucet](https://testnet.blend.capital/). No automatic funding, trustline addition or guaranteed cash-out/yield.
 
-**Evidence:** earlier [actual 500 test-USDC payment](docs/LIVE-TESTNET.md), [separate Blend supply/withdraw](docs/LIVE-BLEND.md), and [separate localhost passkey proof](docs/LIVE-PASSKEY.md) remain distinct. The local simulator does not move funds. Hosted extension signing, direct atomic Blend routing, integrated end-to-end payout, zkTLS and hosted sponsor/passkey acceptance remain unverified or not implemented. No new transaction, mainnet/audit claim or contest submission.
+**Evidence:** earlier [actual 500 test-USDC payment](docs/LIVE-TESTNET.md), [separate Blend supply/withdraw](docs/LIVE-BLEND.md), and [separate localhost passkey proof](docs/LIVE-PASSKEY.md) remain distinct. The local simulator does not move funds. Hosted extension signing, direct atomic Blend routing, integrated end-to-end payout, zkTLS and hosted sponsor/passkey acceptance remain unverified or not implemented. No mainnet/audit claim or contest submission.
 
 ## Try it locally (no wallet or chain required)
 
