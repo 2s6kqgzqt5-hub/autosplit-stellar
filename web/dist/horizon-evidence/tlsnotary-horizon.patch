@@ -1,0 +1,501 @@
+diff --git a/crates/examples/attestation/horizon_policy.rs b/crates/examples/attestation/horizon_policy.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..912c8ab2d5da4ff7eef5e9ee4aacc3c95ba76e1a
+--- /dev/null
++++ b/crates/examples/attestation/horizon_policy.rs
+@@ -0,0 +1,163 @@
++use std::{collections::BTreeMap, ops::Range};
++use anyhow::{ensure, Context, Result};
++
++pub const HOST: &str = "horizon-testnet.stellar.org";
++pub const HASH: &str = "789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc";
++pub const PATH: &str = "/transactions/789e7454a5019cf7e119e19602cfeef60aadad436667d9deeb2ddaf36dd775bc";
++const FIELDS: [&str;4] = ["hash","successful","ledger","operation_count"];
++const EXPECTED: [&str;19] = ["_links","id","paging_token","successful","hash","ledger","created_at","source_account","source_account_sequence","fee_account","fee_charged","max_fee","operation_count","envelope_xdr","result_xdr","fee_meta_xdr","memo_type","signatures","preconditions"];
++
++fn at(b:&[u8], needle:&[u8]) -> Option<usize> { b.windows(needle.len()).position(|w|w==needle) }
++fn headers(b:&[u8]) -> Result<(&str,BTreeMap<String,String>,usize)> {
++    let end=at(b,b"\r\n\r\n").context("missing HTTP header terminator")?;
++    let text=std::str::from_utf8(&b[..end])?;
++    ensure!(!text.contains('\0'), "redacted or invalid header");
++    let mut lines=text.split("\r\n");
++    let first=lines.next().context("missing status/request")?;
++    let mut h=BTreeMap::new();
++    for line in lines {
++        let (key,value)=line.split_once(':').context("bad HTTP header")?;
++        ensure!(h.insert(key.to_ascii_lowercase(),value.trim().to_owned()).is_none(),"duplicate header");
++    }
++    Ok((first,h,end+4))
++}
++pub fn verify_request(b:&[u8])->Result<()> {
++    let(first,h,end)=headers(b)?;
++    ensure!(first==format!("GET {PATH} HTTP/1.1"));
++    ensure!(end==b.len());
++    ensure!(h.get("host").map(String::as_str)==Some(HOST));
++    ensure!(h.get("accept-encoding").map(String::as_str)==Some("identity"));
++    ensure!(!h.contains_key("cookie")&&!h.contains_key("authorization")&&!h.contains_key("proxy-authorization"));
++    ensure!(h.keys().all(|k|["host","accept","accept-encoding","connection","user-agent"].contains(&k.as_str())));
++    Ok(())
++}
++// Decode exact authenticated HTTP response framing, retain offset mapping. Reject redirects,
++// compression, duplicate headers, unknown transfer modes, trailers and extra bytes.
++fn body(b:&[u8])->Result<(Vec<u8>,Vec<usize>)> {
++    let(first,h,mut p)=headers(b)?;
++    ensure!(first=="HTTP/1.1 200 OK");
++    ensure!(h.get("content-type").is_some_and(|v|v.split(';').next()==Some("application/hal+json")||v.split(';').next()==Some("application/json")));
++    ensure!(h.get("content-encoding").is_none_or(|s|s=="identity"));
++    // No response credentials or unexpected data-bearing headers may be disclosed.
++    ensure!(h.keys().all(|k| ["date","content-type","transfer-encoding","content-length","content-encoding","connection","cache-control","content-disposition","vary"].contains(&k.as_str())),"unexpected response header");
++    let mut data=Vec::new(); let mut map=Vec::new();
++    if h.get("transfer-encoding").is_some_and(|v|v.eq_ignore_ascii_case("chunked")) {
++        ensure!(!h.contains_key("content-length"));
++        loop {
++            let n=at(b.get(p..).context("missing chunk")?,b"\r\n").context("bad chunk line")?;
++            let s=std::str::from_utf8(&b[p..p+n])?;
++            ensure!(!s.is_empty() && s.bytes().all(|x|x.is_ascii_hexdigit()),"unsupported chunk extension or redacted framing");
++            let count=usize::from_str_radix(s,16)?;
++            p=p.checked_add(n+2).context("chunk offset overflow")?;
++            if count==0 {ensure!(b.get(p..)==Some(&b"\r\n"[..]),"trailers or extra bytes");break}
++            let end=p.checked_add(count).context("chunk length overflow")?;
++            ensure!(b.get(end..end+2)==Some(&b"\r\n"[..]),"malformed chunk terminator");
++            data.extend_from_slice(b.get(p..end).context("truncated chunk")?); map.extend(p..end); p=end+2;
++        }
++    } else {
++        ensure!(!h.contains_key("transfer-encoding"));
++        let n:usize=h.get("content-length").context("missing content length")?.parse()?;
++        ensure!(p.checked_add(n)==Some(b.len()),"wrong content length");
++        data.extend_from_slice(&b[p..]);map.extend(p..b.len());
++    }
++    Ok((data,map))
++}
++fn ws(b:&[u8],p:&mut usize){while b.get(*p).is_some_and(|v|v.is_ascii_whitespace()){*p+=1}}
++fn string_end(b:&[u8],p:usize)->Result<usize>{
++    ensure!(b.get(p)==Some(&b'"')); let mut i=p+1;
++    while let Some(&x)=b.get(i) {i+=1; if x==b'\\' {ensure!(i<b.len());i+=1;} else if x==b'"' {return Ok(i)} }
++    anyhow::bail!("unterminated JSON string")
++}
++fn value_end(b:&[u8],p:usize)->Result<usize>{
++    let mut i=p; let mut stack=Vec::new();
++    while let Some(&x)=b.get(i) {
++        match x {
++            b'"'=>i=string_end(b,i)?,
++            b'{'=>{stack.push(b'}');i+=1;},
++            b'['=>{stack.push(b']');i+=1;},
++            b'}'|b']' => {if stack.is_empty(){break} ensure!(stack.pop()==Some(x),"mismatched JSON bracket");i+=1;},
++            b',' if stack.is_empty()=>break,
++            _=>i+=1,
++        }
++    }
++    ensure!(stack.is_empty(),"unterminated JSON value");
++    while i>p&&b[i-1].is_ascii_whitespace(){i-=1}
++    ensure!(i>p); Ok(i)
++}
++fn values(b:&[u8])->Result<BTreeMap<String,Range<usize>>>{
++    let _:serde_json::Value=serde_json::from_slice(b)?; let mut p=0;ws(b,&mut p);
++    ensure!(b.get(p)==Some(&b'{'));p+=1;let mut result=BTreeMap::new();
++    loop {ws(b,&mut p); if b.get(p)==Some(&b'}'){p+=1;break}
++        let k=string_end(b,p)?;let key:String=serde_json::from_slice(&b[p..k])?;p=k;ws(b,&mut p);ensure!(b.get(p)==Some(&b':'));p+=1;ws(b,&mut p);
++        let e=value_end(b,p)?;ensure!(result.insert(key,p..e).is_none(),"duplicate JSON key");p=e;ws(b,&mut p);
++        match b.get(p){Some(b',')=>p+=1,Some(b'}')=>{p+=1;break},_=>anyhow::bail!("invalid top-level JSON delimiter")}
++    }
++    ws(b,&mut p);ensure!(p==b.len());ensure!(result.len()==EXPECTED.len()&&EXPECTED.iter().all(|k| result.contains_key(*k)),"unexpected schema");
++    Ok(result)
++}
++fn validate_facts(v:&serde_json::Value)->Result<()>{
++    ensure!(v["hash"].as_str()==Some(HASH));
++    ensure!(v["successful"].as_bool()==Some(true));
++    ensure!(v["ledger"].as_u64()==Some(6493563));
++    ensure!(v["operation_count"].as_u64()==Some(1));
++    Ok(())
++}
++pub fn reveal_ranges(received:&[u8])->Result<Vec<Range<usize>>>{
++    ensure!(!received.contains(&0));
++    let (data,map)=body(received)?;
++    let fields=values(&data)?;validate_facts(&serde_json::from_slice(&data)?)?;
++    let mut show=vec![true;received.len()];
++    for (key,span) in fields {if !FIELDS.contains(&key.as_str()){for i in span {show[map[i]]=false;}}}
++    let mut ranges=Vec::new();let mut i=0;
++    while i<show.len(){if !show[i]{i+=1;continue}let start=i;while i<show.len()&&show[i]{i+=1}ranges.push(start..i);}
++    Ok(ranges)
++}
++pub fn verify_response(received:&[u8])->Result<()>{
++    let(data,_)=body(received)?;
++    // NUL is the library's marker for undisclosed bytes. Every entire unused value
++    // is masked; replace each contiguous redaction by a JSON null, never infer it.
++    let mut repaired=Vec::new();let mut i=0;
++    while i<data.len(){if data[i]==0 {repaired.extend_from_slice(b"null");while i<data.len()&&data[i]==0{i+=1}} else {repaired.push(data[i]);i+=1}}
++    let v:serde_json::Value=serde_json::from_slice(&repaired)?;
++    let fields=values(&repaired)?;
++    validate_facts(&v)?;
++    for key in EXPECTED {if !FIELDS.contains(&key){let span=fields.get(key).context("missing field")?;ensure!(v[key].is_null()&& &repaired[span.clone()]==b"null","unexpected disclosure");}}
++    // A genuine null could otherwise be exposed. Require precisely one complete masked
++    // run per unused top-level value, and no other NUL sequences.
++    let mut expected_masked=0; let mut was_hidden=false;
++    for b in &data {if *b==0&&!was_hidden{expected_masked+=1};was_hidden=*b==0;}
++    ensure!(expected_masked==EXPECTED.len()-FIELDS.len(),"partial/missing redaction");
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn fake_body() -> Vec<u8> {
++        let mut o=serde_json::Map::new();
++        for k in EXPECTED {o.insert(k.into(),serde_json::json!("fictional_hidden"));}
++        o.insert("hash".into(),serde_json::json!(HASH));
++        o.insert("successful".into(),serde_json::json!(true));
++        o.insert("ledger".into(),serde_json::json!(6493563));
++        o.insert("operation_count".into(),serde_json::json!(1));
++        serde_json::to_vec(&o).unwrap()
++    }
++    fn chunked(payload:&[u8])->Vec<u8>{
++        let mut b=b"HTTP/1.1 200 OK\r\nContent-Type: application/hal+json; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n".to_vec();
++        for ch in payload.chunks(17){b.extend_from_slice(format!("{:x}\r\n",ch.len()).as_bytes());b.extend_from_slice(ch);b.extend_from_slice(b"\r\n");}
++        b.extend_from_slice(b"0\r\n\r\n");b
++    }
++    #[test] fn policy_masks_and_rejects() {
++        let full=chunked(&fake_body());let ranges=reveal_ranges(&full).unwrap();let mut redacted=vec![0;full.len()];
++        for r in ranges {redacted[r.clone()].copy_from_slice(&full[r]);}
++        verify_response(&redacted).unwrap();
++        assert!(!redacted.windows(b"fictional_hidden".len()).any(|w|w==b"fictional_hidden"));
++        assert!(verify_response(&full).is_err());
++        let mut tamper=redacted.clone();let(_,map)=body(&tamper).unwrap();
++        let (data,_)=body(&tamper).unwrap();let i=at(&data,b"6493563").unwrap();tamper[map[i]]=b'7';
++        assert!(verify_response(&tamper).is_err());
++        let mut extra=redacted;extra.extend_from_slice(b"bad");assert!(verify_response(&extra).is_err());
++        let mut duplicate=fake_body();duplicate.pop();duplicate.extend_from_slice(br#", "hash":"wrong"}"#);
++        assert!(reveal_ranges(&chunked(&duplicate)).is_err());
++    }
++}
+diff --git a/crates/examples/attestation/present.rs b/crates/examples/attestation/present.rs
+index 96c643e5b0d6f8520513cd832d56215ab575ead5..8db9d50780e858b2cf50f1dd1b63b0b2849799ba 100644
+--- a/crates/examples/attestation/present.rs
++++ b/crates/examples/attestation/present.rs
+@@ -3,11 +3,11 @@
+ // example to learn how to acquire an attestation from a Notary.
+ 
+ use clap::Parser;
+-use hyper::header;
++mod horizon_policy;
+ 
+ use tlsn::attestation::{Attestation, CryptoProvider, Secrets, presentation::Presentation};
+ use tlsn_examples::ExampleType;
+-use tlsn_formats::http::HttpTranscript;
++
+ 
+ #[derive(Parser, Debug)]
+ #[command(version, about, long_about = None)]
+@@ -34,65 +34,12 @@ async fn create_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+     // Read secrets from disk.
+     let secrets: Secrets = bincode::deserialize(&std::fs::read(secrets_path)?)?;
+ 
+-    // Parse the HTTP transcript.
+-    let transcript = HttpTranscript::parse(secrets.transcript())?;
+-
+-    // Build a transcript proof.
++    assert!(matches!(example_type, ExampleType::Json));
++    horizon_policy::verify_request(secrets.transcript().sent())?;
++    let ranges = horizon_policy::reveal_ranges(secrets.transcript().received())?;
+     let mut builder = secrets.transcript_proof_builder();
+-
+-    // Here is where we reveal all or some of the parts we committed in
+-    // `prove.rs` previously.
+-    let request = &transcript.requests[0];
+-    // Reveal the structure of the request without the headers or body.
+-    builder.reveal_sent(request.without_data())?;
+-    // Reveal the request target.
+-    builder.reveal_sent(&request.request.target)?;
+-    // Reveal all request headers except the values of User-Agent and
+-    // Authorization.
+-    for header in &request.headers {
+-        if !(header
+-            .name
+-            .as_str()
+-            .eq_ignore_ascii_case(header::USER_AGENT.as_str())
+-            || header
+-                .name
+-                .as_str()
+-                .eq_ignore_ascii_case(header::AUTHORIZATION.as_str()))
+-        {
+-            builder.reveal_sent(header)?;
+-        } else {
+-            builder.reveal_sent(header.without_value())?;
+-        }
+-    }
+-
+-    // Reveal only parts of the response.
+-    let response = &transcript.responses[0];
+-    // Reveal the structure of the response without the headers or body.
+-    builder.reveal_recv(response.without_data())?;
+-    // Reveal all response headers.
+-    for header in &response.headers {
+-        builder.reveal_recv(header)?;
+-    }
+-
+-    let body = response.body.as_ref().unwrap();
+-    match &body.content {
+-        tlsn_formats::http::BodyContent::Json(json) => {
+-            // For experimentation, reveal the entire response or just a
+-            // selection.
+-            let reveal_all = false;
+-            if reveal_all {
+-                builder.reveal_recv(response)?;
+-            } else {
+-                builder.reveal_recv(json.get("id").unwrap())?;
+-                builder.reveal_recv(json.get("information.name").unwrap())?;
+-                builder.reveal_recv(json.get("meta.version").unwrap())?;
+-            }
+-        }
+-        _ => {
+-            builder.reveal_recv(body)?;
+-        }
+-    }
+-
++    builder.reveal_sent(&(0..secrets.transcript().sent().len()))?;
++    for range in ranges { builder.reveal_recv(&range)?; }
+     let transcript_proof = builder.build()?;
+ 
+     // Use default crypto provider to build the presentation.
+diff --git a/crates/examples/attestation/prove.rs b/crates/examples/attestation/prove.rs
+index 847d357d0ffb6d89e27d2806d4feb48f7939eb7f..91de6724b1c46eea5f7eee6800d60cdc0f94d9f9 100644
+--- a/crates/examples/attestation/prove.rs
++++ b/crates/examples/attestation/prove.rs
+@@ -2,7 +2,9 @@
+ // an HTTP request sent to a server fixture. The attestation and secrets are
+ // saved to disk.
+ 
+-use std::{env, future::IntoFuture};
++mod horizon_policy;
++use std::future::IntoFuture;
++use horizon_policy::{HOST, PATH};
+ 
+ use anyhow::Result;
+ use clap::Parser;
+@@ -27,14 +29,12 @@ use tlsn::{
+     },
+     connection::{CertBinding, ConnectionInfo, HandshakeData, ServerName, TranscriptLength},
+     prover::ProverOutput,
+-    transcript::{ContentType, TranscriptCommitConfig},
++    transcript::{ContentType, TranscriptCommitConfig, Direction},
+     verifier::{VerifierCommitStart, VerifierOutput},
+-    webpki::{CertificateDer, PrivateKeyDer, RootCertStore},
++    webpki::RootCertStore,
+ };
+ use tlsn_examples::ExampleType;
+-use tlsn_formats::http::{DefaultHttpCommitter, HttpCommit, HttpTranscript};
+-use tlsn_server_fixture::DEFAULT_FIXTURE_PORT;
+-use tlsn_server_fixture_certs::{CA_CERT_DER, CLIENT_CERT_DER, CLIENT_KEY_DER, SERVER_DOMAIN};
++
+ 
+ // Setting of the application server.
+ const USER_AGENT: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36";
+@@ -52,11 +52,9 @@ async fn main() -> Result<()> {
+     tracing_subscriber::fmt::init();
+ 
+     let args = Args::parse();
+-    let (uri, extra_headers) = match args.example_type {
+-        ExampleType::Json => ("/formats/json", vec![]),
+-        ExampleType::Html => ("/formats/html", vec![]),
+-        ExampleType::Authenticated => ("/protected", vec![("Authorization", "random_auth_token")]),
+-    };
++    assert!(matches!(&args.example_type, ExampleType::Json));
++    let uri = PATH;
++    let extra_headers = vec![];
+ 
+     let (notary_socket, prover_socket) = tokio::io::duplex(1 << 23);
+ 
+@@ -73,10 +71,8 @@ async fn prover<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     extra_headers: Vec<(&str, &str)>,
+     example_type: &ExampleType,
+ ) -> Result<()> {
+-    let server_host: String = env::var("SERVER_HOST").unwrap_or("127.0.0.1".into());
+-    let server_port: u16 = env::var("SERVER_PORT")
+-        .map(|port| port.parse().expect("port should be valid integer"))
+-        .unwrap_or(DEFAULT_FIXTURE_PORT);
++    let server_host = HOST;
++    let server_port = 443u16;
+ 
+     // Create a session with the notary.
+     let session = Session::new(socket.compat());
+@@ -109,18 +105,8 @@ async fn prover<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     // Bind the prover to the server connection.
+     let (tls_connection, prover) = prover.connect(
+         TlsClientConfig::builder()
+-            .server_name(ServerName::Dns(SERVER_DOMAIN.try_into()?))
+-            // Create a root certificate store with the server-fixture's self-signed
+-            // certificate. This is only required for offline testing with the
+-            // server-fixture.
+-            .root_store(RootCertStore {
+-                roots: vec![CertificateDer(CA_CERT_DER.to_vec())],
+-            })
+-            // (Optional) Set up TLS client authentication if required by the server.
+-            .client_auth((
+-                vec![CertificateDer(CLIENT_CERT_DER.to_vec())],
+-                PrivateKeyDer(CLIENT_KEY_DER.to_vec()),
+-            ))
++            .server_name(ServerName::Dns(HOST.try_into()?))
++            .root_store(RootCertStore::mozilla())
+             .build()?,
+         client_socket.compat(),
+     )?;
+@@ -139,7 +125,7 @@ async fn prover<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     // Build a simple HTTP request with common headers.
+     let request_builder = Request::builder()
+         .uri(uri)
+-        .header("Host", SERVER_DOMAIN)
++        .header("Host", HOST)
+         .header("Accept", "*/*")
+         // Using "identity" instructs the Server not to use compression for its HTTP response.
+         // TLSNotary tooling does not support compression.
+@@ -164,30 +150,13 @@ async fn prover<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     // The prover task should be done now, so we can await it.
+     let mut prover = prover_task.await??;
+ 
+-    // Parse the HTTP transcript.
+-    let transcript = HttpTranscript::parse(prover.transcript())?;
+-
+-    let response_body = transcript.responses[0].body.as_ref().unwrap();
+-    let body_bytes = response_body.content_data();
+-    let body_str = String::from_utf8_lossy(&body_bytes);
+-    match &response_body.content {
+-        tlsn_formats::http::BodyContent::Json(_json) => {
+-            let parsed = serde_json::from_str::<serde_json::Value>(&body_str)?;
+-            info!("{}", serde_json::to_string_pretty(&parsed)?);
+-        }
+-        _ => {
+-            info!("{}", &body_str);
+-        }
+-    }
+-
+-    // Commit to the transcript.
++    // Commit only the public request and exact selected response byte ranges.
++    // No full body or sensitive field contents are logged.
++    horizon_policy::verify_request(prover.transcript().sent())?;
++    let ranges = horizon_policy::reveal_ranges(prover.transcript().received())?;
+     let mut builder = TranscriptCommitConfig::builder(prover.transcript());
+-
+-    // This commits to various parts of the transcript separately (e.g. request
+-    // headers, response headers, response body and more). See https://docs.tlsnotary.org//protocol/commit_strategy.html
+-    // for other strategies that can be used to generate commitments.
+-    DefaultHttpCommitter::default().commit_transcript(&mut builder, &transcript)?;
+-
++    builder.commit(&(0..prover.transcript().sent().len()), Direction::Sent)?;
++    for range in ranges { builder.commit(&range, Direction::Received)?; }
+     let transcript_commit = builder.build()?;
+ 
+     // Build an attestation request.
+@@ -226,7 +195,7 @@ async fn prover<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     let mut builder = AttestationRequest::builder(&request_config);
+ 
+     builder
+-        .server_name(ServerName::Dns(SERVER_DOMAIN.try_into().unwrap()))
++        .server_name(ServerName::Dns(HOST.try_into().unwrap()))
+         .handshake_data(HandshakeData {
+             certs: tls_transcript
+                 .server_cert_chain()
+@@ -292,15 +261,9 @@ async fn notary<S: AsyncWrite + AsyncRead + Send + Sync + Unpin + 'static>(
+     // Spawn the session driver to run in the background.
+     let driver_task = tokio::spawn(driver);
+ 
+-    // Create a root certificate store with the server-fixture's self-signed
+-    // certificate. This is only required for offline testing with the
+-    // server-fixture.
+     let verifier_config = VerifierConfig::builder()
+-        .root_store(RootCertStore {
+-            roots: vec![CertificateDer(CA_CERT_DER.to_vec())],
+-        })
+-        .build()
+-        .unwrap();
++        .root_store(RootCertStore::mozilla())
++        .build()?;
+ 
+     let verifier = match handle.new_verifier(verifier_config)?.commit().await? {
+         VerifierCommitStart::Mpc(verifier) => verifier.accept().await?.run().await?,
+diff --git a/crates/examples/attestation/verify.rs b/crates/examples/attestation/verify.rs
+index 149945c6808d0a709f1b01396f099a37d1229626..6d1b9b9476403bd3df5b1622cdf467c99992c7ec 100644
+--- a/crates/examples/attestation/verify.rs
++++ b/crates/examples/attestation/verify.rs
+@@ -2,6 +2,7 @@
+ // an example of how to build a presentation from an attestation and connection
+ // secrets.
+ 
++mod horizon_policy;
+ use std::time::Duration;
+ 
+ use clap::Parser;
+@@ -12,11 +13,9 @@ use tlsn::{
+         presentation::{Presentation, PresentationOutput},
+         signing::VerifyingKey,
+     },
+-    verifier::ServerCertVerifier,
+-    webpki::{CertificateDer, RootCertStore},
+ };
+ use tlsn_examples::ExampleType;
+-use tlsn_server_fixture_certs::CA_CERT_DER;
++
+ 
+ #[derive(Parser, Debug)]
+ #[command(version, about, long_about = None)]
+@@ -39,28 +38,17 @@ async fn verify_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+ 
+     let presentation: Presentation = bincode::deserialize(&std::fs::read(presentation_path)?)?;
+ 
+-    // Create a crypto provider accepting the server-fixture's self-signed
+-    // root certificate.
+-    //
+-    // This is only required for offline testing with the server-fixture. In
+-    // production, use `CryptoProvider::default()` instead.
+-    let root_cert_store = RootCertStore {
+-        roots: vec![CertificateDer(CA_CERT_DER.to_vec())],
+-    };
+-    let crypto_provider = CryptoProvider {
+-        cert: ServerCertVerifier::new(&root_cert_store)?,
+-        ..Default::default()
+-    };
++    let crypto_provider = CryptoProvider::default();
+ 
+     let VerifyingKey {
+         alg,
+         data: key_data,
+     } = presentation.verifying_key();
+ 
+-    println!(
+-        "Verifying presentation with {alg} key: {}\n\n**Ask yourself, do you trust this key?**\n",
+-        hex::encode(key_data)
+-    );
++    // Explicitly pin the public upstream demonstration notary key.
++    // NOT a production trust anchor; anyone knows its fixture private scalar.
++    assert_eq!(hex::encode(key_data), "031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f");
++    println!("Pinned local TEST-ONLY notary key algorithm: {alg}");
+ 
+     // Verify the presentation.
+     let PresentationOutput {
+@@ -81,19 +69,15 @@ async fn verify_presentation(example_type: &ExampleType) -> Result<(), Box<dyn s
+     let received_bytes = partial_transcript
+         .received_unsafe(partial_transcript.len_received())
+         .unwrap();
+-    let sent = String::from_utf8_lossy(&sent_bytes).replace('\0', "X");
+-    let recv = String::from_utf8_lossy(&received_bytes).replace('\0', "X");
+-
+-    println!("-------------------------------------------------------------------");
+-    println!(
+-        "Successfully verified that the data below came from a session with {server_name} at {time}.",
+-    );
+-    println!("Note that the data which the Prover chose not to disclose are shown as X.\n");
+-    println!("Data sent:\n");
+-    println!("{sent}\n");
+-    println!("Data received:\n");
+-    println!("{recv}\n");
+-    println!("-------------------------------------------------------------------");
++    assert_eq!(server_name.to_string(), horizon_policy::HOST);
++    horizon_policy::verify_request(&sent_bytes)?;
++    horizon_policy::verify_response(&received_bytes)?;
++    println!("HORIZON SOURCE REPORT VERIFIED (local demonstration notary)");
++    println!("origin=https://{}", horizon_policy::HOST);
++    println!("transaction_hash={}", horizon_policy::HASH);
++    println!("reported_successful=true ledger=6493563 operation_count=1");
++    println!("other response values withheld; public ledger remains visible");
++    println!("connection_time={time}; not consensus/destination/amount proof");
+ 
+     Ok(())
+ }

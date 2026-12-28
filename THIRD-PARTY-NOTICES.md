@@ -2003,3 +2003,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~
 
+
+## TLSNotary source patch (official beta.1)
+
+The bounded public Horizon demonstration adapts upstream TLSNotary at commit 40a069565a2eaecbb5e691dbc634be20e8498daf under the Apache-2.0 option. See [complete license and upstream attribution](web/public/horizon-evidence/LICENSE-NOTICE.txt), [Apache terms](web/public/horizon-evidence/APACHE-2.0.txt) and [upstream README](web/public/horizon-evidence/TLSNOTARY-ATTRIBUTION.md).
