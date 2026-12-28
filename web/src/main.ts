@@ -1,3 +1,4 @@
+import {renderRecordedHorizonEvidence} from './receipt-proof.ts';
 import {parseAmount,formatAmount,calculate,preparePayment,prepareRule,checkedBps,checkAddress,RPC,verifyDeployment,readSavedRule,REVIEWED_WASM,type Rule} from './split';
 import {rpc,StrKey,TransactionBuilder,Networks,Address,scValToNative,Transaction} from '@stellar/stellar-sdk';
 import {signReviewed,sendReviewed,checkReceipt,verifyWallet,type Prepared,type Wallet} from './wallet';
@@ -62,14 +63,14 @@ let inlineAction:string|null=null;for(const id of ['prepareRule','clearRule','pr
 }
 new MutationObserver(()=>{if(inlineAction){const el=$(inlineAction);el.textContent=$('result').textContent;el.classList.toggle('error',$('result').classList.contains('error'));el.hidden=false;}}).observe($('result'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
 function syncPending(): 'classic'|'passkey'|'clear'|'invalid'{
- try{const p=readPending(localStorage);if(p){lastHash=p.hash;classicPendingSeen=p.hash;unresolved=true;disable('checkReceipt',Boolean(checkingReceiptHash));msg('receipt','Unresolved submission: '+lastHash+'. Check receipt before preparing another payment.');return 'classic';}
+ try{const p=readPending(localStorage);if(p){if($('receiptHorizonProof').dataset.proofHash!==p.hash)renderRecordedHorizonEvidence($('receiptHorizonProof'),null);lastHash=p.hash;classicPendingSeen=p.hash;unresolved=true;disable('checkReceipt',Boolean(checkingReceiptHash));msg('receipt','Unresolved submission: '+lastHash+'. Check receipt before preparing another payment.');return 'classic';}
  const passkey=readPasskeyPending(localStorage);unresolved=Boolean(passkey);if(classicPendingSeen){const previous=classicPendingSeen;classicPendingSeen='';lastHash='';disable('checkReceipt',true);msg('receipt','Pending journal changed in this browser. This tab has not verified the result for '+previous+'. Check that exact receipt independently.');}
  if(unresolved){msg('receipt','A passkey action is unresolved. Check its own receipt before a new payment.',true);return 'passkey';}return 'clear';
  }catch(e){unresolved=true;disable('checkReceipt',!lastHash||Boolean(checkingReceiptHash));msg('receipt','Cannot read submission journal: '+(e as Error).message,true);return 'invalid';}
 }
-function receiptEvidence(text:string,error=false){$('receiptEvidence').hidden=false;msg('receiptEvidence',text,error);}
+function receiptEvidence(text:string,error=false){renderRecordedHorizonEvidence($('receiptHorizonProof'),null);$('receiptEvidence').hidden=false;msg('receiptEvidence',text,error);}
 window.addEventListener('storage',()=>{syncPending();refreshActions();});
-function invalidate(){generation++;prepared=null;signed='';disable('signReviewed',true);disable('sendReviewed',true);if(requestMode==='payer')msg('payerRuleStatus','Not checked. Read the saved on-chain rule before paying.');$<HTMLTextAreaElement>('xdr').value='';msg('reviewDetails','Review the current inputs again.');}
+function invalidate(){renderRecordedHorizonEvidence($('receiptHorizonProof'),null);generation++;prepared=null;signed='';disable('signReviewed',true);disable('sendReviewed',true);if(requestMode==='payer')msg('payerRuleStatus','Not checked. Read the saved on-chain rule before paying.');$<HTMLTextAreaElement>('xdr').value='';msg('reviewDetails','Review the current inputs again.');}
 function update(){
  if(requestMode!=='manual')return;refreshRuleSummary();
  try{const amount=parseAmount(val('amount')),s=pc('savingsPct'),c=pc('cashoutPct'),a=calculate(amount,s,c);
@@ -144,6 +145,7 @@ $('checkReceipt').addEventListener('click',async()=>{
   try{await navigator.locks.request('autosplit:testnet:submit',()=>{if(resolvePending(localStorage,checkedHash,r.status)){resolved=true;if(classicPendingSeen===checkedHash)classicPendingSeen='';if(lastHash===checkedHash)lastHash='';}});}catch(e){receiptEvidence(evidence+' | Pending journal not resolved: '+(e as Error).message,true);}
  }}
  if(resolved&&r.status==='SUCCESS'){next('Confirmed on testnet.');try{if(r.envelopeXdr){const tx=TransactionBuilder.fromXDR(r.envelopeXdr.toXDR('base64'),Networks.TESTNET);const op=tx.operations[0];if(tx instanceof Transaction&&requestMode==='manual'&&wallet&&tx.source===connected&&tx.operations.length===1&&op.type==='invokeHostFunction'&&op.func.type==='hostFunctionTypeInvokeContract'){const call=op.func.invokeContract;const method=new TextDecoder().decode(call.functionName.bytes);if(Address.fromScAddress(call.contractAddress).toString()===REQUEST_CONTRACT&&method==='set_rule'){const [worker,rule]=call.args.map(scValToNative);if(worker===connected){await verifySavedRuleNow(rule as Rule);next('Rule saved and verified. Your next step: share your payment link.');$('shareStep').scrollIntoView({block:'start',behavior:'smooth'});}}}}}catch(e){msg('savedRuleStatus','Transaction confirmed. Rule readback not yet verified: '+(e as Error).message,true);next('Confirmed. Check your saved on-chain rule before sharing.');}}else if(terminal&&r.status==='FAILED')next('Transaction failed. No confirmed action. Review the issue before trying again.');else if(!terminal)next('Still not confirmed. Check this exact hash again; do not submit another transaction.');
+  renderRecordedHorizonEvidence($('receiptHorizonProof'),{hash:checkedHash,status:r.status,ledger:terminal?r.ledger:null});
  }catch(e){receiptEvidence('Receipt not verified: '+(e as Error).message+' | '+checkedHash,true);}
  finally{checkingReceiptHash='';setBusy(false);const state=syncPending();if(state==='clear'){lastHash='';classicPendingSeen='';disable('checkReceipt',true);msg('receipt','No unresolved submission in this browser journal. See the exact checked receipt below.');}refreshActions();}
 });

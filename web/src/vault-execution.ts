@@ -70,7 +70,7 @@ export class VaultExecution{
   const r=await checkReceipt(hash,this.d.server);
   const status=r.status;let cleared=false;
   if(status==='SUCCESS'||status==='FAILED')cleared=await this.d.lock(SUBMIT_LOCK,async()=>resolvePending(this.d.storage,hash,status));
-  this.invalidate();this.notice='Testnet receipt '+status+' | '+hash+(status==='SUCCESS'||status==='FAILED'?' | ledger '+r.ledger:'')+(cleared?' | exact pending hash resolved; read the vault again.':' | journal retained or changed.');return {hash,status,cleared};
+  this.invalidate();this.notice='Testnet receipt '+status+' | '+hash+(status==='SUCCESS'||status==='FAILED'?' | ledger '+r.ledger:'')+(cleared?' | exact pending hash resolved; read the vault again.':' | journal retained or changed.');return {hash,status,cleared,ledger:status==='SUCCESS'||status==='FAILED'?r.ledger:null};
  }finally{this.busy=false;}}
 }
 export function browserDeps(admit:ExecutionDeps['admit']=productionAdmission):ExecutionDeps{return {admit,storage:localStorage,lock:async(name,work)=>{if(!navigator.locks)throw Error('Cross-tab submission lock is unavailable.');return navigator.locks.request(name,work);},server:new rpc.Server(RPC)};}

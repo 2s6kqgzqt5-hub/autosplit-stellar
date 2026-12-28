@@ -1,0 +1,5 @@
+*.tlsn binary
+tlsnotary-destination.patch binary
+TLSNOTARY-ATTRIBUTION.md binary
+public-log-excerpt.txt binary
+APACHE-2.0.txt binary
