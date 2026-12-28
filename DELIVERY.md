@@ -1,0 +1,11 @@
+# AutoSplit private collaboration delivery
+
+This repository contains the reviewed V3 local release candidate, not an audited or submission-ready live deployment.
+
+- 12 contract host tests, including execution of the compiled WASM; 23 SDK tests; TypeScript typecheck and Vite build; 21 independent desktop/mobile local browser checks.
+- Core demo: 500 -> 350 spendable / 100 savings / 50 cash-out. Atomic rollback and stale rule protections.
+- Start: read README.md. A ready static build is included in web/dist. Serve it locally over HTTP.
+- Remaining: actual Stellar testnet deployment and payment, real extension-wallet test, actual Blend deposit/withdraw and passkey flow. No mainnet use.
+- Existing content is private; no public license has been granted.
+
+Compiled WASM SHA256: c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3.

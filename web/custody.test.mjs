@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readPending,beginPending,resolvePending,JOURNAL} from './src/custody.ts';
+const mem=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const h='a'.repeat(64),k='b'.repeat(64);
+test('durable pending survives fresh caller and blocks duplicate',()=>{const s=mem();assert.equal(readPending(s),null);beginPending(s,h);assert.equal(readPending(s).hash,h);assert.throws(()=>beginPending(s,k),/unresolved/);assert.equal(resolvePending(s,h,'NOT_FOUND'),false);assert.equal(readPending(s).hash,h);assert.equal(resolvePending(s,k,'SUCCESS'),false);assert.equal(resolvePending(s,h,'SUCCESS'),true);assert.equal(readPending(s),null)});
+test('invalid journal and unavailable storage fail closed',()=>{const s=mem();s.setItem(JOURNAL,'invalid');assert.throws(()=>beginPending(s,h));const lost={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};assert.throws(()=>beginPending(lost,h),/persist/)});

@@ -1,0 +1,23 @@
+{
+  "name": "autosplit-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build": "vite build --base ./",
+    "test": "node --experimental-strip-types --test split.test.mjs wallet.test.mjs blend.test.mjs custody.test.mjs passkey.test.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@stellar/varial-sdk": "7.0.0",
+    "smart-account-kit": "0.11.1"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "^7"
+  }
+}

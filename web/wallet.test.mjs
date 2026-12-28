@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Account,Keypair,Networks,Operation,Asset,TransactionBuilder} from '@stellar/stellar-sdk';
+import {signReviewed,verifySigned,sendReviewed,checkReceipt} from './src/wallet.ts';
+import {newDemo,demoRule,demoPay} from './src/demo.ts';
+// Deterministic, fabricated OFFLINE test key only; never funded or transmitted.
+const source=Keypair.fromRawEd25519Seed(Buffer.alloc(32,1));
+const dest=Keypair.fromRawEd25519Seed(Buffer.alloc(32,2)).publicKey();
+function envelope(amount='1'){return new TransactionBuilder(new Account(source.publicKey(),'0'),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(Operation.payment({destination:dest,asset:Asset.native(),amount})).setTimeout(90).build();}
+function signed(t){t.sign(source);return t.toXDR();}
+const p=()=>({xdr:envelope().toXDR(),signer:source.publicKey(),review:'offline fixture',expires:Date.now()+60_000,validate:async()=>{}});
+const w={getAddress:async()=>({address:source.publicKey()}),getNetworkDetails:async()=>({networkPassphrase:Networks.TESTNET}),signTransaction:async(x)=>({signerAddress:source.publicKey(),signedTxXdr:signed(TransactionBuilder.fromXDR(x,Networks.TESTNET))})};
+test('signer receives exact testnet envelope and returns same transaction',async()=>{const a=p();const x=await signReviewed(w,a,()=>true);assert.equal(verifySigned(a.xdr,x,a.signer).source,a.signer)});
+test('mutated payload is refused',()=>{const a=p();assert.throws(()=>verifySigned(a.xdr,signed(envelope('2')),a.signer),/different/)});
+test('mainnet wrong account and stale review never invoke signer',async()=>{let n=0;const b={...w,signTransaction:async()=>{n++;throw Error('must not sign')}};await assert.rejects(signReviewed({...b,getNetworkDetails:async()=>({networkPassphrase:Networks.PUBLIC})},p(),()=>true),/TESTNET/);await assert.rejects(signReviewed({...b,getAddress:async()=>({address:dest})},p(),()=>true),/TESTNET/);await assert.rejects(signReviewed(b,{...p(),expires:Date.now()-1},()=>true),/expired/);assert.equal(n,0)});
+test('input changed during signing discards signed envelope',async()=>{let current=true;const b={...w,signTransaction:async(x)=>{current=false;return w.signTransaction(x)}};await assert.rejects(signReviewed(b,p(),()=>current),/discarded/)});
+test('submit uses locally computed tx hash, returns unknown on ambiguity and never retries',async()=>{let n=0;const a=p();const x=await signReviewed(w,a,()=>true);const server={getNetwork:async()=>({passphrase:Networks.TESTNET}),sendTransaction:async()=>{n++;throw Error('ambiguous')}};const r=await sendReviewed(w,a,x,()=>true,server);assert.equal(r.status,'UNKNOWN');assert.match(r.hash,/^[a-f0-9]{64}$/);assert.equal(n,1)});
+test('non-testnet RPC blocked before send',async()=>{let n=0;const a=p(),x=await signReviewed(w,a,()=>true);await assert.rejects(sendReviewed(w,a,x,()=>true,{getNetwork:async()=>({passphrase:Networks.PUBLIC}),sendTransaction:async()=>{n++}}),/Non-testnet/);assert.equal(n,0)});
+test('receipt must bind exact hash, not pending label',async()=>{const h='a'.repeat(64);await assert.rejects(checkReceipt(h,{getNetwork:async()=>({passphrase:Networks.TESTNET}),getTransaction:async()=>({txHash:'b'.repeat(64),status:'SUCCESS'})}),/identity/);assert.equal((await checkReceipt(h,{getNetwork:async()=>({passphrase:Networks.TESTNET}),getTransaction:async()=>({txHash:h,status:'NOT_FOUND'})})).status,'NOT_FOUND')});
+test('demo handles full split and rejects insufficient balance without mutation',()=>{const d=demoPay(demoRule(newDemo(),2000,1000),5_000_000_000n);assert.deepEqual([d.payer,d.worker,d.savings,d.cashout],[0n,3500000000n,1000000000n,500000000n]);assert.throws(()=>demoPay(d,1n),/too small/);assert.equal(d.count,1)});
+test('persist-before-send failure does not contact RPC; successful journaling precedes network',async()=>{const a=p(),x=await signReviewed(w,a,()=>true);let order=[];const server={getNetwork:async()=>({passphrase:Networks.TESTNET}),sendTransaction:async()=>{order.push('send');throw Error('ambiguous')}};await assert.rejects(sendReviewed(w,a,x,()=>true,server,()=>{throw Error('journal failed')}),/journal failed/);assert.deepEqual(order,[]);await sendReviewed(w,a,x,()=>true,server,()=>order.push('persist'));assert.deepEqual(order,['persist','send'])});

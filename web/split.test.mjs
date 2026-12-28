@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { StrKey, scValToNative, xdr } from '@stellar/stellar-sdk';
+import {parseAmount,formatAmount,calculate,encodeRule,checkedBps,MAX_AMOUNT,preparePayment,prepareRule} from './src/split.ts';
+const worker=StrKey.encodeEd25519PublicKey(Buffer.alloc(32,1)),saving=StrKey.encodeEd25519PublicKey(Buffer.alloc(32,2)),cash=StrKey.encodeEd25519PublicKey(Buffer.alloc(32,3));
+test('500 split exact integer amount',()=>assert.deepEqual(calculate(parseAmount('500'),2000,1000),{spendable:3500000000n,savings:1000000000n,cashout:500000000n}));
+test('rounding dust and max i128 conservation',()=>{assert.deepEqual(calculate(7n,2000,1000),{spendable:6n,savings:1n,cashout:0n});const q=calculate(MAX_AMOUNT,9999,1);assert.equal(q.spendable+q.savings+q.cashout,MAX_AMOUNT)});
+test('parse rejects invalid amount and bps',()=>{for(const v of ['0','-1','1e6','1.00000001','1.','NaN','1,2'])assert.throws(()=>parseAmount(v));for(const [s,c] of [[-1,1],[10001,0],[5000,5001],[NaN,0],[1.5,0]])assert.throws(()=>checkedBps(s,c));assert.equal(formatAmount(1n),'0.0000001')});
+test('actual SDK v17 rule XDR round trip and sorted fields',()=>{const rule={savings:saving,cashout:cash,savings_bps:2000,cashout_bps:1000};const encoded=encodeRule(rule);assert.equal(encoded.type,'scvMap');assert.deepEqual(encoded.map.map(x=>scValToNative(x.key)),['cashout','cashout_bps','savings','savings_bps']);const decoded=scValToNative(xdr.ScVal.fromXDR(encoded.toXDR()));assert.deepEqual({...decoded},rule);assert.equal(encodeRule(null).type,'scvVoid')});
+test('missing deployment blocked before fetch',async()=>{let calls=0;const real=globalThis.fetch;globalThis.fetch=async()=>{calls++;throw Error('unexpected network');};try{await assert.rejects(preparePayment('','',worker,worker,1n),/verified deployed contract/);await assert.rejects(prepareRule('','',worker,null),/verified deployed contract/);assert.equal(calls,0);}finally{globalThis.fetch=real}});
