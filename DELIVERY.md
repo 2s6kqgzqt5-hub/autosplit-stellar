@@ -1,5 +1,7 @@
 # AutoSplit testnet collaboration delivery
 
+Original AutoSplit code: [MIT license](LICENSE). [Third-party terms and notices](THIRD-PARTY-NOTICES.md).
+
 ## Verified reusable payment proof (28 December 2026)
 
 One worker saved a 70/20/10 rule on the existing reviewed testnet contract. Two actual independent payer transactions then used that same rule: 500 test USDC split into 350 / 100 / 50, and 250 into 175 / 50 / 25. Both transaction envelopes, ledger receipts and transfer identities were rechecked through Horizon and Soroban RPC. The worker did not sign either payment or update the rule. Read-only adverse simulations rejected a stale rule and insufficient payer balance; no additional transaction was sent.
@@ -15,7 +17,7 @@ The actual signed payments used the production saved-rule/prepare/request parsin
 Prepared against the preceding public design revision. The freelancer can save one on-chain rule and share a validated worker public address with optional requested amount. The payer page reads and simulates the saved rule, requires explicit wallet sign/send and rejects absent or stale rules. No passive interception, atomic Blend route or zkTLS is claimed. [Exact product acceptance, evidence and prerequisites](docs/PAY-LINK-ACCEPTANCE.md). Pending controlled promotion and hosted readback.
 
 
-The approved public repository is [AutoSplit Stellar](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) and its public testnet demo is [hosted over HTTPS](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/). At preparation of this design revision the live site served R3; candidate promotion and final public readback are separate. No contest submission, mainnet use, or new license grant.
+The approved public repository is [AutoSplit Stellar](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) and its public testnet demo is [hosted over HTTPS](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/). At preparation of this design revision the live site served R3; candidate promotion and final public readback are separate. No contest submission or mainnet use. Original project code is MIT-licensed; third-party rights are unchanged.
 
 - This design revision adds a purpose-built payment-routing diagram, simulator result ledger, mobile-first input and clearer testnet action review. It preserves R3 financial and safety logic. [Design acceptance](docs/DESIGN-ACCEPTANCE.md) records 27 SDK tests, strict TypeScript/Vite build, 19 new presentation/browser checks, 18 first-use checks and 22 browser regressions. The 12 previously passed contract host tests and 9 R3 race/identity browser cases are historical evidence; contract and compiled WASM unchanged.
 - The simulator illustrates 500 → 350 spendable / 100 savings / 50 cash-out. It requires no wallet and moves no tokens. Atomic rollback and stale rule protections apply to the actual testnet payment contract.
