@@ -1,0 +1,201 @@
+{
+  "schema": "autosplit.live-testnet.v1",
+  "network": "Test SDF Network ; September 2015",
+  "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+  "mode": "CANONICAL_BLEND_USDC",
+  "wasmSha256": "c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3",
+  "status": "VERIFIED_CANONICAL_USDC_SPLIT",
+  "contract": "CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR",
+  "accounts": {
+    "payer": "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY",
+    "worker": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+    "savings": "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB",
+    "cashout": "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF"
+  },
+  "actions": [
+    {
+      "label": "canonical faucet",
+      "hash": "639314b65d3a6c00aaf1a6645a78e6fc1f78cc9bcab965896176e31b7689d714",
+      "stage": "SUCCESS",
+      "source": "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY",
+      "operationTypes": [
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment"
+      ],
+      "ledger": 6486351
+    },
+    {
+      "label": "trustline",
+      "hash": "e8d8d22eeb4facb58b64d161e35ec426e8dbad752ac38a177d9100bda0e6e65e",
+      "source": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+      "ledger": 6486355,
+      "stage": "SUCCESS"
+    },
+    {
+      "label": "trustline",
+      "hash": "7c6eb721b4bd2b4259a1e50306359242fa0a557eda8f0a89c33e6028ac29616b",
+      "source": "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB",
+      "ledger": 6486356,
+      "stage": "SUCCESS"
+    },
+    {
+      "label": "trustline",
+      "hash": "b3836ced8bba07d6fcba3bd866924e9301c68ccdeacc7f6f3247840fc7b0dba9",
+      "source": "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF",
+      "ledger": 6486357,
+      "stage": "SUCCESS"
+    },
+    {
+      "label": "upload reviewed WASM",
+      "hash": "ba7ac896287af1d6433b4620c7d61b34880972a390e0aca760d05a144cdcfe05",
+      "source": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+      "feeCap": "27726581",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486358,
+      "horizonLedger": 6486358,
+      "returnValue": {
+        "0": 201,
+        "1": 209,
+        "2": 105,
+        "3": 44,
+        "4": 7,
+        "5": 51,
+        "6": 3,
+        "7": 230,
+        "8": 92,
+        "9": 87,
+        "10": 82,
+        "11": 195,
+        "12": 213,
+        "13": 72,
+        "14": 102,
+        "15": 159,
+        "16": 107,
+        "17": 181,
+        "18": 106,
+        "19": 212,
+        "20": 202,
+        "21": 40,
+        "22": 165,
+        "23": 70,
+        "24": 77,
+        "25": 129,
+        "26": 104,
+        "27": 100,
+        "28": 251,
+        "29": 111,
+        "30": 44,
+        "31": 179
+      }
+    },
+    {
+      "label": "deploy AutoSplit",
+      "hash": "0ea9612353d4a8e2d0b5a65766a22ca6f2c065968980a78d74a201201d9c4d29",
+      "source": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+      "feeCap": "50758",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486360,
+      "horizonLedger": 6486360,
+      "returnValue": "CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR"
+    },
+    {
+      "label": "set worker rule",
+      "hash": "e8255dcb44ca59d2363bf03e2c57332a59a0aabe15e946da566c0037ce3c8a5f",
+      "source": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+      "feeCap": "1366053",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486361,
+      "horizonLedger": 6486361,
+      "returnValue": null
+    },
+    {
+      "label": "checked split payment",
+      "hash": "cace1183def6e0d787e1cd670ad48acbbb893cfc871d7840d21ca94a34e1492c",
+      "source": "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY",
+      "feeCap": "21857",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486362,
+      "horizonLedger": 6486362,
+      "returnValue": {
+        "cashout": "500000000",
+        "savings": "1000000000",
+        "spendable": "3500000000"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "friendbot payer",
+      "account": "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY",
+      "hash": "72d748665f66154d2774ea4e650fcacfb8ef54c5cf957a7bc3753e0b28762fb1",
+      "status": 200
+    },
+    {
+      "name": "public official Blend faucet",
+      "status": 200,
+      "originSpoofed": false
+    },
+    {
+      "name": "friendbot worker",
+      "account": "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ",
+      "hash": "d11f31fb348d505a4f03ea2561aec293e03dd92079b200995079f3283f32165a",
+      "status": 200
+    },
+    {
+      "name": "friendbot savings",
+      "account": "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB",
+      "hash": "d6bcfbabf2a44c115a5b7d92d63a4158de214637a16ffe4824d46b9821ffe360",
+      "status": 200
+    },
+    {
+      "name": "friendbot cashout",
+      "account": "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF",
+      "hash": "b6ae0c50157e8531bb6c807aae2bb51cc74754cbb0165dd665172db49e19ad86",
+      "status": 200
+    },
+    {
+      "name": "deployed bytecode equality",
+      "hash": "c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3",
+      "contract": "CC6U4AKMXXBIJFS4NXLED24CKERPOBHRG3WB6RTLZW6ZHQOIFCW33MTR"
+    },
+    {
+      "name": "exact four-account USDC transfer",
+      "amount": "5000000000",
+      "before": {
+        "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY": "10000000000",
+        "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ": "0",
+        "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB": "0",
+        "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF": "0"
+      },
+      "after": {
+        "GBSR2SNZF7V3GVXNUBQU7TBFO2QWNPCPAXE7M3EZMMCHS5LKCYQW7YPY": "5000000000",
+        "GAFNBIBUBOCMARBFJQMVVZJYLF276EOERG4FVSTJ3TV5IX6HM5N4OKIZ": "3500000000",
+        "GAKNGG7Y6Q2DATNDRGOR64YPXIUIPSQEHI2FQFG3BCFC37HNLY3DRMGB": "1000000000",
+        "GDBRBMVB3B7UHGQBOQIN6LHR7ZZTICNO4Y4V5OVTGRHHJSO3X4MZLZUF": "500000000"
+      },
+      "expected": [
+        "-5000000000",
+        "3500000000",
+        "1000000000",
+        "500000000"
+      ],
+      "ledger": 6486362
+    },
+    {
+      "name": "insufficient payment refused; no sign or submit",
+      "error": "HostError: Error(Contract, #10)",
+      "unchanged": true
+    }
+  ],
+  "finishedAt": "2026-12-28T10:57:50.443Z"
+}
