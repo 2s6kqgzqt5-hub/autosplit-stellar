@@ -1,0 +1,15 @@
+2026-12-28T22:13:21.5701447Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T22:13:39.6390211Z HORIZON DESTINATION REPORT VERIFIED (local demonstration notary)
+2026-12-28T22:13:39.6398746Z transaction_hash=dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010
+2026-12-28T22:13:39.6408435Z reported_successful=true operation=invoke_host_function transfer=true
+2026-12-28T22:13:39.6416011Z destination=GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4
+2026-12-28T22:13:39.6425373Z asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56
+2026-12-28T22:13:39.6679729Z HORIZON DESTINATION REPORT VERIFIED (local demonstration notary)
+2026-12-28T22:13:39.6680471Z transaction_hash=dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010
+2026-12-28T22:13:39.6680932Z reported_successful=true operation=invoke_host_function transfer=true
+2026-12-28T22:13:39.6681340Z destination=GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4
+2026-12-28T22:13:39.6681806Z asset=USDC issuer=GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56
+2026-12-28T22:13:39.6683465Z Prover required a unique full-transcript match; verifier proves one revealed transfer only, not uniqueness among hidden transfers.
+2026-12-28T22:13:39.6683979Z tamper_negative_exit=101 reason=hash-opening-mismatch
+2026-12-28T22:13:39.6699456Z d57d633a6398bf8046ba8783426348836af89d21b0922b6423dcb80245d1be26  /tmp/tmp.WMC36sJi2l/valid.presentation.tlsn
+2026-12-28T22:13:39.6700172Z 7a9715513b94998abd1be3e5f42b2f41a1f3301d544d22519f47fd7f6ab20a0d  /tmp/tmp.WMC36sJi2l/tampered.presentation.tlsn
