@@ -1,0 +1,713 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 08d835c..5ec3e9e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1079,6 +1079,13 @@ version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+ 
++[[package]]
++name = "payvault"
++version = "0.1.0"
++dependencies = [
++ "soroban-sdk",
++]
++
+ [[package]]
+ name = "pin-project-lite"
+ version = "0.2.19"
+diff --git a/contracts/payvault/Cargo.toml b/contracts/payvault/Cargo.toml
+new file mode 100644
+index 0000000..d011bd7
+--- /dev/null
++++ b/contracts/payvault/Cargo.toml
+@@ -0,0 +1,13 @@
++[package]
++name = "payvault"
++version = "0.1.0"
++edition = "2021"
++
++[lib]
++crate-type = ["cdylib", "rlib"]
++
++[dependencies]
++soroban-sdk = "23"
++
++[dev-dependencies]
++soroban-sdk = { version = "23", features = ["testutils"] }
+diff --git a/contracts/payvault/README.md b/contracts/payvault/README.md
+new file mode 100644
+index 0000000..bab9ff9
+--- /dev/null
++++ b/contracts/payvault/README.md
+@@ -0,0 +1,44 @@
++# AutoSplit PayVault (ISOLATED CANDIDATE, not deployed)
++
++Design response to automatic savings routing, based on the existing AutoSplit reviewed source at `34fa442e56906037cae3e8e8e3a7efa27632e145`. This adds a separate package and intentionally leaves the previous deployed SplitContract and its verified live proofs intact.
++
++## User job and custody boundary
++
++One worker deploys their own PayVault contract with their immutable owner address, reviewed token and reviewed Blend pool. Worker authorizes a saved rule once (savings wallet or Blend non-collateral, exact basis points, cash-out destination). A payer explicitly calls `pay_checked(payer, amount, expected)` and signs only the payout; if the rule changes, the call rejects before transfers. No keeper, backend private key or worker per-payout signature for the vault-owned Blend route. On Blend mode, the savings leg moves from payer through the worker-owned vault into its Blend supply position atomically; spendable and cash-out transfer directly. The vault does not retain new payout funds. Worker controls the vault but the Blend position belongs to the vault's address, NOT the worker's classic wallet. Worker can use `withdraw(amount)` with exact destination fixed to owner and exact token amount; any mismatch aborts the whole invocation. Funds accidentally transferred directly to the vault remain idle; worker can recover the reviewed token using `sweep_idle`.
++
++This is an explicit payer-invoked payment receiver, not a watcher or passive interception of incoming transfers to a classic wallet or PayVault address. A payroll vendor, ATM service or payer wallet must integrate the invoke-contract routing call, rather than send a normal payment. Cash-out is a Stellar address destination, not conversion to fiat or ATM integration. No scheduling backend or zkTLS is provided by this package.
++
++## Why classic-wallet direct Blend supply needs different authorization
++
++The Blend V2 `submit(from, spender, to, requests)` native implementation requires spender authorization and separately requires `from` authorization where the two differ. `from` owns the position. A payer cannot credit a worker's classic-wallet position with only the payer's signature. Required worker approval for every pay defeats the saved-rule automatic goal. The per-worker vault calls Blend as `from=spender=to=vault` on supply and authorizes just the exact deeper token transfer vault -> pool. On withdrawal `from=spender=vault` and receiver `to=owner`.
++
++Primary sources:
++- https://github.com/blend-capital/blend-contracts-v2/blob/main/pool/src/contract.rs (authorization and `submit` semantics)
++- https://docs.blend.capital/tech-docs/core-contracts/lending-pool/fund-management (non-collateral request type)
++- https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization (direct contract-invoker vs nested authorization)
++- https://developers.stellar.org/docs/learn/fundamentals/transactions/operations-and-transactions (transaction atomicity)
++- https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/events (off-chain event monitoring, not autonomous transaction execution)
++
++## Local-only test suite
++
++`cargo test -p payvault --locked` (once Cargo.lock has the additive local package record).
++
++The tests execute real Soroban host invocations with a minimal native token fixture at the pinned SAC address and a minimal native **fixture** pool at the pinned Blend address matching the verified V2 `submit` authorization and transfer shape; the fixture is not live Blend, not interest accounting, not actual lending liquidity. Explicit payer-only auth trees model the required signed payout; exact nested contract auth is enforced by the host. Withdrawal and owner-only controls, stale rules, pool failure rollback, direct transfer idle, malformed split and rounding fixtures are covered. Review source/tests and output logs; no network calls are made by tests.
++
++## HOLD before production/testnet
++
++Do not advertise this as deployed or overwrite the existing deployed SplitContract ID. A separately approved testnet deploy, pay and withdrawal against the exact official reviewed pool and token (including pool code hash and reserve checks) are required. The actual pool can differ from fixture behavior, resource/fees, or liquidity and could refuse a payout. A successful payment must show both direct destination balances, zero newly idle vault tokens and a credit to the worker-controlled vault's real non-collateral position; a pool refusal must fail all legs. Pool withdrawals require liquidity, rounding behavior must be checked, interest is not guaranteed. Vault position management via existing user wallet UI is not automatic; a new connection/contract review UX is needed. No real-money claim, mainnet, paid compute or new external integrations were used.
++
++### Pinned compatibility reference from the existing release
++
++Current repo base `34fa442e56906037cae3e8e8e3a7efa27632e145`, `web/src/blend-spec.json` SHA-256 `8051bf182fc978a1f3952808ffcf6f1ade4eb8ee5a686da0714c80a3e26ec0b8`. Prior separately verified Blend TestnetV2 pool `CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF`, pool code hash `a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e`, test USDC `CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU` (7 decimals). The exact public deployed ABI identifies Positions (collateral, liabilities and supply maps) and Reserve (asset, config, data and scalar). Historical live receipt at ledger 6486434 identifies USDC reserve index 3. R2 rejects any different network ID, pool address or asset address, and checks reserve identity/index 3 and decimals 7 in actual fixture calls. Independently observed public pool executable hash at ledger 6491922 matched the historical pin (reviewer read only, no deployment). Soroban SDK 23.5.3 has no public executable hash introspection method; the installed pool code hash must be rechecked externally before deployment and future client use. This cannot protect against a compromised pool that changes executable or lies through its getters. R2 checks positive supply share delta, exact reported/independently read positions, no unexpected collateral/liability/other reserve changes, and exact token balances. The position check does not guarantee an economically adequate number of shares; an independently approved live quote/minimum share design remains a future acceptance gate.
++
++A hostile fixture pool that consumes the exact approved tokens but records no supply shares now fails with full rollback, including the compiled WASM test. A hostile fixture pool attempts to consume 101 when the vault's nested token authorization permits exactly 100; this fails with rollback even when 10 preexisting idle tokens exist. An independent test preserves unrelated idle tokens when the correct debit occurs. A malicious payer's explicit own auth cannot alter owner rule or withdraw. Reentrant invocation into an already active contract is refused by the Soroban host per official documentation above, not a claim of separate fuzz/audit coverage. Real pool semantics and exact signed auth/footprint remain deployment acceptance gates.
++
++Compiled review-only WASM SHA-256: `31a8758ecddcd3a8e943e431b1cf6b7360e0f18458ef30e6ff0259a9844bc023`, built with Rust 1.101.0, Soroban SDK 23.5.3, `cargo build -p payvault --locked --release --target wasm32v1-none`. Exact artifact also used in an additional Soroban host test. No live wallet funds or transactions.
++
++Final host suite: **15/15 passed**, including the frozen review-only artifact invoked inside the Soroban VM and a worker withdrawal. The WASM constructor is a non-root host invocation during deployment; the local registration setup records non-root auth, followed by exact external payer/worker auth trees for tested operations. This is not signed testnet deployment proof. Initial test harness used root-only auth recording and refused the constructor (honest test setup failure); using the documented setup mode did not alter the contract binary. Event `publish` is deprecated by SDK 23.5.3 but both host and WASM compiled successfully; migrate to contractevent under a later reviewed revision, not an untested launch change.
++
++## TTL maintenance
++
++Constructor, rule update, payment and withdrawal extend instance/code TTL via the SDK, and successful rule updates/payments extend persistent rule TTL. Owner-only maintain() extends both without a payout; clearing or sweeping extends the instance. No implicit archived-state restoration is promised: if any contract code/instance, rule, SAC, or pool data is archived, the approved client must simulate, restore the required ledger entries and simulate again. The pool/SAC lifecycle belongs to those contracts. Tests verify maintenance auth and rule preservation, not an actual archived-state restoration.
+diff --git a/contracts/payvault/src/lib.rs b/contracts/payvault/src/lib.rs
+new file mode 100644
+index 0000000..b203548
+--- /dev/null
++++ b/contracts/payvault/src/lib.rs
+@@ -0,0 +1,138 @@
++#![no_std]
++//! Isolated candidate: per-worker payout receiver + owner-controlled non-collateral Blend savings.
++//! No deployment or live integration proof. Classic wallet positions are not claimed.
++use soroban_sdk::{auth::{ContractContext, InvokerContractAuthEntry, SubContractInvocation}, contract, contractclient, contracterror, contractimpl, contracttype, symbol_short, token, vec, Address, BytesN, Env, IntoVal, Map, Symbol, TryFromVal, Val, Vec};
++
++#[contracttype]
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum Savings { Wallet(Address), Blend }
++#[contracttype]
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Rule { pub savings: Savings, pub savings_bps: u32, pub cashout: Address, pub cashout_bps: u32 }
++#[contracttype]
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Receipt { pub spendable: i128, pub savings: i128, pub cashout: i128, pub rule: Rule }
++#[contracttype]
++#[derive(Clone)]
++pub struct Request { pub request_type: u32, pub address: Address, pub amount: i128 }
++// Exact public Testnet deployed Blend V2 ABI spec and historical USDC index 3.
++const POOL_ID:&str="CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF";
++const ASSET_ID:&str="CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU";
++const RESERVE_INDEX:u32=3;
++const NETWORK_ID:[u8;32]=[0xce,0xe0,0x30,0x2d,0x59,0x84,0x4d,0x32,0xbd,0xca,0x91,0x5c,0x82,0x03,0xdd,0x44,0xb3,0x3f,0xbb,0x7e,0xdc,0x19,0x05,0x1e,0xa3,0x7a,0xbe,0xdf,0x28,0xec,0xd4,0x72];
++#[contracttype]
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Positions {pub collateral:Map<u32,i128>,pub liabilities:Map<u32,i128>,pub supply:Map<u32,i128>}
++#[contractclient(name="PoolClient")]
++pub trait Pool {
++ fn submit(env: Env, from: Address, spender: Address, to: Address, requests: Vec<Request>) -> Positions;
++ fn get_positions(env:Env,address:Address)->Positions;
++ fn get_reserve(env:Env,asset:Address)->Val;
++}
++fn identity(e:&Env,a:&Address,p:&Address)->Result<(),Error>{
++ if e.ledger().network_id()!=BytesN::from_array(e,&NETWORK_ID) || a!=&Address::from_str(e,ASSET_ID) || p!=&Address::from_str(e,POOL_ID) {return Err(Error::BadPoolIdentity)}; Ok(())
++}
++fn reserve_index(e:&Env,c:&PoolClient,a:&Address)->Result<u32,Error>{
++ let raw=c.get_reserve(a);
++ let reserve=Map::<Symbol,Val>::try_from_val(e,&raw).map_err(|_|Error::BadPoolIdentity)?;
++ let av=reserve.get(symbol_short!("asset")).ok_or(Error::BadPoolIdentity)?;
++ let ra=Address::try_from_val(e,&av).map_err(|_|Error::BadPoolIdentity)?;
++ let cv=reserve.get(symbol_short!("config")).ok_or(Error::BadPoolIdentity)?;
++ let cfg=Map::<Symbol,Val>::try_from_val(e,&cv).map_err(|_|Error::BadPoolIdentity)?;
++ let iv=cfg.get(symbol_short!("index")).ok_or(Error::BadPoolIdentity)?;
++ let i=u32::try_from_val(e,&iv).map_err(|_|Error::BadPoolIdentity)?;
++ let dv=cfg.get(symbol_short!("decimals")).ok_or(Error::BadPoolIdentity)?;
++ let d=u32::try_from_val(e,&dv).map_err(|_|Error::BadPoolIdentity)?;
++ if &ra!=a || i!=RESERVE_INDEX || d!=7 {return Err(Error::BadPoolIdentity)}; Ok(i)
++}
++fn check_position(before:&Positions,after:&Positions,i:u32,deposit:bool)->Result<(),Error>{
++ let b=before.supply.get(i).unwrap_or(0);let a=after.supply.get(i).unwrap_or(0);
++ let mut bs=before.supply.clone();bs.remove(i);let mut as_=after.supply.clone();as_.remove(i);
++ if before.collateral!=after.collateral || before.liabilities!=after.liabilities || bs!=as_ || b<0 || a<0 ||
++ (deposit && a<=b) || (!deposit && a>=b) {return Err(Error::UnexpectedPosition)}; Ok(())
++}
++fn extend_instance(e:&Env){let max=e.storage().max_ttl();e.storage().instance().extend_ttl(max/2,max);}
++fn extend_rule(e:&Env){let max=e.storage().max_ttl();if e.storage().persistent().has(&Key::Rule){e.storage().persistent().extend_ttl(&Key::Rule,max/2,max);}}
++
++#[contracttype]
++enum Key { Owner, Asset, Pool, Rule }
++#[contracterror]
++#[derive(Copy, Clone, Debug, Eq, PartialEq)]
++#[repr(u32)]
++pub enum Error { InvalidDestination=1, InvalidSplit=2, InvalidAmount=3, StaleRule=4, Unconfigured=5, UnexpectedTransfer=6, SelfPay=7, BadPoolIdentity=8, UnexpectedPosition=9 }
++#[contract]
++pub struct PayVault;
++fn owner(e:&Env)->Address {e.storage().instance().get(&Key::Owner).unwrap()}
++fn asset(e:&Env)->Address {e.storage().instance().get(&Key::Asset).unwrap()}
++fn pool(e:&Env)->Address {e.storage().instance().get(&Key::Pool).unwrap()}
++fn active(e:&Env)->Option<Rule> { e.storage().persistent().get(&Key::Rule) }
++fn valid(e:&Env,r:&Rule)->Result<(),Error>{
++ let own=e.current_contract_address();
++ let pool=pool(e);let asset=asset(e);
++ if r.cashout==own || r.cashout==pool || r.cashout==asset || matches!(&r.savings,Savings::Wallet(a) if a==&own || a==&pool || a==&asset) {return Err(Error::InvalidDestination);}
++ if r.savings_bps>10_000 || r.cashout_bps>10_000 || r.savings_bps+r.cashout_bps>10_000 {return Err(Error::InvalidSplit);}
++ Ok(())
++}
++fn quote(amount:i128,r:&Rule)->Result<Receipt,Error>{
++ if amount<=0 {return Err(Error::InvalidAmount)};
++ let part=|b:u32| (amount/10_000)*i128::from(b)+(amount%10_000)*i128::from(b)/10_000;
++ let s=part(r.savings_bps);let c=part(r.cashout_bps);
++ Ok(Receipt{spendable:amount-s-c,savings:s,cashout:c,rule:r.clone()})
++}
++fn submit_supply(e:&Env,amount:i128)->Result<(),Error>{
++ let own=e.current_contract_address();let asset=asset(e);let pool=pool(e);
++ identity(e,&asset,&pool)?;let c=PoolClient::new(e,&pool);let i=reserve_index(e,&c,&asset)?;let before=c.get_positions(&own);
++ // Direct pool invocation is authorized by its invoker contract. Only the exact nested token
++ // transfer to the chosen pool is allowed, with no standing allowance or generic delegation.
++ e.authorize_as_current_contract(vec![e, InvokerContractAuthEntry::Contract(SubContractInvocation{
++  context:ContractContext{contract:asset.clone(),fn_name:symbol_short!("transfer"),args:(own.clone(),pool.clone(),amount).into_val(e)},sub_invocations:vec![e]
++ })]);
++ let reported=c.submit(&own,&own,&own,&vec![e,Request{request_type:0,address:asset.clone(),amount}]);
++ let after=c.get_positions(&own);if reported!=after || reserve_index(e,&c,&asset)?!=i {return Err(Error::UnexpectedPosition)};check_position(&before,&after,i,true)
++}
++#[contractimpl]
++impl PayVault {
++ pub fn __constructor(e:Env, owner:Address, asset:Address, pool:Address) -> Result<(),Error>{
++  owner.require_auth(); identity(&e,&asset,&pool)?;let own=e.current_contract_address();
++  if owner==own || asset==own || pool==own || owner==pool || owner==asset || asset==pool {return Err(Error::InvalidDestination)};
++  e.storage().instance().set(&Key::Owner,&owner);e.storage().instance().set(&Key::Asset,&asset);e.storage().instance().set(&Key::Pool,&pool);extend_instance(&e);Ok(())
++ }
++ pub fn get_owner(e:Env)->Address {owner(&e)}
++ pub fn get_asset(e:Env)->Address {asset(&e)}
++ pub fn get_pool(e:Env)->Address {pool(&e)}
++ pub fn get_rule(e:Env)->Option<Rule>{active(&e)}
++ pub fn set_rule(e:Env,r:Rule)->Result<(),Error>{
++  owner(&e).require_auth(); valid(&e,&r)?;
++  e.storage().persistent().set(&Key::Rule,&r);extend_instance(&e);extend_rule(&e);Ok(())
++ }
++ pub fn clear_rule(e:Env){owner(&e).require_auth();e.storage().persistent().remove(&Key::Rule);extend_instance(&e);}
++ pub fn maintain(e:Env){owner(&e).require_auth();extend_instance(&e);extend_rule(&e);}
++ pub fn preview(e:Env,amount:i128)->Result<Receipt,Error>{let r=active(&e).ok_or(Error::Unconfigured)?;quote(amount,&r)}
++ pub fn pay_checked(e:Env,payer:Address,amount:i128,expected:Rule)->Result<Receipt,Error>{
++  let own=e.current_contract_address(); let worker=owner(&e);let a=asset(&e);
++  let r=active(&e).ok_or(Error::Unconfigured)?;if r!=expected{return Err(Error::StaleRule)};valid(&e,&r)?;
++  let out=quote(amount,&r)?;
++  if payer==own || payer==worker || (out.cashout>0 && payer==r.cashout) || (out.savings>0 && matches!(&r.savings,Savings::Wallet(a) if a==&payer)) {return Err(Error::SelfPay)};
++  payer.require_auth();extend_instance(&e);extend_rule(&e);let t=token::Client::new(&e,&a);let before=t.balance(&own);
++  if out.spendable>0 {t.transfer(&payer,&worker,&out.spendable);}
++  if out.cashout>0 {t.transfer(&payer,&r.cashout,&out.cashout);}
++  if out.savings>0 {match &r.savings {
++   Savings::Wallet(dst)=>t.transfer(&payer,dst,&out.savings),
++   Savings::Blend=>{t.transfer(&payer,&own,&out.savings);submit_supply(&e,out.savings)?;}
++  }}
++  // Do not retain any newly routed payout as idle balance, or consume unrelated existing funds.
++  if t.balance(&own)!=before{return Err(Error::UnexpectedTransfer)};
++  e.events().publish((symbol_short!("paid"),payer,worker),out.clone());Ok(out)
++ }
++ pub fn withdraw(e:Env,amount:i128)->Result<(),Error>{
++  let worker=owner(&e);worker.require_auth();if amount<=0{return Err(Error::InvalidAmount)};
++  let own=e.current_contract_address();let a=asset(&e);let t=token::Client::new(&e,&a);let before=t.balance(&worker);
++  let p=pool(&e);identity(&e,&a,&p)?;let c=PoolClient::new(&e,&p);let i=reserve_index(&e,&c,&a)?;let pre=c.get_positions(&own);
++  let reported=c.submit(&own,&own,&worker,&vec![&e,Request{request_type:1,address:a.clone(),amount}]);let post=c.get_positions(&own);
++  if reported!=post || reserve_index(&e,&c,&a)?!=i {return Err(Error::UnexpectedPosition)};check_position(&pre,&post,i,false)?;extend_instance(&e);
++  if t.balance(&worker).checked_sub(before)!=Some(amount){return Err(Error::UnexpectedTransfer)};Ok(())
++ }
++ // Arbitrary direct transfer into a vault is not an automatic payment. Owner can recover idle funds.
++ pub fn sweep_idle(e:Env,amount:i128)->Result<(),Error>{let worker=owner(&e);worker.require_auth();if amount<=0{return Err(Error::InvalidAmount)};token::Client::new(&e,&asset(&e)).transfer(&e.current_contract_address(),&worker,&amount);extend_instance(&e);Ok(())}
++}
++#[cfg(test)] mod test;
+diff --git a/contracts/payvault/src/test.rs b/contracts/payvault/src/test.rs
+new file mode 100644
+index 0000000..cb96f1c
+--- /dev/null
++++ b/contracts/payvault/src/test.rs
+@@ -0,0 +1,147 @@
++extern crate std;
++use super::*;
++use soroban_sdk::{testutils::{Address as _, Ledger as _, MockAuth, MockAuthInvoke}, token};
++
++#[contract]
++struct FixtureToken;
++#[contractimpl]
++impl FixtureToken {
++ pub fn balance(e:Env,id:Address)->i128 {e.storage().persistent().get(&id).unwrap_or(0)}
++ pub fn mint(e:Env,id:Address,amount:i128){let b=Self::balance(e.clone(),id.clone());e.storage().persistent().set(&id,&(b+amount));}
++ pub fn transfer(e:Env,from:Address,to:Address,amount:i128){from.require_auth(); assert!(amount>=0);let b=Self::balance(e.clone(),from.clone());assert!(b>=amount);if from!=to{let t=Self::balance(e.clone(),to.clone());e.storage().persistent().set(&from,&(b-amount));e.storage().persistent().set(&to,&(t+amount));}}
++}
++#[contract]
++struct FixturePool;
++#[contracttype]
++enum PoolKey { RejectSupply, Overdraw, Asset, Position(Address), NoCredit }
++#[contractimpl]
++impl FixturePool {
++ pub fn __constructor(e:Env,asset:Address,reject:bool,overdraw:bool,no_credit:bool) {e.storage().instance().set(&PoolKey::NoCredit,&no_credit);e.storage().instance().set(&PoolKey::Asset,&asset);e.storage().instance().set(&PoolKey::RejectSupply,&reject);e.storage().instance().set(&PoolKey::Overdraw,&overdraw);}
++ pub fn position(e:Env,who:Address)->i128 {e.storage().persistent().get(&PoolKey::Position(who)).unwrap_or(0)}
++ pub fn get_positions(e:Env,address:Address)->Positions {let mut supply=Map::new(&e);let p=Self::position(e.clone(),address);if p>0{supply.set(RESERVE_INDEX,p);} Positions{collateral:Map::new(&e),liabilities:Map::new(&e),supply}}
++ pub fn get_reserve(e:Env,asset:Address)->Val{let mut cfg=Map::<Symbol,Val>::new(&e);cfg.set(symbol_short!("index"),RESERVE_INDEX.into_val(&e));cfg.set(symbol_short!("decimals"),7u32.into_val(&e));let mut r=Map::<Symbol,Val>::new(&e);r.set(symbol_short!("asset"),asset.into_val(&e));r.set(symbol_short!("config"),cfg.into_val(&e));r.into_val(&e)}
++ pub fn submit(e:Env,from:Address,spender:Address,to:Address,requests:Vec<Request>)->Positions{
++  // Matches the production V2 auth boundary and pocket of fund flows; not full Blend interest math.
++  spender.require_auth();if from!=spender {from.require_auth();}
++  let a:Address=e.storage().instance().get(&PoolKey::Asset).unwrap();let t=token::Client::new(&e,&a);
++  let own=e.current_contract_address();let key=PoolKey::Position(from.clone());let mut position:i128=e.storage().persistent().get(&key).unwrap_or(0);
++  for req in requests.iter(){assert_eq!(req.address,a);assert!(req.amount>0);
++   match req.request_type {
++    0=>{assert!(!e.storage().instance().get::<_,bool>(&PoolKey::RejectSupply).unwrap());let transfer_amount=req.amount+if e.storage().instance().get::<_,bool>(&PoolKey::Overdraw).unwrap(){1}else{0};t.transfer(&spender,&own,&transfer_amount);if !e.storage().instance().get::<_,bool>(&PoolKey::NoCredit).unwrap(){position+=req.amount;}},
++    1=>{assert!(position>=req.amount);t.transfer(&own,&to,&req.amount);position-=req.amount;},
++    _=>panic!("unexpected request type")
++   }
++  }
++  e.storage().persistent().set(&key,&position);Self::get_positions(e,from)
++ }
++}
++struct Fixture{e:Env, vault:Address,pool:Address,asset:Address,owner:Address,payer:Address,cash:Address,save:Address}
++impl Fixture {
++ fn new(reject:bool)->Self{Self::new_mode(reject,false,None)}
++ fn new_mode(reject:bool,overdraw:bool,wasm:Option<&[u8]>)->Self{Self::new_full(reject,overdraw,false,wasm)}
++ fn new_full(reject:bool,overdraw:bool,no_credit:bool,wasm:Option<&[u8]>)->Self{
++  let e=Env::default();e.ledger().set_network_id(NETWORK_ID);
++  // WASM creation invokes the constructor beneath the host deployment call. Only setup uses
++  // non-root recording; actual payment and withdrawal tests replace it with exact auth trees.
++  e.mock_all_auths_allowing_non_root_auth();let asset=Address::from_str(&e,ASSET_ID);e.register_at(&asset,FixtureToken,());
++  let owner=Address::generate(&e);let payer=Address::generate(&e);let cash=Address::generate(&e);let save=Address::generate(&e);
++  let pool=Address::from_str(&e,POOL_ID);e.register_at(&pool,FixturePool,(asset.clone(),reject,overdraw,no_credit));let args=(owner.clone(),asset.clone(),pool.clone());let vault=match wasm{Some(w)=>e.register(w,args),None=>e.register(PayVault,args)};
++  FixtureTokenClient::new(&e,&asset).mint(&payer,&1000);
++  Self{e,vault,pool,asset,owner,payer,cash,save}
++ }
++ fn c(&self)->PayVaultClient<'_>{PayVaultClient::new(&self.e,&self.vault)}
++ fn b(&self)->(i128,i128,i128,i128,i128,i128){let t=token::Client::new(&self.e,&self.asset);(t.balance(&self.payer),t.balance(&self.owner),t.balance(&self.cash),t.balance(&self.save),t.balance(&self.vault),t.balance(&self.pool))}
++ fn rule(&self,blend:bool)->Rule{Rule{savings:if blend{Savings::Blend}else{Savings::Wallet(self.save.clone())},savings_bps:2000,cashout:self.cash.clone(),cashout_bps:1000}}
++ fn position(&self,who:&Address)->i128{FixturePoolClient::new(&self.e,&self.pool).position(who)}
++ fn exact_payer_auth(&self,r:&Rule,blend:bool){
++  let target=if blend {&self.vault}else{&self.save};
++  self.e.mock_auths(&[MockAuth{address:&self.payer,invoke:&MockAuthInvoke{
++   contract:&self.vault,fn_name:"pay_checked",args:(&self.payer,500_i128,r).into_val(&self.e),
++   sub_invokes:&[
++    MockAuthInvoke{contract:&self.asset,fn_name:"transfer",args:(&self.payer,&self.owner,350_i128).into_val(&self.e),sub_invokes:&[]},
++    MockAuthInvoke{contract:&self.asset,fn_name:"transfer",args:(&self.payer,&self.cash,50_i128).into_val(&self.e),sub_invokes:&[]},
++    MockAuthInvoke{contract:&self.asset,fn_name:"transfer",args:(&self.payer,target,100_i128).into_val(&self.e),sub_invokes:&[]},
++   ]
++  }}]);
++ }
++}
++#[test]
++fn payer_only_routes_to_worker_vault_position() {
++ let f=Fixture::new(false);let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);
++ let out=f.c().pay_checked(&f.payer,&500,&r);assert_eq!((out.spendable,out.savings,out.cashout),(350,100,50));
++ assert_eq!(f.e.auths().len(),1);assert_eq!(f.e.auths()[0].0,f.payer); // owner not signing this payout
++ assert_eq!(f.b(),(500,350,50,0,0,100));assert_eq!(f.position(&f.vault),100);assert_eq!(f.position(&f.owner),0);
++}
++#[test]
++fn personal_savings_payer_only_no_pool_position(){let f=Fixture::new(false);let r=f.rule(false);f.c().set_rule(&r);f.exact_payer_auth(&r,false);f.c().pay_checked(&f.payer,&500,&r);assert_eq!(f.b(),(500,350,50,100,0,0));}
++#[test]
++fn owner_withdraws_without_payer_and_unauth_denied(){
++ let f=Fixture::new(false);let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);f.c().pay_checked(&f.payer,&500,&r);
++ f.e.mock_auths(&[]);assert!(f.c().try_withdraw(&25).is_err());assert_eq!(f.position(&f.vault),100);
++ f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"withdraw",args:(25_i128,).into_val(&f.e),sub_invokes:&[]}}]);
++ f.c().withdraw(&25);assert_eq!(f.b(),(500,375,50,0,0,75));assert_eq!(f.position(&f.vault),75);
++}
++#[test]
++fn rejected_pool_rolls_back_all_legs(){let f=Fixture::new(true);let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);assert!(f.c().try_pay_checked(&f.payer,&500,&r).is_err());assert_eq!(f.b(),(1000,0,0,0,0,0));assert_eq!(f.position(&f.vault),0);}
++#[test]
++fn stale_rule_rejected_and_owner_rule_cannot_be_changed_without_auth(){let f=Fixture::new(false);let r=f.rule(false);let r2=f.rule(true);f.c().set_rule(&r);f.c().set_rule(&r2);f.exact_payer_auth(&r,false);assert!(f.c().try_pay_checked(&f.payer,&500,&r).is_err());assert_eq!(f.b(),(1000,0,0,0,0,0));f.e.mock_auths(&[]);assert!(f.c().try_set_rule(&r).is_err());assert!(f.c().try_clear_rule().is_err());assert_eq!(f.c().get_rule(),Some(r2));}
++#[test]
++fn direct_transfer_is_idle_not_automatic_and_worker_can_recover(){let f=Fixture::new(false);let r=f.rule(true);f.c().set_rule(&r);token::Client::new(&f.e,&f.asset).transfer(&f.payer,&f.vault,&10);assert_eq!(f.position(&f.vault),0);assert_eq!(f.b(),(990,0,0,0,10,0));f.e.mock_auths(&[]);assert!(f.c().try_sweep_idle(&10).is_err());f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"sweep_idle",args:(10_i128,).into_val(&f.e),sub_invokes:&[]}}]);f.c().sweep_idle(&10);assert_eq!(f.b(),(990,10,0,0,0,0));}
++#[test]
++fn bad_rule_no_default_and_dust(){let f=Fixture::new(false);assert!(f.c().try_preview(&10).is_err());let mut r=f.rule(false);r.cashout_bps=9000;assert!(f.c().try_set_rule(&r).is_err());let mut r=f.rule(false);r.cashout=f.vault.clone();assert!(f.c().try_set_rule(&r).is_err());f.c().set_rule(&f.rule(false));let out=f.c().preview(&7);assert_eq!((out.spendable,out.savings,out.cashout),(6,1,0));}
++
++#[test]
++fn malicious_payer_cannot_withdraw_or_mutate_even_with_their_own_auth(){
++ let f=Fixture::new(false);let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);f.c().pay_checked(&f.payer,&500,&r);
++ f.e.mock_auths(&[MockAuth{address:&f.payer,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"withdraw",args:(25_i128,).into_val(&f.e),sub_invokes:&[]}}]);
++ assert!(f.c().try_withdraw(&25).is_err());
++ let replacement=f.rule(false);
++ f.e.mock_auths(&[MockAuth{address:&f.payer,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"set_rule",args:(&replacement,).into_val(&f.e),sub_invokes:&[]}}]);
++ assert!(f.c().try_set_rule(&replacement).is_err());assert_eq!(f.c().get_rule(),Some(r));assert_eq!(f.position(&f.vault),100);assert_eq!(f.b(),(500,350,50,0,0,100));
++}
++#[test]
++fn deeper_authorization_rejects_pool_overdraw_even_with_idle_tokens(){let f=Fixture::new_mode(false,true,None);let r=f.rule(true);f.c().set_rule(&r);token::Client::new(&f.e,&f.asset).transfer(&f.payer,&f.vault,&10);f.exact_payer_auth(&r,true);assert!(f.c().try_pay_checked(&f.payer,&500,&r).is_err());assert_eq!(f.b(),(990,0,0,0,10,0));assert_eq!(f.position(&f.vault),0);}
++#[test]
++fn preserves_preexisting_idle_through_correct_supply(){let f=Fixture::new(false);let r=f.rule(true);f.c().set_rule(&r);token::Client::new(&f.e,&f.asset).transfer(&f.payer,&f.vault,&10);f.exact_payer_auth(&r,true);f.c().pay_checked(&f.payer,&500,&r);assert_eq!(f.b(),(490,350,50,0,10,100));assert_eq!(f.position(&f.vault),100);}
++#[test]
++fn compiled_wasm_exact_payer_only_and_worker_withdraw(){
++ let wasm=include_bytes!("../tests/fixtures/payvault.wasm");
++ let f=Fixture::new_mode(false,false,Some(wasm));let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);
++ f.c().pay_checked(&f.payer,&500,&r);assert_eq!(f.b(),(500,350,50,0,0,100));assert_eq!(f.position(&f.vault),100);
++ f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"withdraw",args:(25_i128,).into_val(&f.e),sub_invokes:&[]}}]);
++ f.c().withdraw(&25);assert_eq!(f.b(),(500,375,50,0,0,75));assert_eq!(f.position(&f.vault),75);
++}
++
++#[test]
++fn exact_transfer_without_credit_rolls_back_compiled_wasm(){
++ let f=Fixture::new_full(false,false,true,Some(include_bytes!("../tests/fixtures/payvault.wasm")));let r=f.rule(true);f.c().set_rule(&r);f.exact_payer_auth(&r,true);
++ assert_eq!(f.c().try_pay_checked(&f.payer,&500,&r),Err(Ok(Error::UnexpectedPosition)));
++ assert_eq!(f.b(),(1000,0,0,0,0,0));assert_eq!(f.position(&f.vault),0);
++}
++#[test]
++fn rejects_wrong_pool_asset_and_network(){
++ let f=Fixture::new(false);
++ let bad=Address::generate(&f.e);
++ assert_eq!(identity(&f.e,&f.asset,&bad),Err(Error::BadPoolIdentity));
++ assert_eq!(identity(&f.e,&bad,&f.pool),Err(Error::BadPoolIdentity));
++ f.e.ledger().set_network_id([0;32]);
++ assert_eq!(identity(&f.e,&f.asset,&f.pool),Err(Error::BadPoolIdentity));
++
++}
++#[test]
++fn maintain_is_owner_only_and_preserves_rule(){
++ let f=Fixture::new(false);let r=f.rule(false);f.c().set_rule(&r);f.e.mock_auths(&[]);assert!(f.c().try_maintain().is_err());
++ f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"maintain",args:().into_val(&f.e),sub_invokes:&[]}}]);f.c().maintain();assert_eq!(f.c().get_rule(),Some(r));
++}
++
++#[test]
++fn compiled_constructor_rejects_wrong_pool_and_asset_and_network(){
++ let wasm=include_bytes!("../tests/fixtures/payvault.wasm");
++ for mode in 0..3{
++  let e=Env::default();e.ledger().set_network_id(if mode==2{[0;32]}else{NETWORK_ID});e.mock_all_auths_allowing_non_root_auth();
++  let owner=Address::generate(&e);
++  let a=if mode==1{Address::generate(&e)}else{Address::from_str(&e,ASSET_ID)};
++  let p=if mode==0{Address::generate(&e)}else{Address::from_str(&e,POOL_ID)};
++  assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(||e.register(wasm.as_slice(),(owner,a,p)))).is_err());
++ }
++}
+diff --git a/contracts/payvault/tests/fixtures/payvault.wasm b/contracts/payvault/tests/fixtures/payvault.wasm
+new file mode 100755
+index 0000000000000000000000000000000000000000..68c08b17d8516dcb49ded33ce43287ef2a8550c7
+GIT binary patch
+literal 52799
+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
+I=ur9p0kGbasQ>@~
+
+literal 0
+HcmV?d00001
+

@@ -1,0 +1,5 @@
+{
+ "pin":{"vault":"fixture-vault","wasm":"7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2","owner":"fixture-owner","deposit":"fixture-deposit","keeper":"fixture-keeper","baseline":"10","minDraw":"2","maxDraw":"50","totalCap":"100","expires":120,"rule":{"savings":{"tag":"Blend"},"cashout":"fixture-cash","savings_bps":2000,"cashout_bps":1000}},
+ "snapshot":{"network":"Test SDF Network ; September 2015","asset":"CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU","pool":"CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF","vault":"fixture-vault","wasm":"7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2","owner":"fixture-owner","deposit":"fixture-deposit","keeper":"fixture-keeper","baseline":"10","minDraw":"2","maxDraw":"50","totalCap":"100","expires":120,"rule":{"savings":{"tag":"Blend"},"cashout":"fixture-cash","savings_bps":2000,"cashout_bps":1000},"ledgers":[100,100],"readAt":101000,"closeAt":100000,"enabled":true,"balance":"30","remaining":"100","allowance":"100","nonce":"0"},
+ "previous":null
+}

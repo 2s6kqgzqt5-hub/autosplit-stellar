@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {prepare,ASSET,POOL,NETWORK,WASM} from './keeper-core.mjs';
+const pin={vault:'fixture-vault',wasm:WASM,owner:'fixture-owner',deposit:'fixture-deposit',keeper:'fixture-keeper',baseline:'10',minDraw:'2',maxDraw:'50',totalCap:'100',expires:120,rule:{savings:{tag:'Blend'},cashout:'fixture-cash',savings_bps:2000,cashout_bps:1000}};
+const s={...pin,network:NETWORK,asset:ASSET,pool:POOL,ledgers:[100,100],readAt:101000,closeAt:100000,enabled:true,balance:'30',remaining:'100',allowance:'100',nonce:'0'};
+const p=(delta={},previous=null)=>prepare(pin,{...s,...delta},previous);
+test('first credit 20 exact raw and split',()=>assert.deepEqual(p().args,['0','30','20']));
+test('second new credit after first settled',()=>assert.deepEqual(p({nonce:'1',balance:'35',remaining:'80',allowance:'80'},{status:'SETTLED',nonce:'0'}).args,['1','35','25']));
+test('cap and max',()=>{assert.equal(p({balance:'1000'}).args[2],'50');assert.equal(p({balance:'1000',remaining:'6',allowance:'6'}).args[2],'6')});
+for(const [name,delta,prev] of [['repeat',{}, {nonce:'0',status:'SETTLED'}],['unknown',{}, {status:'UNKNOWN',hash:'abc'}],['pending',{}, {status:'PENDING'}],['expired',{ledgers:[121,121]}],['wrong source',{keeper:'other'}],['wrong pool',{pool:'bad'}],['wrong network',{network:'bad'}],['wrong hash',{wasm:'wrong'}],['wrong rule',{rule:{...pin.rule,cashout:'bad'}}],['rewrite',{maxDraw:'51'}],['revoke',{allowance:'0'}],['disabled',{enabled:false}],['baseline breach',{balance:'9'}],['underfunding',{balance:'11'}],['stale',{readAt:161000}],['mixed ledger',{ledgers:[100,101]}],['invalid cap',{remaining:'101',allowance:'101'}]])test(name,()=>assert.equal(p(delta,prev).status,'DECLINE'));

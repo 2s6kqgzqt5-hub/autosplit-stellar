@@ -1,0 +1,220 @@
+{
+  "checked": "2026-12-28T21:53:05.649413+00:00",
+  "scope": "independent public testnet Horizon receipt report, not AirTM provider",
+  "records": [
+    {
+      "name": "baseline",
+      "hash": "2eb0974052fc99dfd89482bd26007669650600c224d22c7246d1b506ca4a9506",
+      "ledger": 6494205,
+      "success": true,
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "signature_count": 1,
+      "type": "payment",
+      "fee_stroops": "100",
+      "asset_balance_changes": null,
+      "classic_payment": {
+        "from": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+        "to": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "amount": "0.5000000",
+        "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+      }
+    },
+    {
+      "name": "approve",
+      "hash": "65b7acb8bbca28fc6d2053053ae118be46bb4199190252c0a35529fb4ecb5c62",
+      "ledger": 6494206,
+      "success": true,
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "6037",
+      "asset_balance_changes": null,
+      "classic_payment": null
+    },
+    {
+      "name": "configure",
+      "hash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+      "ledger": 6494207,
+      "success": true,
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "106377",
+      "asset_balance_changes": null,
+      "classic_payment": null
+    },
+    {
+      "name": "payment1",
+      "hash": "93acab510ed4ac720cbebb007093f58f4bad04cb5bf01db4ee8d774f3b98768c",
+      "ledger": 6494210,
+      "success": true,
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "signature_count": 1,
+      "type": "payment",
+      "fee_stroops": "100",
+      "asset_balance_changes": null,
+      "classic_payment": {
+        "from": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+        "to": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "amount": "5.0000000",
+        "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+      }
+    },
+    {
+      "name": "sweep1",
+      "hash": "dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010",
+      "ledger": 6494211,
+      "success": true,
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "868160",
+      "asset_balance_changes": [
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "to": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "amount": "5.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "amount": "3.5000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+          "amount": "0.5000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+          "amount": "1.0000000"
+        }
+      ],
+      "classic_payment": null
+    },
+    {
+      "name": "payment2",
+      "hash": "dc682ede1f8fda047a1ff52077a2d9f91d559c48d0e63424b15443df863ea566",
+      "ledger": 6494212,
+      "success": true,
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "signature_count": 1,
+      "type": "payment",
+      "fee_stroops": "100",
+      "asset_balance_changes": null,
+      "classic_payment": {
+        "from": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+        "to": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "amount": "5.0000000",
+        "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+      }
+    },
+    {
+      "name": "sweep2",
+      "hash": "f3ea1ecc61abd8afaf4a9bbbca7b126308f6ac64e596e905f3648edc7d3c0f70",
+      "ledger": 6494213,
+      "success": true,
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "27869",
+      "asset_balance_changes": [
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "to": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "amount": "5.0000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "amount": "3.5000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+          "amount": "0.5000000"
+        },
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "to": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+          "amount": "1.0000000"
+        }
+      ],
+      "classic_payment": null
+    },
+    {
+      "name": "revoke",
+      "hash": "562bf394b7810fa5e7b8892ba8556bb52583a6593fc38ee614b36cd48e7543fb",
+      "ledger": 6494214,
+      "success": true,
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "3764",
+      "asset_balance_changes": null,
+      "classic_payment": null
+    },
+    {
+      "name": "withdraw",
+      "hash": "691dfe3db481a6337ffa05e707e15bcf602351e4a43c04fc54aa0c77b3e08e67",
+      "ledger": 6494216,
+      "success": true,
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "signature_count": 1,
+      "type": "invoke_host_function",
+      "fee_stroops": "12784",
+      "asset_balance_changes": [
+        {
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "transfer",
+          "from": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+          "to": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "amount": "2.0000000"
+        }
+      ],
+      "classic_payment": null
+    }
+  ],
+  "roles": {
+    "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+    "inbound": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+    "payer": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+    "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+    "keeper": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6"
+  }
+}

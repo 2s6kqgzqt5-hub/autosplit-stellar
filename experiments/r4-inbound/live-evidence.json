@@ -1,0 +1,1670 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+  "actors": {
+    "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+    "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+    "payer": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+    "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+    "keeper": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6"
+  },
+  "scope": {
+    "totalTestFeeCap": "120000000",
+    "uploadCap": "70000000",
+    "otherCap": "10000000",
+    "baseline": "5000000",
+    "paymentEach": "50000000",
+    "cap": "100000000",
+    "min": "10000000",
+    "max": "50000000",
+    "expiryWindow": 1200
+  },
+  "funding": {
+    "network": "Test SDF Network ; September 2015",
+    "pins": {
+      "ledger": 6494167,
+      "meta": {
+        "decimal": 7,
+        "name": "USDC:GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+        "symbol": "USDC"
+      }
+    },
+    "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+    "actors": {
+      "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "payer": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+      "keeper": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6"
+    },
+    "scope": {
+      "totalTestFeeCap": "120000000",
+      "uploadCap": "70000000",
+      "otherCap": "10000000",
+      "baseline": "5000000",
+      "paymentEach": "50000000",
+      "cap": "100000000",
+      "min": "10000000",
+      "max": "50000000",
+      "expiryWindow": 1200
+    },
+    "friendbot": {
+      "owner": {
+        "status": "VERIFIED_ACCOUNT",
+        "http": 200,
+        "address": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+        "hash": "b327ce4205e51cb3f58194a524a29ff75c8df1f60aae44f8453f41651c8d4d6c",
+        "accountSequence": "27892243469697024"
+      },
+      "deposit": {
+        "status": "VERIFIED_ACCOUNT",
+        "http": 200,
+        "address": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "hash": "a9bcd65f5fc9a15008738bd5519f3f20f3dfa6b94b30740cdd193bbca5cc1c7b",
+        "accountSequence": "27892243469697024"
+      },
+      "payer": {
+        "status": "VERIFIED_ACCOUNT",
+        "http": 200,
+        "address": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+        "hash": "a634cc9e4f1e1a79c17903eae23bedcc418808313d26f49837375081808f5c6b",
+        "accountSequence": "27892247764664320"
+      },
+      "cashout": {
+        "status": "VERIFIED_ACCOUNT",
+        "http": 200,
+        "address": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+        "hash": "23a4ee794bf47e24650890fec8d9b341999067c3b8f3308baa1a6c370844ab8d",
+        "accountSequence": "27892243469697024"
+      },
+      "keeper": {
+        "status": "VERIFIED_ACCOUNT",
+        "http": 200,
+        "address": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+        "hash": "9c883d924ea71cb0b728a660af4a372ed3dabb2630ab03ac871c0581f450e744",
+        "accountSequence": "27892243469697024"
+      }
+    },
+    "faucet": {
+      "status": "SUCCESS",
+      "http": 200,
+      "hash": "33c4fa6e9872364c02266317c0041008b2888944f95d77bccf17bf922caa5c71",
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "sequence": "3289944953905",
+      "fee": "80000",
+      "issuerSignatureVerified": true,
+      "grant": [
+        [
+          "USDC",
+          "1000.0000000"
+        ],
+        [
+          "BLND",
+          "5000.0000000"
+        ],
+        [
+          "wETH",
+          "0.5000000"
+        ],
+        [
+          "wBTC",
+          "0.0500000"
+        ]
+      ],
+      "preSubmitIssuerSequence": "3289944953904",
+      "ledger": 6494172,
+      "actualFee": "800",
+      "payerTestUSDC": "1000.0000000"
+    }
+  },
+  "stages": [
+    {
+      "stage": "trust_owner",
+      "hash": "ad85ca94ed0a8864d73a5308b9bfbfb5b7fbc16f361f5829a9b4c27bf176b0fd",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "ad85ca94ed0a8864d73a5308b9bfbfb5b7fbc16f361f5829a9b4c27bf176b0fd",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494194,
+      "actualFee": "100",
+      "proof": {
+        "line": {
+          "balance": "0.0000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6494194,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+        }
+      }
+    },
+    {
+      "stage": "trust_deposit",
+      "hash": "f00b1d48df2dd2f150bd22d46d6207208702cc838558ae0953469c301e37c1e4",
+      "role": "deposit",
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "f00b1d48df2dd2f150bd22d46d6207208702cc838558ae0953469c301e37c1e4",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494195,
+      "actualFee": "100",
+      "proof": {
+        "line": {
+          "balance": "0.0000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6494195,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+        }
+      }
+    },
+    {
+      "stage": "trust_cashout",
+      "hash": "dffe7c464f310bb374110654f004ad60c83fa50c03eedb9e40d6fe1b66b08dc3",
+      "role": "cashout",
+      "source": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "dffe7c464f310bb374110654f004ad60c83fa50c03eedb9e40d6fe1b66b08dc3",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494196,
+      "actualFee": "100",
+      "proof": {
+        "line": {
+          "balance": "0.0000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6494196,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+        }
+      }
+    },
+    {
+      "stage": "upload",
+      "hash": "3a8466762d0b717adc28952b371ecbd70902200b62e562330fa9f874db849eff",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "61120542",
+      "status": "SUCCESS",
+      "simulationLedger": 6494199,
+      "authProof": null,
+      "simulationReturn": {
+        "0": 125,
+        "1": 247,
+        "2": 50,
+        "3": 168,
+        "4": 61,
+        "5": 178,
+        "6": 54,
+        "7": 238,
+        "8": 238,
+        "9": 182,
+        "10": 58,
+        "11": 90,
+        "12": 18,
+        "13": 47,
+        "14": 241,
+        "15": 125,
+        "16": 59,
+        "17": 3,
+        "18": 124,
+        "19": 201,
+        "20": 9,
+        "21": 59,
+        "22": 155,
+        "23": 93,
+        "24": 108,
+        "25": 5,
+        "26": 65,
+        "27": 179,
+        "28": 161,
+        "29": 177,
+        "30": 216,
+        "31": 178
+      },
+      "send": {
+        "hash": "3a8466762d0b717adc28952b371ecbd70902200b62e562330fa9f874db849eff",
+        "status": "PENDING"
+      },
+      "ledger": 6494200,
+      "actualFee": "53158266",
+      "proof": {
+        "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2"
+      }
+    },
+    {
+      "stage": "deploy",
+      "hash": "1cb2788de105dba3fa13b871d384e92bc61588be3e1a017f336050f9fc3a300b",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "66298",
+      "status": "SUCCESS",
+      "simulationLedger": 6494200,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "rootType": "sorobanAuthorizedFunctionTypeCreateContractV2HostFn",
+          "children": 1
+        }
+      ],
+      "simulationReturn": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+      "send": {
+        "hash": "1cb2788de105dba3fa13b871d384e92bc61588be3e1a017f336050f9fc3a300b",
+        "status": "PENDING"
+      },
+      "ledger": 6494201,
+      "actualFee": "54073",
+      "proof": {
+        "vault": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+        "identity": {
+          "ledger": 6494201,
+          "id": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+          "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X"
+        },
+        "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+        "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+        "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2"
+      }
+    },
+    {
+      "stage": "rule",
+      "hash": "47f2dfbc40379c42fe407a7fdfddb17db09235fd3b532cf06a1f0981e7b37f9e",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "55234",
+      "status": "SUCCESS",
+      "simulationLedger": 6494202,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "rootType": "sorobanAuthorizedFunctionTypeContractFn",
+          "children": 0
+        }
+      ],
+      "simulationReturn": null,
+      "send": {
+        "hash": "47f2dfbc40379c42fe407a7fdfddb17db09235fd3b532cf06a1f0981e7b37f9e",
+        "status": "PENDING"
+      },
+      "ledger": 6494203,
+      "actualFee": "44410",
+      "proof": {
+        "ledger": 6494203,
+        "result": {
+          "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+          "cashout_bps": 1000,
+          "savings": [
+            "Blend"
+          ],
+          "savings_bps": 2000
+        }
+      }
+    },
+    {
+      "stage": "baseline_credit",
+      "hash": "2eb0974052fc99dfd89482bd26007669650600c224d22c7246d1b506ca4a9506",
+      "role": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "2eb0974052fc99dfd89482bd26007669650600c224d22c7246d1b506ca4a9506",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494205,
+      "actualFee": "100",
+      "proof": {
+        "ordinaryClassicPayment": true,
+        "pre": {
+          "owner": "0",
+          "deposit": "0",
+          "payer": "10000000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824414776",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205853694",
+              "d_rate": "1109497014624",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097241",
+              "last_time": "1798494681"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "0",
+          "auto": null,
+          "ledgers": [
+            6494203,
+            6494203,
+            6494203,
+            6494203,
+            6494203,
+            6494203,
+            6494203,
+            6494204,
+            6494203,
+            6494203
+          ]
+        },
+        "post": {
+          "owner": "0",
+          "deposit": "5000000",
+          "payer": "9995000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824446292",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205865342",
+              "d_rate": "1109497057221",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097255",
+              "last_time": "1798494686"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "0",
+          "auto": null,
+          "ledgers": [
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205,
+            6494205
+          ]
+        }
+      }
+    },
+    {
+      "stage": "approve",
+      "hash": "65b7acb8bbca28fc6d2053053ae118be46bb4199190252c0a35529fb4ecb5c62",
+      "role": "deposit",
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "feeMax": "11163",
+      "status": "SUCCESS",
+      "simulationLedger": 6494205,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "rootType": "sorobanAuthorizedFunctionTypeContractFn",
+          "children": 0
+        }
+      ],
+      "simulationReturn": null,
+      "send": {
+        "hash": "65b7acb8bbca28fc6d2053053ae118be46bb4199190252c0a35529fb4ecb5c62",
+        "status": "PENDING"
+      },
+      "ledger": 6494206,
+      "actualFee": "6037",
+      "proof": {
+        "ledger": 6494206,
+        "value": "100000000"
+      }
+    },
+    {
+      "stage": "configure",
+      "hash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "298396",
+      "status": "SUCCESS",
+      "simulationLedger": 6494206,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "root": "AAAAAWWs+Wa/VBjCFGHxX8ICrLIDua1Tw9kupS1A4JIhwagSAAAADmNvbmZpZ3VyZV9hdXRvAAAAAAAHAAAAEgAAAAAAAAAAwiMFNeBX9t39YmCib01n9IAKV3CQWog/gHsdskdDAnYAAAARAAAAAQAAAAQAAAAPAAAAB2Nhc2hvdXQAAAAAEgAAAAAAAAAAAn96AZLxuYvF797alZG7jj3fIdXT488y35IH2QHh+LcAAAAPAAAAC2Nhc2hvdXRfYnBzAAAAAAMAAAPoAAAADwAAAAdzYXZpbmdzAAAAABAAAAABAAAAAQAAAA8AAAAFQmxlbmQAAAAAAAAPAAAAC3NhdmluZ3NfYnBzAAAAAAMAAAfQAAAACgAAAAAAAAAAAAAAAABMS0AAAAAKAAAAAAAAAAAAAAAAAJiWgAAAAAoAAAAAAAAAAAAAAAAC+vCAAAAACgAAAAAAAAAAAAAAAAX14QAAAAADAGMcrQ==",
+          "children": 0
+        },
+        {
+          "type": "sorobanCredentialsAddressV2",
+          "actor": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "root": "AAAAAWWs+Wa/VBjCFGHxX8ICrLIDua1Tw9kupS1A4JIhwagSAAAADmNvbmZpZ3VyZV9hdXRvAAAAAAAHAAAAEgAAAAAAAAAAwiMFNeBX9t39YmCib01n9IAKV3CQWog/gHsdskdDAnYAAAARAAAAAQAAAAQAAAAPAAAAB2Nhc2hvdXQAAAAAEgAAAAAAAAAAAn96AZLxuYvF797alZG7jj3fIdXT488y35IH2QHh+LcAAAAPAAAAC2Nhc2hvdXRfYnBzAAAAAAMAAAPoAAAADwAAAAdzYXZpbmdzAAAAABAAAAABAAAAAQAAAA8AAAAFQmxlbmQAAAAAAAAPAAAAC3NhdmluZ3NfYnBzAAAAAAMAAAfQAAAACgAAAAAAAAAAAAAAAABMS0AAAAAKAAAAAAAAAAAAAAAAAJiWgAAAAAoAAAAAAAAAAAAAAAAC+vCAAAAACgAAAAAAAAAAAAAAAAX14QAAAAADAGMcrQ==",
+          "children": 0
+        },
+        {
+          "preAuthUnsignedHash": "6f5409771df6cf6d44ed8e2975ea400e59ed5648f58aafe232dd959f7789fad4",
+          "finalHash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+          "depositEntrySigned": true
+        }
+      ],
+      "simulationReturn": {
+        "baseline": "5000000",
+        "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "enabled": true,
+        "expires": 6495405,
+        "max_draw": "50000000",
+        "min_draw": "10000000",
+        "nonce": "1",
+        "rule": {
+          "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+          "cashout_bps": 1000,
+          "savings": [
+            "Blend"
+          ],
+          "savings_bps": 2000
+        },
+        "swept": "0",
+        "total_cap": "100000000"
+      },
+      "send": {
+        "hash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+        "status": "PENDING"
+      },
+      "ledger": 6494207,
+      "actualFee": "106377",
+      "proof": {
+        "ledger": 6494207,
+        "value": {
+          "baseline": "5000000",
+          "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "enabled": true,
+          "expires": 6495405,
+          "max_draw": "50000000",
+          "min_draw": "10000000",
+          "nonce": "1",
+          "rule": {
+            "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+            "cashout_bps": 1000,
+            "savings": [
+              "Blend"
+            ],
+            "savings_bps": 2000
+          },
+          "swept": "0",
+          "total_cap": "100000000"
+        }
+      }
+    },
+    {
+      "stage": "ordinary_payment_1",
+      "hash": "93acab510ed4ac720cbebb007093f58f4bad04cb5bf01db4ee8d774f3b98768c",
+      "role": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "93acab510ed4ac720cbebb007093f58f4bad04cb5bf01db4ee8d774f3b98768c",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494210,
+      "actualFee": "100",
+      "proof": {
+        "ordinaryClassicPayment": true,
+        "pre": {
+          "owner": "0",
+          "deposit": "5000000",
+          "payer": "9995000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824540837",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205900283",
+              "d_rate": "1109497185009",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097297",
+              "last_time": "1798494701"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "100000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "1",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "0",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494207,
+            6494208,
+            6494208,
+            6494208,
+            6494207,
+            6494207,
+            6494207,
+            6494208,
+            6494207,
+            6494207
+          ]
+        },
+        "post": {
+          "owner": "0",
+          "deposit": "55000000",
+          "payer": "9945000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824603867",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205923578",
+              "d_rate": "1109497270201",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097325",
+              "last_time": "1798494711"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "100000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "1",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "0",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210
+          ]
+        }
+      }
+    },
+    {
+      "stage": "keeper_sweep_1",
+      "hash": "dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010",
+      "role": "keeper",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "feeMax": "999730",
+      "status": "SUCCESS",
+      "simulationLedger": 6494210,
+      "authProof": null,
+      "simulationReturn": {
+        "amount": "50000000",
+        "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "nonce": "1",
+        "remaining": "50000000",
+        "split": {
+          "cashout": "5000000",
+          "rule": {
+            "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+            "cashout_bps": 1000,
+            "savings": [
+              "Blend"
+            ],
+            "savings_bps": 2000
+          },
+          "savings": "10000000",
+          "spendable": "35000000"
+        }
+      },
+      "send": {
+        "hash": "dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010",
+        "status": "PENDING"
+      },
+      "ledger": 6494211,
+      "actualFee": "868160",
+      "proof": {
+        "keeperOnly": true,
+        "result": {
+          "amount": "50000000",
+          "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "nonce": "1",
+          "remaining": "50000000",
+          "split": {
+            "cashout": "5000000",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "savings": "10000000",
+            "spendable": "35000000"
+          }
+        },
+        "pre": {
+          "owner": "0",
+          "deposit": "55000000",
+          "payer": "9945000000",
+          "cashout": "0",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824603867",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205923578",
+              "d_rate": "1109497270201",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097325",
+              "last_time": "1798494711"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "100000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "1",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "0",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210,
+            6494210
+          ]
+        },
+        "post": {
+          "owner": "35000000",
+          "deposit": "5000000",
+          "payer": "9945000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824635383",
+              "b_supply": "3326201422973",
+              "backstop_credit": "1205935225",
+              "d_rate": "1109497312798",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097339",
+              "last_time": "1798494716"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "50000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "2",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "50000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211
+          ]
+        },
+        "math": {
+          "before": {
+            "supply": {},
+            "liabilities": {},
+            "collateral": {}
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "expected": "9201116",
+          "change": "9201116",
+          "rate": "1086824635383"
+        }
+      },
+      "negativeReplay": {
+        "ledger": 6494211,
+        "error": "HostError: Error(Contract, #12)",
+        "exactStaleNonce": true,
+        "submitted": false
+      }
+    },
+    {
+      "stage": "ordinary_payment_2",
+      "hash": "dc682ede1f8fda047a1ff52077a2d9f91d559c48d0e63424b15443df863ea566",
+      "role": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "status": "SUCCESS",
+      "simulationLedger": null,
+      "authProof": null,
+      "simulationReturn": null,
+      "send": {
+        "hash": "dc682ede1f8fda047a1ff52077a2d9f91d559c48d0e63424b15443df863ea566",
+        "status": "SUCCESS"
+      },
+      "ledger": 6494212,
+      "actualFee": "100",
+      "proof": {
+        "ordinaryClassicPayment": true,
+        "pre": {
+          "owner": "35000000",
+          "deposit": "5000000",
+          "payer": "9945000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824635383",
+              "b_supply": "3326201422973",
+              "backstop_credit": "1205935225",
+              "d_rate": "1109497312798",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097339",
+              "last_time": "1798494716"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "50000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "2",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "50000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211,
+            6494211
+          ]
+        },
+        "post": {
+          "owner": "35000000",
+          "deposit": "55000000",
+          "payer": "9895000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824666900",
+              "b_supply": "3326201422973",
+              "backstop_credit": "1205946873",
+              "d_rate": "1109497355397",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097352",
+              "last_time": "1798494721"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "50000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "2",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "50000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212
+          ]
+        }
+      }
+    },
+    {
+      "stage": "keeper_sweep_2",
+      "hash": "f3ea1ecc61abd8afaf4a9bbbca7b126308f6ac64e596e905f3648edc7d3c0f70",
+      "role": "keeper",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "feeMax": "33526",
+      "status": "SUCCESS",
+      "simulationLedger": 6494212,
+      "authProof": null,
+      "simulationReturn": {
+        "amount": "50000000",
+        "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+        "nonce": "2",
+        "remaining": "0",
+        "split": {
+          "cashout": "5000000",
+          "rule": {
+            "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+            "cashout_bps": 1000,
+            "savings": [
+              "Blend"
+            ],
+            "savings_bps": 2000
+          },
+          "savings": "10000000",
+          "spendable": "35000000"
+        }
+      },
+      "send": {
+        "hash": "f3ea1ecc61abd8afaf4a9bbbca7b126308f6ac64e596e905f3648edc7d3c0f70",
+        "status": "PENDING"
+      },
+      "ledger": 6494213,
+      "actualFee": "27869",
+      "proof": {
+        "keeperOnly": true,
+        "result": {
+          "amount": "50000000",
+          "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "nonce": "2",
+          "remaining": "0",
+          "split": {
+            "cashout": "5000000",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "savings": "10000000",
+            "spendable": "35000000"
+          }
+        },
+        "pre": {
+          "owner": "35000000",
+          "deposit": "55000000",
+          "payer": "9895000000",
+          "cashout": "5000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824666900",
+              "b_supply": "3326201422973",
+              "backstop_credit": "1205946873",
+              "d_rate": "1109497355397",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097352",
+              "last_time": "1798494721"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "50000000",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "2",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "50000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212,
+            6494212
+          ]
+        },
+        "post": {
+          "owner": "70000000",
+          "deposit": "5000000",
+          "payer": "9895000000",
+          "cashout": "10000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "18402231"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824698417",
+              "b_supply": "3326210624088",
+              "backstop_credit": "1205958520",
+              "d_rate": "1109497397995",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097366",
+              "last_time": "1798494726"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "0",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": true,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "3",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "100000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213,
+            6494213
+          ]
+        },
+        "math": {
+          "before": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "9201116"
+            }
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "18402231"
+            }
+          },
+          "expected": "9201115",
+          "change": "9201115",
+          "rate": "1086824698417"
+        }
+      },
+      "negativeReplay": {
+        "ledger": 6494213,
+        "error": "HostError: Error(Contract, #12)",
+        "exactStaleNonce": true,
+        "submitted": false
+      }
+    },
+    {
+      "stage": "revoke",
+      "hash": "562bf394b7810fa5e7b8892ba8556bb52583a6593fc38ee614b36cd48e7543fb",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "8569",
+      "status": "SUCCESS",
+      "simulationLedger": 6494213,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "rootType": "sorobanAuthorizedFunctionTypeContractFn",
+          "children": 0
+        }
+      ],
+      "simulationReturn": null,
+      "send": {
+        "hash": "562bf394b7810fa5e7b8892ba8556bb52583a6593fc38ee614b36cd48e7543fb",
+        "status": "PENDING"
+      },
+      "ledger": 6494214,
+      "actualFee": "3764",
+      "proof": {
+        "ledger": 6494214,
+        "value": {
+          "baseline": "5000000",
+          "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+          "enabled": false,
+          "expires": 6495405,
+          "max_draw": "50000000",
+          "min_draw": "10000000",
+          "nonce": "4",
+          "rule": {
+            "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+            "cashout_bps": 1000,
+            "savings": [
+              "Blend"
+            ],
+            "savings_bps": 2000
+          },
+          "swept": "100000000",
+          "total_cap": "100000000"
+        }
+      }
+    },
+    {
+      "stage": "withdraw",
+      "hash": "691dfe3db481a6337ffa05e707e15bcf602351e4a43c04fc54aa0c77b3e08e67",
+      "role": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "17752",
+      "status": "SUCCESS",
+      "simulationLedger": 6494215,
+      "authProof": [
+        {
+          "type": "sorobanCredentialsSourceAccount",
+          "actor": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+          "rootType": "sorobanAuthorizedFunctionTypeContractFn",
+          "children": 0
+        }
+      ],
+      "simulationReturn": null,
+      "send": {
+        "hash": "691dfe3db481a6337ffa05e707e15bcf602351e4a43c04fc54aa0c77b3e08e67",
+        "status": "PENDING"
+      },
+      "ledger": 6494216,
+      "actualFee": "12784",
+      "proof": {
+        "amount": "20000000",
+        "before": {
+          "owner": "70000000",
+          "deposit": "5000000",
+          "payer": "9895000000",
+          "cashout": "10000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "18402231"
+            }
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824761448",
+              "b_supply": "3326210624088",
+              "backstop_credit": "1205981815",
+              "d_rate": "1109497483190",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097393",
+              "last_time": "1798494736"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "0",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": false,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "4",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "100000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494214,
+            6494214,
+            6494214,
+            6494214,
+            6494214,
+            6494214,
+            6494214,
+            6494215,
+            6494214,
+            6494214
+          ]
+        },
+        "post": {
+          "owner": "90000000",
+          "deposit": "5000000",
+          "payer": "9895000000",
+          "cashout": "10000000",
+          "idle": "0",
+          "position": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "ownerPosition": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "reserve": {
+            "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 5000,
+              "r_one": 300000,
+              "r_three": 10000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "170141183460469231731687303715884105727",
+              "util": 7000000
+            },
+            "data": {
+              "b_rate": "1086824792965",
+              "b_supply": "3326192221857",
+              "backstop_credit": "1205993463",
+              "d_rate": "1109497525789",
+              "d_supply": "2734348714513",
+              "ir_mod": "28097407",
+              "last_time": "1798494741"
+            },
+            "scalar": "10000000"
+          },
+          "allowance": "0",
+          "auto": {
+            "baseline": "5000000",
+            "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+            "enabled": false,
+            "expires": 6495405,
+            "max_draw": "50000000",
+            "min_draw": "10000000",
+            "nonce": "4",
+            "rule": {
+              "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+              "cashout_bps": 1000,
+              "savings": [
+                "Blend"
+              ],
+              "savings_bps": 2000
+            },
+            "swept": "100000000",
+            "total_cap": "100000000"
+          },
+          "ledgers": [
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216,
+            6494216
+          ]
+        },
+        "math": {
+          "before": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {
+              "3": "18402231"
+            }
+          },
+          "after": {
+            "collateral": {},
+            "liabilities": {},
+            "supply": {}
+          },
+          "expected": "18402231",
+          "change": "18402231",
+          "rate": "1086824792965"
+        }
+      }
+    }
+  ],
+  "pending": null,
+  "status": "FULL_R4_TESTNET_LIFECYCLE_VERIFIED",
+  "oldVaultsDenied": [
+    "CAP76L3B5TO6KOXHEBWKHF44ISDWZQ3SCRLVQSVD4C44TPMZ6GFMLQJW",
+    "CBGLASKZOEHRUWGASIWNPNTOQCRDHZHQCSVU3XESOG6CRUQAV57JBEV7"
+  ],
+  "actualFee": "54283640",
+  "cap": "120000000",
+  "windowsDurability": "atomic same-directory journal, fsync files and exclusive per-hash marker before sends",
+  "error": "Values have same structure but are not reference-equal:\n\n... Skipped lines\nUint8Array(71972) [\n  0,\n  0,\n  0,\n  2,\n  0,\n  1,\n  25,\n  25,\n  0,\n  97,\n  115,\n  109,\n  1,\n  0,\n  0,\n  0,\n  1,\n  200,\n  2,\n  46,\n  96,\n  3,\n  127,\n  127,\n  127,\n  1,\n  127,\n  96,\n  2,\n  127,\n  127,\n  1,\n  127,\n  96,\n  2,\n  126,\n  126,\n  1,\n  126,\n  96,\n  3,\n  126,\n  126,\n  126,\n  1,\n  126,\n  96,\n  4,\n  126,\n...}\n",
+  "setupCorrection": {
+    "previousError": "Values have same structure but are not reference-equal:\n\n... Skipped lines\nUint8Array(71972) [\n  0,\n  0,\n  0,\n  2,\n  0,\n  1,\n  25,\n  25,\n  0,\n  97,\n  115,\n  109,\n  1,\n  0,\n  0,\n  0,\n  1,\n  200,\n  2,\n  46,\n  96,\n  3,\n  127,\n  127,\n  127,\n  1,\n  127,\n  96,\n  2,\n  127,\n  127,\n  1,\n  127,\n  96,\n  2,\n  126,\n  126,\n  1,\n  126,\n  96,\n  3,\n  126,\n  126,\n  126,\n  1,\n  126,\n  96,\n  4,\n  126,\n...}\n",
+    "reason": "Reference equality on byte arrays blocked unsigned upload before signing; now compare exact hex bytes. No duplicate trustlines."
+  },
+  "predictedVault": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+  "vault": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+  "expiry": 6495405
+}

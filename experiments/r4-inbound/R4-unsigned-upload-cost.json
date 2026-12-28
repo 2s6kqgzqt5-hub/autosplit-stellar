@@ -1,0 +1,11 @@
+{
+  "status": "UNSIGNED_READ_ONLY_SIMULATION_NOT_UPLOADED",
+  "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+  "ledger": 6494133,
+  "totalFeeStroops": "60966973",
+  "minResourceFee": "60966873",
+  "instructions": 61602660,
+  "diskReadBytes": 0,
+  "writeBytes": 72064,
+  "authCount": 0
+}

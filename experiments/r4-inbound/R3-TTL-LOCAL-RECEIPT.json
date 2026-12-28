@@ -1,0 +1,76 @@
+{
+  "status": "LOCAL_OFFLINE_CANDIDATE_HOLD_LIVE_FEE_AND_AUTH",
+  "base": "34fa442e56906037cae3e8e8e3a7efa27632e145",
+  "r2_patch_sha256": "111b5549512f1d5c8b1edcbfb2577545932169e3e0787239642650373f33ce5f",
+  "r2_wasm_sha256": "31a8758ecddcd3a8e943e431b1cf6b7360e0f18458ef30e6ff0259a9844bc023",
+  "r3_lib_sha256": "58d7b52802c6c59693ea97172d88a61abf7825f2e05923aacf344c197882a088",
+  "locked_cargo_sha256": "fe44c19308456392179c34489645903821df0063973f13f56ec256ea944e352e",
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22); soroban-sdk 23.5.3; --locked release wasm32v1-none",
+  "abi_entries_identical_r2": 18,
+  "test_results": {
+    "passed": 19,
+    "failed": 0,
+    "earlier_test_harness_failures": "consumed authorization entry on second maintenance and SDK max TTL setter +1; tests fixed only; Wasm unchanged"
+  },
+  "live_config_readby_payment_agent": {
+    "ledger": 6493356,
+    "max_entry_ttl": 3110400,
+    "min_persistent_ttl": 120960
+  },
+  "exact_compiled_host_ttl": {
+    "r2_code_and_instance": [
+      3110399,
+      3110399
+    ],
+    "r3_code_and_instance": [
+      120959,
+      120959
+    ],
+    "extension_ledgers_avoided_each": 2989440
+  },
+  "limitations": [
+    "Actual R3 chain fee unobserved, exact constructor simulation required after separately authorized upload",
+    "No chain action by this reviewer",
+    "No proof of restored-state or production availability; persistent state must be restored under separately authorized simulation when archived",
+    "Existing R2 live upload spent 3.7473288 test XLM from 12 aggregate, not reset by R3",
+    "Maintaining code/instance/rule may still incur material rent as TTL declines; owner authorization and fee preflight required"
+  ],
+  "files": {
+    "R3-TTL-minimal-source.patch": {
+      "sha256": "9447d4dda9147b34f39ed57637be965e6285f8c0117bc0e968a3b51c64d5bb96",
+      "bytes": 1169
+    },
+    "R3-TTL-regression-tests.patch": {
+      "sha256": "708807bf4253535447b3816ba686414837d167dc524d54fdf0f6131f0de60227",
+      "bytes": 4650
+    },
+    "R3-TTL-docs.patch": {
+      "sha256": "823c595ae00503376b9334058608980da1a80affa575df8c9d2d0968537f91e3",
+      "bytes": 1843
+    },
+    "AutoSplit-PayVault-R3-review-only.wasm": {
+      "sha256": "96a8359348689b21754c5221b0612b7d55c140ca846bdcb5172dfe67b9422132",
+      "bytes": 52916
+    },
+    "r3-wasm-build.log": {
+      "sha256": "1502c8960bda9ff49422c83d92d6df5b790f458e5106eab7520e42cb85b1c2ac",
+      "bytes": 8602
+    },
+    "r3-host-tests.log": {
+      "sha256": "836f91fd7eb874b1724fb4637506310936b917e8de4e820887f17ec7584aff17",
+      "bytes": 2330
+    },
+    "r3-ttl-comparison.log": {
+      "sha256": "c8e2f0db69ed89e2b0417f540115f2b7da7faf8dca00666c2607767b9c318855",
+      "bytes": 1340
+    },
+    "r3-host-tests-first.log": {
+      "sha256": "d05980fe543f2e2e33dbf00afa3e4b629a7a617d4dfa3e026bba66e9aa6b7071",
+      "bytes": 8263
+    },
+    "r3-host-tests-second.log": {
+      "sha256": "c1171fe8b066692e647997c667a1f56795f83bcc9d90e2bdeb2257975abea51c",
+      "bytes": 9584
+    }
+  }
+}

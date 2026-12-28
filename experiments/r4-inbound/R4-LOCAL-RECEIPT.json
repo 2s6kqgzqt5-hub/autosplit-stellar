@@ -1,0 +1,57 @@
+{
+  "status": "LOCAL_HOST_PASS_HOLD_LIVE",
+  "base": "34fa442e56906037cae3e8e8e3a7efa27632e145",
+  "r3_source_sha": "58d7b52802c6c59693ea97172d88a61abf7825f2e05923aacf344c197882a088",
+  "r4_source_sha": "73627da6851076ed6a1a19ff316df4643f30a3003ed26c0271d4f2bc973fe651",
+  "r4_tests_sha": "9db0d2fb7acad2d8859300ae4b7868a61ba0e24bd7c017d6185468b0249b8eb7",
+  "lock_sha": "fe44c19308456392179c34489645903821df0063973f13f56ec256ea944e352e",
+  "tests": {
+    "passed": 32,
+    "failed": 0,
+    "compiled_wasm": true,
+    "fixture_G_dual_auth": "recorded exact auth root/function/args with SDK mock_all_auths; not real cryptographic signature",
+    "separate_actual_SAC_spender_auth": "native SDK SAC C-address isolated local host, no chain"
+  },
+  "files": [
+    {
+      "path": "R4-auto-sweep-source.patch",
+      "sha256": "6af04d3f721442a6420949927e4d110fc6e35ef8fff2dfc6127456cf4ad51084",
+      "bytes": 12625
+    },
+    {
+      "path": "R4-auto-sweep-tests.patch",
+      "sha256": "be26023145e490dce20c3a989507aa9a71c0cc214f7e882d7d094e92e8d329a7",
+      "bytes": 18514
+    },
+    {
+      "path": "AutoSplit-PayVault-R4-review-only.wasm",
+      "sha256": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+      "bytes": 71961
+    },
+    {
+      "path": "AutoSplit-PayVault-R4-ABI.json",
+      "sha256": "5189f3917c5d32c7bd9a555ab1ae7d11168a3be336260279277c80b6c9b1e1d3",
+      "bytes": 3933
+    },
+    {
+      "path": "R4-AUTOSWEEP-REVIEW.md",
+      "sha256": "49917520a2d0f8d63f65a8fd8079240ab1a66819312524ebfd7d5c71ec4f941b",
+      "bytes": 7592
+    },
+    {
+      "path": "r4-wasm-build-final.log",
+      "sha256": "abb34a3cb43473d56e058662c353b3df1c6e434bbbe819d98ab86df8481b3a71",
+      "bytes": 871
+    },
+    {
+      "path": "r4-host-tests-final.log",
+      "sha256": "45a5438538b16b26036395f009275f2d8f44f7ddb9090c784daf449b7aed37ef",
+      "bytes": 3727
+    },
+    {
+      "path": "R4-unsigned-upload-cost.json",
+      "sha256": "6a12affe5fb33ca2fd5a62e36e93a0fc8494d0f7caa3c90887be3c8b5c385f78",
+      "bytes": 316
+    }
+  ]
+}

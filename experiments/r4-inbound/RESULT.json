@@ -1,0 +1,174 @@
+{
+  "status": "FULL_R4_TESTNET_LIFECYCLE_VERIFIED",
+  "network": "Test SDF Network ; September 2015",
+  "wasm": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+  "actors": {
+    "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+    "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+    "payer": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+    "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+    "keeper": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6"
+  },
+  "vault": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+  "actualFeeStroops": "54283640",
+  "hardCapStroops": "120000000",
+  "testOnly": true,
+  "limitations": [
+    "No AirTM direct API/callback/provider integration proven",
+    "Ordinary Stellar classic testnet PaymentOps from disposable payer, separately invoked fee-funded keeper sweeps",
+    "No always-on production service or genuine sender identity attribution",
+    "No user wallet or mainnet funds used",
+    "No private credentials, signatures or signed envelopes in this bundle"
+  ],
+  "stages": [
+    {
+      "stage": "trust_owner",
+      "hash": "ad85ca94ed0a8864d73a5308b9bfbfb5b7fbc16f361f5829a9b4c27bf176b0fd",
+      "ledger": 6494194,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "trust_deposit",
+      "hash": "f00b1d48df2dd2f150bd22d46d6207208702cc838558ae0953469c301e37c1e4",
+      "ledger": 6494195,
+      "status": "SUCCESS",
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "trust_cashout",
+      "hash": "dffe7c464f310bb374110654f004ad60c83fa50c03eedb9e40d6fe1b66b08dc3",
+      "ledger": 6494196,
+      "status": "SUCCESS",
+      "source": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "upload",
+      "hash": "3a8466762d0b717adc28952b371ecbd70902200b62e562330fa9f874db849eff",
+      "ledger": 6494200,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "61120542",
+      "actualFee": "53158266"
+    },
+    {
+      "stage": "deploy",
+      "hash": "1cb2788de105dba3fa13b871d384e92bc61588be3e1a017f336050f9fc3a300b",
+      "ledger": 6494201,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "66298",
+      "actualFee": "54073"
+    },
+    {
+      "stage": "rule",
+      "hash": "47f2dfbc40379c42fe407a7fdfddb17db09235fd3b532cf06a1f0981e7b37f9e",
+      "ledger": 6494203,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "55234",
+      "actualFee": "44410"
+    },
+    {
+      "stage": "baseline_credit",
+      "hash": "2eb0974052fc99dfd89482bd26007669650600c224d22c7246d1b506ca4a9506",
+      "ledger": 6494205,
+      "status": "SUCCESS",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "approve",
+      "hash": "65b7acb8bbca28fc6d2053053ae118be46bb4199190252c0a35529fb4ecb5c62",
+      "ledger": 6494206,
+      "status": "SUCCESS",
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "feeMax": "11163",
+      "actualFee": "6037"
+    },
+    {
+      "stage": "configure",
+      "hash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+      "ledger": 6494207,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "298396",
+      "actualFee": "106377"
+    },
+    {
+      "stage": "ordinary_payment_1",
+      "hash": "93acab510ed4ac720cbebb007093f58f4bad04cb5bf01db4ee8d774f3b98768c",
+      "ledger": 6494210,
+      "status": "SUCCESS",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "keeper_sweep_1",
+      "hash": "dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010",
+      "ledger": 6494211,
+      "status": "SUCCESS",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "feeMax": "999730",
+      "actualFee": "868160"
+    },
+    {
+      "stage": "ordinary_payment_2",
+      "hash": "dc682ede1f8fda047a1ff52077a2d9f91d559c48d0e63424b15443df863ea566",
+      "ledger": 6494212,
+      "status": "SUCCESS",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "feeMax": "100",
+      "actualFee": "100"
+    },
+    {
+      "stage": "keeper_sweep_2",
+      "hash": "f3ea1ecc61abd8afaf4a9bbbca7b126308f6ac64e596e905f3648edc7d3c0f70",
+      "ledger": 6494213,
+      "status": "SUCCESS",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "feeMax": "33526",
+      "actualFee": "27869"
+    },
+    {
+      "stage": "revoke",
+      "hash": "562bf394b7810fa5e7b8892ba8556bb52583a6593fc38ee614b36cd48e7543fb",
+      "ledger": 6494214,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "8569",
+      "actualFee": "3764"
+    },
+    {
+      "stage": "withdraw",
+      "hash": "691dfe3db481a6337ffa05e707e15bcf602351e4a43c04fc54aa0c77b3e08e67",
+      "ledger": 6494216,
+      "status": "SUCCESS",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "feeMax": "17752",
+      "actualFee": "12784"
+    }
+  ],
+  "final": {
+    "owner": "9",
+    "depositBaseline": "0.5",
+    "payer": "989.5",
+    "cashout": "1",
+    "vaultIdle": "0",
+    "allowance": "0",
+    "autoNonce": "4",
+    "autoEnabled": false,
+    "totalSwept": "10",
+    "blendSupplyShares": "0",
+    "collateral": "0",
+    "liabilities": "0"
+  }
+}

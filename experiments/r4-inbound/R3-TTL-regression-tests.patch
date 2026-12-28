@@ -1,0 +1,66 @@
+--- a/contracts/payvault/src/test.rs
++++ b/contracts/payvault/src/test.rs
+@@ -145,3 +145,63 @@
+   assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(||e.register(wasm.as_slice(),(owner,a,p)))).is_err());
+  }
+ }
++
++#[test]
++fn rolling_ttl_cap_and_network_maximum() {
++ let e=Env::default(); e.ledger().set_max_entry_ttl(3_110_400); assert_eq!(ttl_window(&e),120_960);
++ e.ledger().set_max_entry_ttl(20_000); assert!(ttl_window(&e)<=20_000);
++}
++#[test]
++fn compiled_wasm_maintenance_renews_without_shortening() {
++ use soroban_sdk::testutils::{Deployer as _,storage::Persistent as _};
++ let f=Fixture::new_mode(false,false,Some(include_bytes!("../tests/fixtures/payvault.wasm")));
++ let r=f.rule(false); f.c().set_rule(&r);
++ let ttl_i=f.e.deployer().get_contract_instance_ttl(&f.vault); let ttl_c=f.e.deployer().get_contract_code_ttl(&f.vault);
++ let ttl_r=f.e.as_contract(&f.vault,||f.e.storage().persistent().get_ttl(&Key::Rule));
++ assert!(ttl_i>=TTL_TARGET_LEDGERS/2 && ttl_i<=TTL_TARGET_LEDGERS);
++ assert!(ttl_c>=TTL_TARGET_LEDGERS/2 && ttl_c<=TTL_TARGET_LEDGERS);
++ assert!(ttl_r>=TTL_TARGET_LEDGERS/2 && ttl_r<=TTL_TARGET_LEDGERS);
++ let later=f.e.ledger().sequence() + ttl_i.min(ttl_c).min(ttl_r) - TTL_TARGET_LEDGERS/4;
++ f.e.ledger().set_sequence_number(later);
++ f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"maintain",args:().into_val(&f.e),sub_invokes:&[]}}]);
++ f.c().maintain();assert_eq!(f.c().get_rule(),Some(r));
++ assert_eq!(f.e.deployer().get_contract_instance_ttl(&f.vault),TTL_TARGET_LEDGERS);
++ assert_eq!(f.e.deployer().get_contract_code_ttl(&f.vault),TTL_TARGET_LEDGERS);
++ assert_eq!(f.e.as_contract(&f.vault,||f.e.storage().persistent().get_ttl(&Key::Rule)),TTL_TARGET_LEDGERS);
++ // A longer externally extended lifetime must never be shortened by the bounded rolling policy.
++ f.e.as_contract(&f.vault,||{f.e.storage().instance().extend_ttl(2*TTL_TARGET_LEDGERS,2*TTL_TARGET_LEDGERS); f.e.storage().persistent().extend_ttl(&Key::Rule,2*TTL_TARGET_LEDGERS,2*TTL_TARGET_LEDGERS);});
++ f.e.mock_auths(&[MockAuth{address:&f.owner,invoke:&MockAuthInvoke{contract:&f.vault,fn_name:"maintain",args:().into_val(&f.e),sub_invokes:&[]}}]);
++ f.c().maintain();
++ assert_eq!(f.e.deployer().get_contract_instance_ttl(&f.vault),2*TTL_TARGET_LEDGERS);
++ assert_eq!(f.e.deployer().get_contract_code_ttl(&f.vault),2*TTL_TARGET_LEDGERS);
++ assert_eq!(f.e.as_contract(&f.vault,||f.e.storage().persistent().get_ttl(&Key::Rule)),2*TTL_TARGET_LEDGERS);
++}
++
++#[test]
++fn compiled_wasm_live_default_ttl_does_not_trigger_constructor_or_rule_extension() {
++ use soroban_sdk::testutils::{Deployer as _,storage::Persistent as _};
++ let e=Env::default();e.ledger().set_network_id(NETWORK_ID);e.ledger().with_mut(|li|li.max_entry_ttl=3_110_400);e.ledger().set_min_persistent_entry_ttl(120_960);
++ e.mock_all_auths_allowing_non_root_auth();
++ let owner=Address::generate(&e);let asset=Address::from_str(&e,ASSET_ID);let pool=Address::from_str(&e,POOL_ID);
++ let id=e.register(include_bytes!("../tests/fixtures/payvault.wasm").as_slice(),(owner.clone(),asset,pool));
++ let c=PayVaultClient::new(&e,&id);
++ let default_ttl=120_959; // test ledger min TTL includes current ledger; getter excludes it
++ assert_eq!(e.deployer().get_contract_instance_ttl(&id),default_ttl);
++ assert_eq!(e.deployer().get_contract_code_ttl(&id),default_ttl);
++ let r=Rule{savings:Savings::Blend,savings_bps:2000,cashout:Address::generate(&e),cashout_bps:1000};
++ c.set_rule(&r);assert_eq!(c.get_rule(),Some(r));
++ assert_eq!(e.as_contract(&id,||e.storage().persistent().get_ttl(&Key::Rule)),default_ttl);
++}
++
++#[test]
++fn r2_vs_r3_compiled_constructor_actual_testnet_config_ttl_comparison(){
++ use soroban_sdk::testutils::Deployer as _;
++ fn ttls(wasm:&[u8])->(u32,u32){
++  let e=Env::default();e.ledger().set_network_id(NETWORK_ID);e.ledger().with_mut(|li|li.max_entry_ttl=3_110_400);e.ledger().set_min_persistent_entry_ttl(120_960); e.mock_all_auths_allowing_non_root_auth();
++  let owner=Address::generate(&e);let asset=Address::from_str(&e,ASSET_ID);let pool=Address::from_str(&e,POOL_ID); let id=e.register(wasm,(owner,asset,pool));
++  (e.deployer().get_contract_instance_ttl(&id),e.deployer().get_contract_code_ttl(&id))
++ }
++ let r2=ttls(include_bytes!("../tests/fixtures/payvault-r2.wasm"));let r3=ttls(include_bytes!("../tests/fixtures/payvault.wasm"));
++ assert_eq!(r2,(3_110_399,3_110_399)); assert_eq!(r3,(120_959,120_959));assert_eq!(r2.0-r3.0,2_989_440);
++ std::println!("R2/R3 exact host constructor TTL, actual ledger configuration: R2={:?} R3={:?}, difference={} ledgers each",r2,r3,r2.0-r3.0);
++}

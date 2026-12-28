@@ -1,0 +1,268 @@
+{
+  "schema": "autosplit.r4.independent_live_readback.v1",
+  "status": "PASS_ISOLATED_TESTNET",
+  "network": "Test SDF Network ; September 2015",
+  "method": "Independent public Soroban RPC and Horizon readback. Source-envelope hash and actual cryptographic source signature verified for each named transaction; decoded successful v4 metadata and current ledger. No reviewer submissions or private keys. This compact record is a transcription of the prior verified evidence, not a new chain read.",
+  "evidenceArchiveSha256": "dc06c664e9875308f50750f21a6adb634e8a26ac97d05147ec7d2ad2385021fa",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "horizon": "https://horizon-testnet.stellar.org/",
+  "vault": "CBS2Z6LGX5KBRQQUMHYV7QQCVSZAHONNKPB5SLVFFVAOBERBYGUBEKPA",
+  "wasm": {
+    "sha256": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+    "actualBytes": 71961,
+    "installedExecutableMatch": true,
+    "actualBytesHashMatch": true
+  },
+  "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+  "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+  "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+  "roles": {
+    "owner": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+    "deposit": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+    "payer": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+    "cashout": "GABH66QBSLY3TC6F57PNVFMRXOHD3XZB2XJ6HTZS36JAPWIB4H4LOMC4",
+    "keeper": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6"
+  },
+  "receipts": [
+    {
+      "operation": "upload",
+      "ledger": 6494200,
+      "hash": "3a8466762d0b717adc28952b371ecbd70902200b62e562330fa9f874db849eff",
+      "feeStroops": 53158266,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "deploy",
+      "ledger": 6494201,
+      "hash": "1cb2788de105dba3fa13b871d384e92bc61588be3e1a017f336050f9fc3a300b",
+      "feeStroops": 54073,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "set_rule",
+      "ledger": 6494203,
+      "hash": "47f2dfbc40379c42fe407a7fdfddb17db09235fd3b532cf06a1f0981e7b37f9e",
+      "feeStroops": 44410,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "baseline_classic_payment",
+      "ledger": 6494205,
+      "hash": "2eb0974052fc99dfd89482bd26007669650600c224d22c7246d1b506ca4a9506",
+      "feeStroops": 100,
+      "sourceRole": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "finite_SAC_approve",
+      "ledger": 6494206,
+      "hash": "65b7acb8bbca28fc6d2053053ae118be46bb4199190252c0a35529fb4ecb5c62",
+      "feeStroops": 6037,
+      "sourceRole": "deposit",
+      "source": "GDBCGBJV4BL7NXP5MJQKE32NM72IACSXOCIFVCB7QB5R3MSHIMBHNY6W",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "dual_configure",
+      "ledger": 6494207,
+      "hash": "9ccf9b9e9121c2b2e7d1d05a397f996308f5802de62f06348f30745d899cb78e",
+      "feeStroops": 106377,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "classic_payment_1",
+      "ledger": 6494210,
+      "hash": "93acab510ed4ac720cbebb007093f58f4bad04cb5bf01db4ee8d774f3b98768c",
+      "feeStroops": 100,
+      "sourceRole": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "keeper_sweep_1",
+      "ledger": 6494211,
+      "hash": "dce6d2e0f6e597aa3a8b463fe367b294063f891786c6c04ed51d927a97bcc010",
+      "feeStroops": 868160,
+      "sourceRole": "keeper",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "classic_payment_2",
+      "ledger": 6494212,
+      "hash": "dc682ede1f8fda047a1ff52077a2d9f91d559c48d0e63424b15443df863ea566",
+      "feeStroops": 100,
+      "sourceRole": "payer",
+      "source": "GCOH4L2D6ORKZEJCTBHLXR6PGZIC53JGNZPMIQ6T7IHOZWZV6FDHSAOU",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "keeper_sweep_2",
+      "ledger": 6494213,
+      "hash": "f3ea1ecc61abd8afaf4a9bbbca7b126308f6ac64e596e905f3648edc7d3c0f70",
+      "feeStroops": 27869,
+      "sourceRole": "keeper",
+      "source": "GDR57YV6HXI447WJYDZZYODB7WJQPBE6ZI4HBJZCOJUZYA25BXMGGZV6",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "owner_revoke",
+      "ledger": 6494214,
+      "hash": "562bf394b7810fa5e7b8892ba8556bb52583a6593fc38ee614b36cd48e7543fb",
+      "feeStroops": 3764,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    },
+    {
+      "operation": "owner_withdraw",
+      "ledger": 6494216,
+      "hash": "691dfe3db481a6337ffa05e707e15bcf602351e4a43c04fc54aa0c77b3e08e67",
+      "feeStroops": 12784,
+      "sourceRole": "owner",
+      "source": "GAOR65JS4F7QH6ZBZY4CMWBYT7PXUKOYYOCYUM3FBCLKKUB75X2CC54X",
+      "status": "SUCCESS",
+      "hashVerified": true,
+      "sourceSignatureCount": 1,
+      "sourceSignatureVerified": true
+    }
+  ],
+  "namedReceiptFeesStroops": 54282040,
+  "scope": "Named 12 receipts only; not independent setup trustline/faucet fee total.",
+  "baselineRaw": "5000000",
+  "config": {
+    "minDrawRaw": "10000000",
+    "maxDrawRaw": "50000000",
+    "totalCapRaw": "100000000",
+    "expiresLedger": 6495405,
+    "nonce": "1",
+    "sourceAuthOwner": true,
+    "depositAddressV2Auth": true,
+    "authChildren": 0,
+    "depositOnlyApproveRaw": "100000000",
+    "depositAuthSignatureVerification": "Validated by successful ledger execution, not separately cryptographically reverified offline."
+  },
+  "sweeps": [
+    {
+      "nonce": "1",
+      "classicPaymentRaw": "50000000",
+      "expectedDepositBalanceRaw": "55000000",
+      "sweptRaw": "50000000",
+      "remainingRaw": "50000000",
+      "externalSorobanAuthCount": 0,
+      "keeperSoleSignature": true,
+      "actualSACTransfersRaw": {
+        "toOwner": "35000000",
+        "toCashout": "5000000",
+        "toBlend": "10000000"
+      },
+      "actualBlendV4SupplyEventRaw": [
+        "10000000",
+        "9201116"
+      ]
+    },
+    {
+      "nonce": "2",
+      "classicPaymentRaw": "50000000",
+      "expectedDepositBalanceRaw": "55000000",
+      "sweptRaw": "50000000",
+      "remainingRaw": "0",
+      "externalSorobanAuthCount": 0,
+      "keeperSoleSignature": true,
+      "actualSACTransfersRaw": {
+        "toOwner": "35000000",
+        "toCashout": "5000000",
+        "toBlend": "10000000"
+      },
+      "actualBlendV4SupplyEventRaw": [
+        "10000000",
+        "9201115"
+      ]
+    }
+  ],
+  "withdraw": {
+    "actualBlendV4WithdrawEventRaw": [
+      "20000000",
+      "18402231"
+    ],
+    "actualSACPoolToOwnerRaw": "20000000"
+  },
+  "finalRead": {
+    "ledger": 6494235,
+    "auto": {
+      "enabled": false,
+      "nonce": "4",
+      "baselineRaw": "5000000",
+      "sweptRaw": "100000000",
+      "totalCapRaw": "100000000",
+      "expiresLedger": 6495405
+    },
+    "allowanceRaw": "0",
+    "vaultIdleRaw": "0",
+    "positions": {
+      "collateral": {},
+      "liabilities": {},
+      "supply": {}
+    },
+    "canonicalUSDCBalances": {
+      "owner": "9.0000000",
+      "deposit": "0.5000000",
+      "payer": "989.5000000",
+      "cashout": "1.0000000",
+      "keeper": null
+    },
+    "ttl": {
+      "instance": 6615160,
+      "rule": 6615162,
+      "auto": 6615166,
+      "code": 6615159
+    },
+    "reads": "Direct ledger entries, Horizon canonical trustlines, unsigned read-only simulation of allowance/balance/get_positions at ledger6494235."
+  },
+  "limits": [
+    "Keeper must invoke a fee-paying transaction; ordinary payment does not trigger contract itself.",
+    "No hosted keeper, customer-use, mainnet readiness, real profit/yield, or independent network consensus proof."
+  ]
+}
