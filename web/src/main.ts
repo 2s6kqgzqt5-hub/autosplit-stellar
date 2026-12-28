@@ -1,5 +1,5 @@
 import {parseAmount,formatAmount,calculate,preparePayment,prepareRule,checkedBps,checkAddress,RPC,verifyDeployment} from './split';
-import {rpc,StrKey} from '@stellar/stellar-sdk';
+import {rpc,StrKey,TransactionBuilder,Networks} from '@stellar/stellar-sdk';
 import {signReviewed,sendReviewed,checkReceipt,verifyWallet,type Prepared,type Wallet} from './wallet';
 import {prepareSavings,verifyPool,POOL} from './blend';
 import {readPasskeyPending,startPasskeyPending,bindPasskeyHash,resolvePasskeyPending} from './passkey-custody';
@@ -31,7 +31,7 @@ async function run(work:()=>Promise<{xdr:string;ledger:number;allocation?:{spend
  if(busy)return;syncPending();if(unresolved){msg('result','Previous submission unresolved. Check its exact hash before preparing another payment.',true);return;}invalidate();const gen=generation;const contract=val('contract'),hash=val('hash');setBusy(true);msg('result','Checking deployment and simulating on testnet…');
  try{const r=await work();if(gen!==generation)throw Error('Inputs changed while preparing. Review again.');
  const terms=r.allocation?' Actual simulation: spending '+formatAmount(r.allocation.spendable)+', savings '+formatAmount(r.allocation.savings)+', cash-out '+formatAmount(r.allocation.cashout)+'. Savings destination: '+(r.rule?.savings??val('worker'))+'; cash-out destination: '+(r.rule?.cashout??val('worker'))+'.':'';
- const complete=review+terms;prepared={xdr:r.xdr,signer,review:complete,expires:Date.now()+45_000,validate:validation??(()=>verifyDeployment(new rpc.Server(RPC),contract,hash))};
+ const maxFee=BigInt(TransactionBuilder.fromXDR(r.xdr,Networks.TESTNET).fee);const complete=review+terms+' | Maximum fee: '+formatAmount(maxFee)+' test XLM.';prepared={xdr:r.xdr,signer,review:complete,expires:Date.now()+45_000,validate:validation??(()=>verifyDeployment(new rpc.Server(RPC),contract,hash))};
  $<HTMLTextAreaElement>('xdr').value=r.xdr;msg('reviewDetails',complete+' | Reviewed contract '+(validation?POOL:contract)+' | Source '+signer);msg('result','Unsigned envelope prepared at ledger '+r.ledger+'. No transaction sent.'+terms);disable('signReviewed',!wallet||connected!==signer);
  }catch(e){msg('result',(e as Error).message+' No transaction sent.',true);}finally{setBusy(false);}
 }

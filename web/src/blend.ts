@@ -1,4 +1,4 @@
-import {Address,Contract,Networks,StrKey,TransactionBuilder,contract,rpc,scValToNative,xdr} from '@stellar/stellar-sdk';
+import {Address,Contract,Networks,StrKey,TransactionBuilder,contract,rpc,scValToNative,xdr,SorobanDataBuilder} from '@stellar/stellar-sdk';
 import {MAX_AMOUNT,RPC,TEST_TOKEN} from './split.ts';
 import frozen from './blend-spec.json' with { type: 'json' };
 export const POOL='CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF';
@@ -23,6 +23,15 @@ export async function verifyPool(server:rpc.Server){
  if(!token||token.executable.type!=='contractExecutableStellarAsset'||meta?.symbol!=='USDC'||meta?.decimal!==7)throw Error('Test token identity or decimals changed.');
  return r.latestLedger;
 }
+/** Testnet withdrawal guard: ledger state changed after simulation and used 996 vs 968 write bytes in a verified failed transaction. Add bounded capacity only, not auth or footprint. The fee reserve is included in the exact envelope reviewed before signing. */
+export function blendWithdrawalMargin<T extends rpc.Api.SimulateTransactionSuccessResponse>(sim:T):T {
+ const before=sim.transactionData.build(),r=before.resources;
+ const extra=Math.min(4096,Math.max(256,Math.ceil(r.writeBytes/4)));
+ if(!Number.isSafeInteger(r.writeBytes)||r.writeBytes<0||r.writeBytes+extra>0xffffffff)throw Error('Invalid withdrawal write budget.');
+ const reserve=100000n; // up to 0.01 test XLM, not an automatic retry
+ const transactionData=new SorobanDataBuilder(before).setResources(r.instructions,r.diskReadBytes,r.writeBytes+extra).setResourceFee(BigInt(before.resourceFee)+reserve);
+ return {...sim,transactionData,minResourceFee:(BigInt(sim.minResourceFee)+reserve).toString()};
+}
 export async function prepareSavings(worker:string,amount:bigint,action:SavingsAction,server=new rpc.Server(RPC)){
  const args=blendArgs(worker,amount,action);await verifyPool(server);
  const c=new Contract(POOL),account=await server.getAccount(worker);
@@ -31,5 +40,6 @@ export async function prepareSavings(worker:string,amount:bigint,action:SavingsA
  const tx=new TransactionBuilder(await server.getAccount(worker),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(c.call('submit',...args)).setTimeout(90).build();
  const sim=await server.simulateTransaction(tx);if(!rpc.Api.isSimulationSuccess(sim)||!sim.result)throw Error('Blend simulation refused. No savings transaction was submitted.');
  await verifyPool(server);
- return {xdr:rpc.assembleTransaction(tx,sim).build().toXDR(),ledger:sim.latestLedger};
+ const reviewed=action==='withdraw'?blendWithdrawalMargin(sim):sim;
+ return {xdr:rpc.assembleTransaction(tx,reviewed).build().toXDR(),ledger:sim.latestLedger};
 }

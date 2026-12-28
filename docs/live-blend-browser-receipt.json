@@ -1,0 +1,29 @@
+{
+  "passed": 22,
+  "tests": [
+    "initial allocation 350/100/50",
+    "demo moves exact simulated balances",
+    "second demo rejects insufficient funds no state change",
+    "demo reset",
+    "rounding dust",
+    "invalid percentages",
+    "verified testnet contract prefilled",
+    "missing deployment holds",
+    "missing rule inputs hold",
+    "Blend supply blocked without worker",
+    "Blend withdrawal blocked without worker",
+    "sign and submit disabled until review",
+    "hash immutable",
+    "passkey disabled without verified origin/sponsor",
+    "pending hash restored on page reload",
+    "previous unresolved prevents new preparation",
+    "ambiguous passkey intent survives reload",
+    "cross-lane pending blocks new classic action",
+    "desktop input and receipt dedicated columns",
+    "390px no horizontal overflow",
+    "no page errors",
+    "zero external requests / submissions"
+  ],
+  "outside": [],
+  "error": []
+}

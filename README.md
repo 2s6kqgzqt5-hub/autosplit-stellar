@@ -2,7 +2,7 @@
 
 Get paid once, and your money is already where it needs to go.
 
-**Status:** compiled payment contract, interactive local demo, wallet review/sign/submit implementation and direct Blend V2 savings preparation. The exact AutoSplit contract is deployed and the 500 test-USDC payment has been verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Real extension-wallet acceptance is separate. Testnet Blend supply succeeded; withdrawal resource-limit correction is in progress. Passkey onboarding and worker rule/savings action implementation is included, disabled by default until origin/sponsor verification and live acceptance. Not an audited or mainnet product.
+**Status:** compiled payment contract, interactive local demo, wallet review/sign/submit implementation and direct Blend V2 savings preparation. The exact AutoSplit contract is deployed and the 500 test-USDC payment has been verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Real extension-wallet acceptance is separate. [Live Blend supply and withdrawal](docs/LIVE-BLEND.md) both succeeded after a bounded write-resource correction. Passkey onboarding and worker rule/savings action implementation is included, disabled by default until origin/sponsor verification and live acceptance. Not an audited or mainnet product.
 
 ## Try it locally (no wallet or chain required)
 

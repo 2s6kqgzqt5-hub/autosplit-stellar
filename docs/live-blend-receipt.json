@@ -1,0 +1,111 @@
+{
+  "schema": "autosplit.live-testnet.v1",
+  "network": "Test SDF Network ; September 2015",
+  "asset": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+  "mode": "CANONICAL_BLEND_V2_WORKER_SAVINGS",
+  "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+  "status": "VERIFIED_CANONICAL_BLEND_SUPPLY_WITHDRAW",
+  "accounts": {
+    "savings-worker": "GC76XQWVWLB5BCLVUGDZ3OQTXDEZXJIZAPLBKCQDAKJSONNCCDDNFIEM"
+  },
+  "actions": [
+    {
+      "label": "canonical faucet",
+      "hash": "a5745124b7602a541e3da28f5a07998919bac8d70f13a1691de48562906ca009",
+      "stage": "SUCCESS",
+      "source": "GC76XQWVWLB5BCLVUGDZ3OQTXDEZXJIZAPLBKCQDAKJSONNCCDDNFIEM",
+      "operationTypes": [
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment",
+        "changeTrust",
+        "payment"
+      ],
+      "ledger": 6486433
+    },
+    {
+      "label": "worker Blend supply 5 USDC",
+      "hash": "d7f14244d08c52bd79ae56755cd49adfa1a05789ee60a962e2c1feeec5e9c6c8",
+      "source": "GC76XQWVWLB5BCLVUGDZ3OQTXDEZXJIZAPLBKCQDAKJSONNCCDDNFIEM",
+      "feeCap": "784747",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486434,
+      "horizonLedger": 6486434,
+      "returnValue": {
+        "collateral": {},
+        "liabilities": {},
+        "supply": {
+          "3": "46019021"
+        }
+      }
+    },
+    {
+      "label": "worker Blend withdrawal 5 USDC",
+      "hash": "d6b87765dfb1a148a0c393872ec6ecbc783173c711ce4c30efbade877a75fb23",
+      "source": "GC76XQWVWLB5BCLVUGDZ3OQTXDEZXJIZAPLBKCQDAKJSONNCCDDNFIEM",
+      "feeCap": "117749",
+      "stage": "SUCCESS",
+      "sendStatus": "PENDING",
+      "ledger": 6486435,
+      "horizonLedger": 6486435,
+      "returnValue": {
+        "collateral": {},
+        "liabilities": {},
+        "supply": {
+          "3": "1"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "friendbot savings-worker",
+      "account": "GC76XQWVWLB5BCLVUGDZ3OQTXDEZXJIZAPLBKCQDAKJSONNCCDDNFIEM",
+      "hash": "8d996170bdfbc7207612cdb80e13685191eeadbf0929c55a7a104e4b7f921f94",
+      "status": 200
+    },
+    {
+      "name": "public official Blend faucet",
+      "status": 200,
+      "originSpoofed": false
+    },
+    {
+      "name": "Blend supply debit",
+      "before": "10000000000",
+      "after": "9950000000",
+      "amount": "50000000",
+      "returnValue": {
+        "collateral": {},
+        "liabilities": {},
+        "supply": {
+          "3": "46019021"
+        }
+      }
+    },
+    {
+      "name": "bounded write-byte margin",
+      "before": 968,
+      "after": 1224,
+      "additionalFeeCapStroops": 100000,
+      "unchangedFootprint": true
+    },
+    {
+      "name": "Blend withdrawal credit",
+      "before": "9950000000",
+      "after": "10000000000",
+      "amount": "50000000",
+      "returnValue": {
+        "collateral": {},
+        "liabilities": {},
+        "supply": {
+          "3": "1"
+        }
+      }
+    }
+  ],
+  "finishedAt": "2026-12-28T11:03:52.283Z"
+}
