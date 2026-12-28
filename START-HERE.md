@@ -1,22 +1,22 @@
-# AutoSplit - start here
+# AutoSplit — start here
 
-**Working local TESTNET build, with first-use and receipt-integrity improvements.** No real money, no mainnet/audit claim.
+**Stellar testnet only.** The approved public testnet demo is hosted at [AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/), and the [source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) is public. At the time this design candidate was prepared, the hosted site served R3; the new design remains pending promotion and public readback. No mainnet or audit claim.
 
-1. Accept the private repository invitation, then clone/download the repository.
-2. From the repository root run `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`.
-3. Open **http://localhost:4173/**. Click **Run demo payment** for a no-wallet simulated 500 → 350/100/50 split. The live testnet workspace is below it and its reviewed contract is prefilled.
-4. Open **http://localhost:4173/passkey-demo.html** for the separate local self-funded testnet passkey demo. Only use isolated test funds; follow the four explicit steps.
+1. Open the public demo or clone/download the source. No private-repository invitation is needed to view the public project.
+2. To run this exact candidate locally, from the repository root run `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`.
+3. Open **http://localhost:4173/**. Edit amount and percentages, then select **Run demo payment** to simulate 500 → 350 spendable / 100 savings / 50 cash-out. This no-wallet simulator never moves tokens. The separate live testnet workspace is below it and its reviewed contract is prefilled.
+4. Open **http://localhost:4173/passkey-demo.html** for the separate local self-funded testnet passkey demo. Only use isolated test funds; follow the explicit steps. The hosted passkey path is deliberately disabled pending a verified origin and sponsor.
 
 ## What changed
 
-- Missing payment/rule account fields now show actionable errors before RPC.
-- Receipt checks keep the clicked hash immutable; another tab's newer pending submission cannot be cleared by an older result.
+- [Design acceptance](docs/DESIGN-ACCEPTANCE.md): an original payment-routing workspace, interactive allocation diagram, separate simulated result ledger, compact display without losing exact precision, mobile layout and explicit live review navigation.
+- R3 protections retained: missing payment/rule account fields show actionable errors before RPC. Receipt checks keep the clicked hash immutable; another tab's pending submission cannot be cleared by an older result.
 - Terminal receipts must decode a normal or fee-bump envelope whose TESTNET hash matches the requested hash. This binds transaction identity; it does not independently prove the RPC-reported execution status.
 
 ## Evidence and limits
 
-- Current browser build: 27 SDK tests, strict typecheck/build, 18 first-use checks, 22 browser regressions and 9 race/identity cases all passed. See [R3 acceptance](docs/R3-ACCEPTANCE.md).
-- Older live proofs: [500 test-USDC split](docs/LIVE-TESTNET.md), [separate Blend deposit/withdrawal](docs/LIVE-BLEND.md), [separate localhost passkey flow](docs/LIVE-PASSKEY.md). R3 [read-only receipt check](docs/r3-historical-readonly.json) matched the existing split transaction hash, not a new payment.
-- Clean browser detected no Varial/Freighter extension; real extension authorization, recipient access/first use, and one integrated split-to-Blend journey are not independently verified. Hosted sponsor setup, off-ramp, mainnet, public release and contest submission remain separate. The local no-wallet demo needs no sponsor.
+- Design candidate: 27 SDK tests, strict typecheck/build, 19 new presentation checks, 18 first-use checks and 22 browser regressions passed. See [design acceptance](docs/DESIGN-ACCEPTANCE.md). The [R3 acceptance](docs/R3-ACCEPTANCE.md) separately records its 9 race/identity browser cases.
+- Earlier actual testnet proofs: [500 test-USDC split](docs/LIVE-TESTNET.md), [separate Blend deposit/withdrawal](docs/LIVE-BLEND.md), [separate localhost passkey flow](docs/LIVE-PASSKEY.md). R3's [read-only receipt check](docs/r3-historical-readonly.json) matched the existing payment hash, not a new transaction.
+- Clean browser detected no Varial/Freighter extension. Real hosted extension-wallet authorization, recipient acceptance, and an integrated split-to-Blend journey remain unverified. No public-host sponsor configuration, real off-ramp, mainnet use or contest submission.
 
 The current `RELEASE-SHA256SUMS.txt` covers every intended release file except itself. Prior source/live/legacy release manifests are historical evidence, not the current release checksum list.

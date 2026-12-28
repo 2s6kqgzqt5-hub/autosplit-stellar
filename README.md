@@ -1,10 +1,15 @@
-# AutoSplit — testnet release candidate
+# AutoSplit — Stellar testnet payment routing
 
 Get paid once, and your money is already where it needs to go.
 
-**Status:** compiled payment contract, interactive local demo, wallet review/sign/submit implementation and direct Blend V2 savings preparation. The exact AutoSplit contract is deployed and the 500 test-USDC payment has been verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Real extension-wallet acceptance is separate. [Live Blend supply and withdrawal](docs/LIVE-BLEND.md) both succeeded after a bounded write-resource correction. The [local self-funded passkey demo](docs/LIVE-PASSKEY.md) creates a smart account, reconnects with WebAuthn and sets a real rule on testnet. Hosted sponsor-based passkey actions remain disabled until origin/sponsor approval. Not an audited or mainnet product.
+**Public demo:** [Open AutoSplit](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/) · [public source repository](https://github.com/2s6kqgzqt5-hub/autosplit-stellar). At preparation of this design candidate, the existing approved public site served R3; candidate promotion and fresh public readback are separate. See [start here](START-HERE.md) for the exact local build.
 
-The first-use and receipt-integrity update (R3) adds local input validation before RPC, exact immutable receipt checks across tabs and terminal envelope hash binding on TESTNET. A matching envelope identifies the transaction; the RPC-reported execution status is not independently proved cryptographically by that hash. See [current acceptance evidence](docs/R3-ACCEPTANCE.md). The older live split, separate Blend supply/withdraw and separate passkey flow do not prove an integrated split-to-Blend first run or recipient extension acceptance.
+**Design revision:** original interactive payment-routing workspace with clear editable simulator inputs, diagram and simulated receipt ledger, first-screen mobile allocation, separate live testnet workspace, and staged action review. [Design acceptance](docs/DESIGN-ACCEPTANCE.md) documents browser and visual verification. The simulator moves no tokens. Financial and custody logic is unchanged from R3.
+
+**Earlier actual testnet evidence:** the exact AutoSplit contract was deployed and the 500 test-USDC split verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Separate [Blend supply and withdrawal](docs/LIVE-BLEND.md) both succeeded after a bounded write-resource correction. The [local self-funded passkey demo](docs/LIVE-PASSKEY.md) creates a smart account, reconnects with WebAuthn and sets a real testnet rule. The hosted sponsor-based passkey path is disabled pending verified origin/sponsor. Hosted extension-wallet authorization remains unverified.
+
+The R3 first-use and receipt-integrity update adds local input validation before RPC, exact immutable receipt checks across tabs and terminal envelope hash binding on TESTNET. A matching envelope identifies the transaction; the RPC-reported execution status is not independently proved cryptographically by that hash. See [R3 acceptance evidence](docs/R3-ACCEPTANCE.md). The earlier split, separate Blend actions and localhost passkey flow are not proof of a newly integrated split-to-Blend journey or recipient acceptance. No new transaction, mainnet/audit claim, or contest submission.
+
 
 ## Try it locally (no wallet or chain required)
 
@@ -16,7 +21,7 @@ npm run typecheck
 npm test
 npm run dev -- --host 127.0.0.1
 ```
-Open the local URL printed by Vite. For the self-funded verified passkey demo, use `http://localhost:4173/passkey-demo.html` when serving the compiled build below. The first card is explicitly simulated: 500 units split 70% spending, 20% savings, 10% cash-out. Try a second payout to see insufficient balance refused. Reset to run again. No token moves in demo mode.
+Open the local URL printed by Vite. For the self-funded verified passkey demo, use `http://localhost:4173/passkey-demo.html` when serving the compiled build below. The simulator is explicitly simulated: 500 units split 70% spending, 20% savings, 10% cash-out. Try a second payout to see insufficient balance refused. Reset to run again. No token moves in demo mode.
 
 For the fastest no-install entry point, the included `web/dist` is the production static build: serve it over HTTP locally (e.g. `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`). Do not use a file:// URL. No external scripts required for the local demo.
 

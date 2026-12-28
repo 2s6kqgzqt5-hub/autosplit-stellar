@@ -1,13 +1,13 @@
-# AutoSplit private collaboration delivery
+# AutoSplit testnet collaboration delivery
 
-This repository contains the working local TESTNET build with R3 first-use and receipt-integrity updates. The previously verified live payment core remains documented separately; not audited or mainnet-ready.
+The approved public repository is [AutoSplit Stellar](https://github.com/2s6kqgzqt5-hub/autosplit-stellar) and its public testnet demo is [hosted over HTTPS](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/). At preparation of this design revision the live site served R3; candidate promotion and final public readback are separate. No contest submission, mainnet use, or new license grant.
 
-- 12 previously passed contract host tests (contract and compiled WASM unchanged); 27 SDK tests, strict TypeScript/Vite build, 18 first-use checks, 22 browser regressions and 9 race/identity browser cases passed for R3.
-- Core demo: 500 -> 350 spendable / 100 savings / 50 cash-out. Atomic rollback and stale rule protections.
-- Start: read START-HERE.md. A ready static build is included in web/dist. Serve it locally over HTTP.
-- Live payment core verified: [live evidence](docs/LIVE-TESTNET.md). Blend supply and withdrawal are both verified on testnet: [live evidence](docs/LIVE-BLEND.md). [Actual browser passkey demo](docs/LIVE-PASSKEY.md) verified account creation, reconnect and sample rule. The R3 [read-only historical check](docs/r3-historical-readonly.json) recomputed the previous payment envelope hash; no new transaction. Earlier payment, Blend and passkey proofs are distinct, not a new integrated end-to-end run. Remaining: actual first-use/recipient access, real extension-wallet popup, integrated split-to-Blend flow and public-host sponsor configuration, plus publication/license/submission approval. No mainnet use.
-- Existing content is private; no public license has been granted.
+- This design revision adds a purpose-built payment-routing diagram, simulator result ledger, mobile-first input and clearer testnet action review. It preserves R3 financial and safety logic. [Design acceptance](docs/DESIGN-ACCEPTANCE.md) records 27 SDK tests, strict TypeScript/Vite build, 19 new presentation/browser checks, 18 first-use checks and 22 browser regressions. The 12 previously passed contract host tests and 9 R3 race/identity browser cases are historical evidence; contract and compiled WASM unchanged.
+- The simulator illustrates 500 → 350 spendable / 100 savings / 50 cash-out. It requires no wallet and moves no tokens. Atomic rollback and stale rule protections apply to the actual testnet payment contract.
+- Start: [START-HERE.md](START-HERE.md). The exact static candidate is included in `web/dist` and can be served locally via HTTP.
+- Earlier actual testnet payment: [500 test-USDC split](docs/LIVE-TESTNET.md). Separate [Blend supply and withdrawal](docs/LIVE-BLEND.md) and [localhost passkey account/reconnect/rule](docs/LIVE-PASSKEY.md) were verified. R3's [read-only historical check](docs/r3-historical-readonly.json) recomputed the previous payment envelope hash; it was not a new transaction.
+- The prior split, Blend and passkey proofs do not constitute a fresh integrated end-to-end journey. Actual recipient first-use acceptance and real hosted extension-wallet authorization remain unverified. The hosted passkey path is intentionally disabled pending verified sponsor/origin. No real off-ramp, audited/mainnet functionality or guaranteed yield.
 
 Compiled WASM SHA256: c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3.
 
-Current checksum authority: RELEASE-SHA256SUMS.txt. Prior source and live transaction manifests and docs/historical-release-manifest-f3dd3d43.txt are historical. See [R3 acceptance](docs/R3-ACCEPTANCE.md).
+Current checksum authority: RELEASE-SHA256SUMS.txt. Prior source and live transaction manifests and docs/historical-release-manifest-f3dd3d43.txt are historical. See [R3 acceptance](docs/R3-ACCEPTANCE.md) for the previous verification scope.
