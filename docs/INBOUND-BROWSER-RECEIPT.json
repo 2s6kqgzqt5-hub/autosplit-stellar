@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "setup linked only in collapsed technical demos",
+    "explicit experimental status",
+    "connectDeposit blocked before connected own actor and verified state",
+    "newVault blocked before connected own actor and verified state",
+    "reviewRule blocked before connected own actor and verified state",
+    "approveRoute blocked before connected own actor and verified state",
+    "configureRoute blocked before connected own actor and verified state",
+    "copyPayout blocked before connected own actor and verified state",
+    "stopRoute blocked before connected own actor and verified state",
+    "revokeAllowance blocked before connected own actor and verified state",
+    "no fake address or private key field",
+    "mobile no overflow and initial two account IDs visible",
+    "invalid ratios clear old allocation",
+    "cap below max rejected",
+    "expiry above 7 days rejected",
+    "wallet route requires explicit destination input",
+    "localStorage cannot activate route",
+    "DOM tamper fails closed without RPC",
+    "desktop no overflow",
+    "zero external and errors"
+  ],
+  "passed": 20,
+  "external": 0,
+  "errors": []
+}

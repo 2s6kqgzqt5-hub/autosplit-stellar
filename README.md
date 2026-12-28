@@ -7,6 +7,7 @@ AutoSplit is a Stellar/Soroban testnet prototype for freelancers who want incomi
 ## Start here (no installation)
 
 - Open the app. Enter an example payment and choose **Wallet** or **Blend**. Try the no-wallet demo to understand the split; it moves no funds.
+- For ordinary incoming payments, open [Incoming payout setup (testnet)](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/inbound-preview.html). Use your own separate owner and dedicated deposit G wallets; review finite cap, expiry, rule and both approvals. After exact on-chain verification the app exposes the deposit address. A separate funded keeper is still required; it is not automatically installed.
 - Open the [two-payday evidence](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/inbound-evidence/) to inspect the actual testnet receipts and totals. This is not a simulation or an address to pay.
 - To try the existing payer-link testnet flow, connect your own Varial/Freighter wallet on Stellar TESTNET. Set your percentages and destinations, review, sign, submit and check the initial rule, then share the verified payment link. The client opens that link, connects their own funded testnet wallet, approves and submits payment. The worker does not approve each payment again. For direct Blend savings, create or verify your own vault before saving the rule. The app never asks for a private key.
 - Use the [recorded destination proof](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/destination-evidence/) and [transaction-status proof](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/horizon-evidence/) for the actual TLSNotary evidence. The separate [hosted passkey experiment](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/passkey-wallet.html) uses your own testnet fee-paying wallet to create an origin-specific passkey account and save a sample rule; it is not the direct Blend vault signer yet.
@@ -31,7 +32,7 @@ Allowance decreased 10 → 5 → 0; nonce increased 1 → 2 → 3. The owner rev
 
 [Receipt walkthrough](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/inbound-evidence/) · [Exact source, ABI, WASM, tests and reproducibility](experiments/r4-inbound/README.md) · [Actual receipts](experiments/r4-inbound/RESULT.json) · [Independent 12-transaction signature/state readback](experiments/r4-inbound/INDEPENDENT-LIVE-READBACK.json).
 
-This is a real isolated on-chain demonstration of the automatic inbound mechanism. The fresh-worker R4 browser setup passed independent synthetic and reload-recovery tests; final hosted deployment is pending. Persistent keeper operation and actual AirTM integration are separate, unverified deployment work. The existing payer-link user flow stays available while those are completed.
+This is a real isolated on-chain demonstration of the automatic inbound mechanism. The [fresh-worker R4 browser setup](https://2s6kqgzqt5-hub.github.io/autosplit-stellar/inbound-preview.html) passed independent synthetic, reload-recovery and production guard tests. It can prepare and sign your own testnet setup with explicit wallet authorization; actual end-user extension signing remains unverified. Persistent keeper operation and actual AirTM integration are separate, unverified deployment work. The existing payer-link user flow stays available while those are completed.
 
 ### Client payment links and direct Blend: R3 (live testnet UI)
 

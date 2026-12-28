@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "synthetic fixture clearly labeled",
+    "connected own classic public identity only",
+    "constructor unsigned, no hidden signing",
+    "exact own vault receipt shown",
+    "save rule before deposit setup",
+    "selected deposit distinct from owner",
+    "actual browser reload resumes exact approved allowance before configure",
+    "allowance confirmed, address still hidden",
+    "wrong deposit actor refused",
+    "deposit auth exactly once before owner signing",
+    "route receipt and readback before exact copy",
+    "copied only verified dedicated G-address",
+    "keeper not falsely active",
+    "stop blocks copy",
+    "allowance revocation terminal",
+    "exact six synthetic commits and one deposit authorization",
+    "second-cycle deposit exact new allowance/cap recovered despite old disabled auto",
+    "second-cycle wrong exact new allowance/cap recovered despite old disabled auto",
+    "stale baseline and expired plan reload permits revoke only",
+    "stale route allowance revoked across actual browser reload",
+    "no external network or JS errors"
+  ],
+  "passed": 21,
+  "outside": 0,
+  "errors": [],
+  "scope": "Synthetic browser fixture, offline deterministic test accounts; no real wallet or chain"
+}

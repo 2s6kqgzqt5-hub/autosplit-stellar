@@ -1,0 +1,12 @@
+{
+  "scope": "Independent read-only actual R4 upload and installed code hash, not end-user admission",
+  "txHash": "3a8466762d0b717adc28952b371ecbd70902200b62e562330fa9f874db849eff",
+  "uploadLedger": 6494200,
+  "wasmSha": "7df732a83db236eeeeb63a5a122ff17d3b037cc9093b9b5d6c0541b3a1b1d8b2",
+  "wasmBytes": 71961,
+  "readLedger": 6494216,
+  "liveUntil": 6615159,
+  "poolLedger": 6494216,
+  "chainWrites": false,
+  "observedUTC": "2026-12-28T21:52:19.286Z"
+}
