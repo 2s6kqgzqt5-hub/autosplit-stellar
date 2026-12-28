@@ -2,7 +2,7 @@
 
 Get paid once, and your money is already where it needs to go.
 
-**Status:** compiled payment contract, interactive local demo, wallet review/sign/submit implementation and direct Blend V2 savings preparation. The exact AutoSplit contract is deployed and the 500 test-USDC payment has been verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Real extension-wallet acceptance is separate. [Live Blend supply and withdrawal](docs/LIVE-BLEND.md) both succeeded after a bounded write-resource correction. Passkey onboarding and worker rule/savings action implementation is included, disabled by default until origin/sponsor verification and live acceptance. Not an audited or mainnet product.
+**Status:** compiled payment contract, interactive local demo, wallet review/sign/submit implementation and direct Blend V2 savings preparation. The exact AutoSplit contract is deployed and the 500 test-USDC payment has been verified on Stellar testnet; see [live proof](docs/LIVE-TESTNET.md). Real extension-wallet acceptance is separate. [Live Blend supply and withdrawal](docs/LIVE-BLEND.md) both succeeded after a bounded write-resource correction. The [local self-funded passkey demo](docs/LIVE-PASSKEY.md) creates a smart account, reconnects with WebAuthn and sets a real rule on testnet. Hosted sponsor-based passkey actions remain disabled until origin/sponsor approval. Not an audited or mainnet product.
 
 ## Try it locally (no wallet or chain required)
 
@@ -14,7 +14,7 @@ npm run typecheck
 npm test
 npm run dev -- --host 127.0.0.1
 ```
-Open the local URL printed by Vite. The first card is explicitly simulated: 500 units split 70% spending, 20% savings, 10% cash-out. Try a second payout to see insufficient balance refused. Reset to run again. No token moves in demo mode.
+Open the local URL printed by Vite. For the self-funded verified passkey demo, use `http://localhost:4173/passkey-demo.html` when serving the compiled build below. The first card is explicitly simulated: 500 units split 70% spending, 20% savings, 10% cash-out. Try a second payout to see insufficient balance refused. Reset to run again. No token moves in demo mode.
 
 The included `web/dist` is the production static build: serve it over HTTP locally (e.g. `python -m http.server 4173 --bind 127.0.0.1 --directory web/dist`). Do not use a file:// URL. No external scripts required for the local demo.
 
@@ -34,4 +34,4 @@ cargo build --locked -p split --target wasm32v1-none --release
 ```
 The included exact reviewed WASM is `contracts/split/tests/fixtures/split.wasm` SHA256 c9d1692c073303e65c5752c3d548669f6bb56ad4ca28a5464d816864fb6f2cb3. Deploy that exact compiled file, not an unreviewed rebuild. See docs/deployment.md for the separate manual testnet steps and remaining gate.
 
-Host tests include actual compiled WASM invocation, exact division and rollback. The contract's original save/withdraw stubs refuse calls by design; the browser calls the actual pinned Blend pool directly (worker-owned position, no intermediation). The optional passkey adapter uses Smart Account Kit 0.11.1. See docs/passkey.md; verified deployed account/ABI identities and offline controls are not a live wallet proof. No license granted by this build.
+Host tests include actual compiled WASM invocation, exact division and rollback. The contract's original save/withdraw stubs refuse calls by design; the browser calls the actual pinned Blend pool directly (worker-owned position, no intermediation). Smart Account Kit 0.11.1 is verified live using the actual localhost demo; see [proof](docs/LIVE-PASSKEY.md). The main hosted sponsor-based flow is a separately configured route. No license granted by this build.

@@ -1,0 +1,61 @@
+{
+  "scope": "actual built passkey-demo.html four separate UI actions; ephemeral browser authenticator and fee payer; official testnet only",
+  "status": "VERIFIED_PRODUCT_PASSKEY_DEMO_UI",
+  "checks": [
+    "actions disabled until prior step",
+    "all four user-visible gating steps complete",
+    "no unapproved endpoint or page error"
+  ],
+  "steps": [
+    {
+      "button": "#pkFund",
+      "status": "Funded fresh test fee payer: GBD2ULLF2XZICL2VU72TGPX3YGBZZ4DHLWVZGBZ6AA4JGRZINETJKB4N"
+    },
+    {
+      "button": "#pkCreate",
+      "status": "Verified account: CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "button": "#pkReconnect",
+      "status": "Reconnected verified account: CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "button": "#pkRule",
+      "status": "Verified on testnet. No payment moved."
+    }
+  ],
+  "proof": [
+    {
+      "name": "Disposable test fee payer funded",
+      "hash": "b9f146da14763296aa86865c13e483c1f15b7b595de3cb818284b2edc0128459"
+    },
+    {
+      "name": "Account creation submitted",
+      "hash": "f300a6f73208ce24248579f68409203b435728de268278db25de4da36ad993a0",
+      "contract": "CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "name": "Account deployed and verified",
+      "hash": "f300a6f73208ce24248579f68409203b435728de268278db25de4da36ad993a0",
+      "ledger": 6486563,
+      "contract": "CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "name": "Fresh WebAuthn sign-in verified",
+      "contract": "CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "name": "Rule submitted",
+      "hash": "1383cca8fccbee4238d45c20f5e3c9ac1721de685e986b898fe96a12534dadb8",
+      "contract": "CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    },
+    {
+      "name": "Live passkey-owned rule verified",
+      "hash": "1383cca8fccbee4238d45c20f5e3c9ac1721de685e986b898fe96a12534dadb8",
+      "ledger": 6486565,
+      "contract": "CC6BZX4OP2ZRJME7PY6PRI25YSCU7FCB4LRDZWCQPCBB2TES32OCKKOX"
+    }
+  ],
+  "outside": [],
+  "pageErrors": []
+}
